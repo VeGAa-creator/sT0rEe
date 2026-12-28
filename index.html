@@ -700,7 +700,7 @@ html,body{background:linear-gradient(160deg,#4d525c 0%,#7a808b 45%,#b4bac4 100%)
 /* MutationObserver callbacks: ek frame mein ek hi baar (lag fix) */
 (()=>{const N=window.MutationObserver;window.MutationObserver=class extends N{constructor(cb){let q=[],s=0;super((r,o)=>{for(const x of r)q.push(x);if(s)return;s=1;const run=()=>{s=0;const x=q;q=[];cb(x,o)};document.hidden?setTimeout(run,200):requestAnimationFrame(run)})}}})();
 </script>
-<script>addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.vgBip=e})</script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="icon-192-v3.png"><link rel="stylesheet" href="app.css?v=44">
+<script>addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.vgBip=e})</script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="icon-192-v3.png"><link rel="stylesheet" href="app.css?v=46">
 </head><body><div id="boot"><b class="gold">V<em>€</em>GA STOR<em>€</em></b><img src="a/loading.gif" alt="Loading" width="160" height="120" style="object-fit:cover"></div>
 <main id="stage"><div id="wash"></div>
 <div class="a dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
@@ -3010,14 +3010,14 @@ window.vgSuccess=()=>{const d=document.createElement('div');d.id='vok';
  document.body.append(d);d.querySelector('button').onclick=()=>{d.remove();document.querySelector('[data-g=close]')?.click();document.getElementById('vg-m')?.classList.remove('on');
  island('<b>You are in the giveaway</b><small>Winner will be announced soon</small><div class="st"><span class="y">🎟️</span><i class="y"></i><span class="y">✅</span><i></i><span>🎁</span><i></i><span>🏆</span></div>')}};
 let n=0;
-const show=async()=>{if(document.hidden||!window.vsb||document.getElementById('vok'))return;
+const show=async()=>{if(document.documentElement.classList.contains('vapp')||document.hidden||!window.vsb||document.getElementById('vok'))return;
  const{data}=await window.vsb.from('announcements').select('*').order('created_at',{ascending:false}).limit(3);if(!data?.length)return;
  const p=data[n++%data.length];island('<b>📢 Announcement</b><small></small>');box.querySelector('small').textContent=p.body||'';
  if(p.image_path){const m=new Image;m.alt='Announcement';m.src=window.vsb.storage.from('post-images').getPublicUrl(p.image_path).data.publicUrl;box.append(m)}};
 setTimeout(show,5000);setInterval(show,60000);
 })();
 </script>
-<script src="app.js?v=44"></script>
+<script src="app.js?v=46"></script>
 </body></html><style>
 .gt .st{contain:strict}#post .gt figure{backface-visibility:hidden}#post .gt figure img{box-shadow:0 12px 28px #000a}.gfl{opacity:.6;contain:strict}
 .stg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stg button{display:flex;flex-direction:column;align-items:flex-start;padding:14px!important;border-radius:18px!important;background:#ffffff14!important;border:1px solid #ffffff24!important;color:#fff}.stg b{font-size:28px}
@@ -3626,14 +3626,15 @@ const pages={
    <button class="ig-save" data-p="save">Save</button></div></div>`}],
 admin:['Admin panel',async()=>{if(!isStaff())return '<p>Access denied.</p>';const adm=role()=='admin';
   const all=(t)=>run(sb.from(t).select('*').order('created_at',{ascending:false}).limit(100));
-  const [o,a,q,t,m,u]=await Promise.all([adm?all('orders'):[],adm?all('staff_applications'):[],all('enquiries'),all('tickets'),all('ticket_messages'),adm?run(sb.from('profiles').select('id,name,username')):[]]);
+  const [o,a,q,t,m,u,dm]=await Promise.all([adm?all('orders'):[],adm?all('staff_applications'):[],all('enquiries'),all('tickets'),all('ticket_messages'),adm?run(sb.from('profiles').select('id,name,username')):[],adm?run(sb.rpc('admin_list_messages',{p_limit:200})):[]]);
   const who=id=>{const x=u.find(x=>x.id==id);return x?E(x.name||x.username):'User'};
   const T=[...(adm?[['orders','Orders / UTR',o.filter(x=>x.status=='pending').length],['apps','Applications',a.filter(x=>x.status=='pending').length]]:[]),['enq','Enquiries',q.filter(x=>x.status=='new').length],['tix','Tickets',t.filter(x=>x.status!='closed').length]];
+  if(adm)T.push(['msgs','All messages',dm.length]);
   if(!T.some(x=>x[0]==atab))atab=T[0][0];
   const body={orders:()=>[...o].sort((x,y)=>(y.status=='pending')-(x.status=='pending')||(!!y.ref)-(!!x.ref)).map(x=>`<div class="vc_"><div class="vr" style="justify-content:space-between"><b>${E(x.item)}</b>${tag(x.status)}</div><p>${who(x.user_id)} · Should arrive in the bank <b>${rs(x.pay_amount||x.amount)}</b></p><p>UTR: <b style="user-select:all">${E(x.ref||'not provided yet')}</b></p><p class="vm">#${x.id} · ${when(x.created_at)}</p>${x.status=='pending'?`<div class="vr"><button class="vb p" data-p="paid" data-id="${x.id}">✓ Mark paid</button><button class="vb g" data-p="reject" data-id="${x.id}">Reject</button></div>`:''}</div>`),
    apps:()=>a.map(x=>`<div class="vc_"><div class="vr" style="justify-content:space-between"><b>${E(x.full_name)}</b>${tag(x.status)}</div><p class="vm">${E(x.phone)} · ${E(x.discord_id)} · ${when(x.created_at)}</p><p><b>Experience:</b> ${E(x.experience)}</p><p><b>Why:</b> ${E(x.why)}</p>${x.status=='pending'?`<div class="vr"><button class="vb p" data-p="app" data-id="${x.id}" data-ok="1">Approve</button><button class="vb g" data-p="app" data-id="${x.id}" data-ok="">Reject</button></div>`:''}</div>`),
    enq:()=>q.map(x=>`<div class="vc_"><div class="vr" style="justify-content:space-between"><b>${E(x.item)}</b>${tag(x.status)}</div><p class="vm">${who(x.user_id)} · ${when(x.created_at)}</p><p>${E(x.message)}</p>${x.reply?`<p><b>Reply:</b> ${E(x.reply)}</p>`:''}<textarea id="er${x.id}" rows="2" placeholder="Reply"></textarea><button class="vb p" data-p="ereply" data-id="${x.id}">Send reply</button></div>`),
-   tix:()=>t.map(x=>`<div class="vc_"><div class="vr" style="justify-content:space-between"><b>#${x.id} ${E(x.subject)}</b>${tag(x.status)}</div><p class="vm">${who(x.user_id)}</p>${msgs(m,x.id)}<textarea id="tr${x.id}" rows="2" placeholder="Reply"></textarea><div class="vr"><button class="vb p" data-p="treply" data-id="${x.id}" data-staff="1">Send reply</button><button class="vb g" data-p="tclose" data-id="${x.id}">Close ticket</button></div></div>`)}[atab]();
+   tix:()=>t.map(x=>`<div class="vc_"><div class="vr" style="justify-content:space-between"><b>#${x.id} ${E(x.subject)}</b>${tag(x.status)}</div><p class="vm">${who(x.user_id)}</p>${msgs(m,x.id)}<textarea id="tr${x.id}" rows="2" placeholder="Reply"></textarea><div class="vr"><button class="vb p" data-p="treply" data-id="${x.id}" data-staff="1">Send reply</button><button class="vb g" data-p="tclose" data-id="${x.id}">Close ticket</button></div></div>`),msgs:()=>dm.map(x=>`<div class="vc_"><div class="vr" style="justify-content:space-between"><b>${E(x.sender_name||'User')} → ${E(x.receiver_name||'User')}</b></div><p>${E(x.body)}</p><p class="vm">${when(x.created_at)}</p></div>`)}[atab]();
   return `<div class="vtabs">${T.map(([k,l,c])=>`<button class="vb ${k==atab?'':'g'}" data-p="atab" data-k="${k}">${l}${c?' ('+c+')':''}</button>`).join('')}${adm?'<button class="vb g" data-p="tools">Products & payment</button>':''}</div>${body.join('')||'<p class="vm">Nothing here yet.</p>'}`}]
 };
 const msgs=(m,id)=>m.filter(y=>y.ticket_id==id).reverse().map(y=>`<p><b>${y.is_staff?'Staff':'User'}:</b> ${E(y.body)}</p>`).join('');
