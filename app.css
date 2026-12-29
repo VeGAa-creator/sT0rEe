@@ -702,3 +702,28 @@ html.vapp body::before{top:0;height:max(env(safe-area-inset-top,0px),44px)}
 html.vapp body::after{bottom:0;height:max(env(safe-area-inset-bottom,0px),12px)}
 html.vapp #vgx-va{top:0;bottom:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
 html.vapp #vgx-vh{top:max(env(safe-area-inset-top,0px),0px)}
+
+/* v48: login splash in black & white, Plopp-style page peel between the two screens */
+#vgx-pl{background:#fff!important;color:#000!important}
+#vgx-pl .pl-a,#vgx-pl .pl-b{background:#fff;color:#000}
+#vgx-pl .pl-a h1,#vgx-pl .pl-b h1{color:#000}
+#vgx-pl .pl-su,#vgx-pl .pl-go{background:#000!important;color:#fff!important;border:0;border-radius:18px}
+#vgx-pl .pl-li,#vgx-pl .pl-sw{background:#fff!important;color:#000!important;border:2px solid #000!important;border-radius:18px}
+#vgx-pl .pl-nm,#vgx-pl .pl-em,#vgx-pl .pl-pw{background:#f1f1f1!important;color:#000!important;border:2px solid #000!important;border-radius:14px}
+#vgx-pl .pl-dc,#vgx-pl .pl-gg{background:#000!important;color:#fff!important;border-radius:14px}
+#vgx-pl .pl-hill,#vgx-pl .pl-face,#vgx-pl .pl-d{filter:grayscale(1) contrast(1.1)}
+#vgx-pl .pl-a,#vgx-pl .pl-b{transition:transform .8s cubic-bezier(.7,0,.2,1),opacity .6s ease}
+#vgx-pl .pl-b{transform:translateX(104%) rotate(6deg);transform-origin:0 100%;opacity:0;pointer-events:none}
+#vgx-pl.form .pl-a{transform:translateX(-104%) rotate(-6deg);transform-origin:100% 100%;opacity:0;pointer-events:none}
+#vgx-pl.form .pl-b{transform:none;opacity:1;pointer-events:auto}
+#vgx-pl.bye{transition:opacity .3s;opacity:0}
+
+/* v48: admin tabs become chat-style colored bubbles stacked top to bottom */
+.vtabs{flex-direction:column;overflow:visible;padding:10px 0}
+.vtabs .vb{width:100%;text-align:left;border:0;border-radius:22px 22px 22px 6px;padding:16px 18px;font-weight:800;font-size:17px;color:#000;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.12);transition:transform .45s cubic-bezier(.22,1,.36,1),background .3s}
+.vtabs .vb:nth-child(4n+1){background:#fde7a0}
+.vtabs .vb:nth-child(4n+2){background:#9b82f7;color:#fff}
+.vtabs .vb:nth-child(4n+3){background:#ffb3b3}
+.vtabs .vb:nth-child(4n+4){background:#000;color:#fff}
+.vtabs .vb.g{opacity:.85}
+.vtabs .vb:active{transform:scale(.97)}
