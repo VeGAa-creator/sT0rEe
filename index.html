@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head>
 <meta name="theme-color" content="#15161c">
 <meta name="color-scheme" content="dark"><meta charset="utf-8">
-<script>try{const q=new URLSearchParams(location.search);if(!q.has('web')&&(q.has('app')||navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(max-width:600px)').matches||(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=600)||sessionStorage.getItem('vg_app')=='1'||Date.now()-(+localStorage.getItem('vg_back')||0)<6e5))document.documentElement.classList.add('vapp')}catch(e){}</script>
+<script>try{const q=new URLSearchParams(location.search);if(!q.has('web')&&(q.has('app')||navigator.standalone||matchMedia('(display-mode: standalone)').matches||sessionStorage.getItem('vg_app')=='1'||Date.now()-(+localStorage.getItem('vg_back')||0)<6e5))document.documentElement.classList.add('vapp')}catch(e){}</script>
 <script>try{const h=location.hash;if(/access_token=|error_description=/.test(h)&&!/type=recovery/.test(h)&&!new URLSearchParams(location.search).has('web')&&(Date.now()-(+localStorage.getItem('vg_back')||0)<6e5||/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||matchMedia('(pointer:coarse)').matches))location.replace('auth.html'+h)}catch(e){}</script>
 <style>html.vapp #tb,html.vapp #gh,html.vapp #stage:not(.open){display:none!important}html.vapp body{background:#000!important}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
@@ -700,7 +700,7 @@ html,body{background:linear-gradient(160deg,#4d525c 0%,#7a808b 45%,#b4bac4 100%)
 /* MutationObserver callbacks: ek frame mein ek hi baar (lag fix) */
 (()=>{const N=window.MutationObserver;window.MutationObserver=class extends N{constructor(cb){let q=[],s=0;super((r,o)=>{for(const x of r)q.push(x);if(s)return;s=1;const run=()=>{s=0;const x=q;q=[];cb(x,o)};document.hidden?setTimeout(run,200):requestAnimationFrame(run)})}}})();
 </script>
-<script>addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.vgBip=e})</script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="icon-192-v3.png"><link rel="stylesheet" href="app.css?v=46">
+<script>addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.vgBip=e})</script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="icon-192-v3.png"><link rel="stylesheet" href="app.css?v=47">
 </head><body><div id="boot"><b class="gold">V<em>€</em>GA STOR<em>€</em></b><img src="a/loading.gif" alt="Loading" width="160" height="120" style="object-fit:cover"></div>
 <main id="stage"><div id="wash"></div>
 <div class="a dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
@@ -3017,7 +3017,7 @@ const show=async()=>{if(document.documentElement.classList.contains('vapp')||doc
 setTimeout(show,5000);setInterval(show,60000);
 })();
 </script>
-<script src="app.js?v=46"></script>
+<script src="app.js?v=47"></script>
 </body></html><style>
 .gt .st{contain:strict}#post .gt figure{backface-visibility:hidden}#post .gt figure img{box-shadow:0 12px 28px #000a}.gfl{opacity:.6;contain:strict}
 .stg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stg button{display:flex;flex-direction:column;align-items:flex-start;padding:14px!important;border-radius:18px!important;background:#ffffff14!important;border:1px solid #ffffff24!important;color:#fff}.stg b{font-size:28px}
@@ -3592,7 +3592,7 @@ async function me(){user=(await sb.auth.getSession()).data.session?.user||null;p
  adminBtn.hidden=!isStaff();if(location.hash.includes('access_token')||location.hash=='#')history.replaceState(null,'',location.pathname+location.search)}
 
 /* top bar */
-const adminBtn=document.createElement('button');adminBtn.textContent='⚙ Admin';adminBtn.hidden=true;N.querySelector('b').after(adminBtn);adminBtn.onclick=()=>go('admin');
+const adminBtn=document.createElement('button');adminBtn.textContent='⚙ Admin';adminBtn.hidden=true;N.querySelector('b').after(adminBtn);adminBtn.onclick=()=>go('admin');window.vgGoAdmin=()=>go('admin');
 N.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const go_=b.dataset.h=='Support'?'help':b.textContent.trim()=='My bookings'?'book':'';if(go_){e.stopImmediatePropagation();go(go_)}},true);
 
 /* pages */

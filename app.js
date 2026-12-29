@@ -1,7 +1,7 @@
 (()=>{
 const q=new URLSearchParams(location.search),demo=q.get('demo'),R=document.documentElement;
 const solo=matchMedia('(display-mode: standalone)').matches||!!navigator.standalone;
-let app=!q.has('web')&&(solo||q.has('app')||matchMedia('(max-width:600px)').matches||(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=600));
+let app=!q.has('web')&&(solo||q.has('app'));
 let back=false;try{back=Date.now()-(+localStorage.getItem('vg_back')||0)<6e5;if(solo)localStorage.setItem('vg_inst','1')}catch(e){}
 try{if(app||Date.now()-(+localStorage.getItem('vg_back')||0)<6e5)sessionStorage.setItem('vg_app','1');app=app||(!q.has('web')&&sessionStorage.getItem('vg_app')=='1');localStorage.removeItem('vg_back')}catch(e){}
 const el=(h)=>{document.body.insertAdjacentHTML('beforeend',h);return document.body.lastElementChild};
@@ -19,6 +19,7 @@ const NAV=[['Home',I.Home],['Dashboard',I.Category],['Updates',0],['Store',1],['
 const vn=el('<div id="vgx-vn">'+NAV.map(([k,d])=>`<button data-t="${k}" aria-label="${k}">${d===1?'<img class="bag" src="bag-nav.png" alt="">':d?`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`:'<img class="bell" src="bell.png" alt="">'}<span>${k}</span></button>`).join('')+'</div>');
 const vs=el('<div id="vgx-vs"><div><p>Add money to VEGA Vault</p><button data-a="100">₹100</button><button data-a="500">₹500</button><button data-a="1000">₹1000</button><input type="number" min="10" max="50000" placeholder="Amount (₹10 – ₹50,000)"><button class="go">Add money</button></div></div>');
 const an=el('<div id="vgx-an"></div>');
+const ab=document.createElement('button');ab.dataset.t='Admin';ab.setAttribute('aria-label','Admin');ab.hidden=true;ab.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Admin</span>';vn.insertBefore(ab,vn.children[vn.children.length-1]);
 const $=s=>document.querySelector(s),auth=()=>{const b=$('#tb #auth button');b&&b.click()};
 const sel=t=>[...vn.children].forEach(b=>b.classList.toggle('on',b.dataset.t==t));sel('Home');
 const close=()=>{const m=$('#modal');if(m)m.classList.remove('on');if($('#stage').classList.contains('open'))$('#back').click()};
@@ -79,6 +80,7 @@ setTimeout(checkNew,0);setInterval(()=>{if(!document.hidden)checkNew()},30000);
 /* system bars take the screen colour */
 document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content='#fffdf3');
 vn.onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;
+if(t=='Admin'){closeAn();close();sel('Home');window.vgGoAdmin&&vgGoAdmin();return}
 closeFold();const so=$('#vgx-soon');so&&fadeOut(so);$('#vgx-me')&&fadeOut($('#vgx-me'));if(t=='Updates'){sel(t);return openAn()}
 closeAn();close();$('#va')&&$('#va').classList.remove('on');window.closePost&&closePost();window.setOpen&&setOpen(false);sel(t);
 if(t=='Home')va.scrollTo({top:0,behavior:'smooth'});
@@ -88,7 +90,7 @@ if(t=='Profile')user?openMe():openLogin()};
 /* login + vault */
 let user=null,sb=null;
 const getSb=()=>sb||window.vsb||(window.supabase&&typeof CFG!='undefined'&&(sb=window.supabase.createClient(CFG.url,CFG.key)));
-function paint(p){const m=$('#vgx-vme'),b=$('#vgx-vbal');user=p;m.classList.toggle('av',!!p);b.hidden=!p;m.textContent=p&&!p.avatar?(p.username||p.name||'U')[0].toUpperCase():p?'':'Login';m.style.backgroundImage=p&&p.avatar?`url("${p.avatar}")`:'';if(p)b.firstChild.textContent='₹'+Number(p.wallet||0).toLocaleString('en-IN')}
+function paint(p){const m=$('#vgx-vme'),b=$('#vgx-vbal');user=p;ab.hidden=!(p&&(p.role==='admin'||p.role==='management'));m.classList.toggle('av',!!p);b.hidden=!p;m.textContent=p&&!p.avatar?(p.username||p.name||'U')[0].toUpperCase():p?'':'Login';m.style.backgroundImage=p&&p.avatar?`url("${p.avatar}")`:'';if(p)b.firstChild.textContent='₹'+Number(p.wallet||0).toLocaleString('en-IN')}
 async function load(){if(demo)return paint(demo=='in'?{username:'Axter',wallet:1250}:null);
 try{const c=getSb();if(!c){setTimeout(load,300);return}
 const u=(await c.auth.getSession()).data.session?.user;if(!u)return paint(null);
