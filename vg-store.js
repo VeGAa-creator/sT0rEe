@@ -172,15 +172,55 @@ const CSS=`
 .vgs .rv.in{opacity:1;transform:none}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 /* tabs */
-.vgs .sg-tabs{display:flex;justify-content:space-around;align-items:center;margin:24px var(--g) 0;background:var(--ink);border-radius:99px;padding:8px}
+.vgs .sg-tabs{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 12px);margin:0 auto;width:calc(100% - 36px);max-width:440px;height:72px;box-sizing:border-box;z-index:14;display:grid;grid-template-columns:1fr 1fr 64px 1fr 1fr;align-items:center;background:var(--ink);border-radius:99px;padding:8px}
 .vgs .sg-tabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;color:#9ca3af;font-size:var(--fs-xs);padding:8px 10px;border-radius:99px;background:none}
 .vgs .sg-tabs button.on{background:var(--accent);color:#fff}
 .vgs .sg-tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
 @media (prefers-reduced-motion:reduce){.vgs *,.vgs *::before,.vgs *::after{animation:none!important;transition:none!important}.vgs .rv{opacity:1;transform:none}}
+
+/* ---- screens 2: header, segmented mode, offer, tiles, rewards, settings rows ---- */
+.vgs .sg-top{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;padding:4px var(--g) 14px}
+.vgs .sg-top small{display:block;color:var(--ink2);font-size:var(--fs-xs)}
+.vgs .sg-top b{display:block;font-size:var(--fs-md);font-weight:800}
+.vgs .sg-av{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;display:grid;place-items:center}
+.vgs .sg-coins{background:#fff;border-radius:99px;padding:9px 13px;font-weight:800;font-size:var(--fs-xs);color:var(--accent)}
+.vgs .sg-seg{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:99px;padding:4px;margin:0 var(--g) 16px}
+.vgs .sg-seg button{padding:10px;border-radius:99px;font-weight:700;font-size:var(--fs-sm);background:none}
+.vgs .sg-seg button.on{background:var(--ink);color:#fff}
+.vgs .sg-offer{margin:0 var(--g) 16px;background:#fff;border-radius:22px;padding:18px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px}
+.vgs .sg-offer small{display:block;color:var(--accent);font-size:var(--fs-xs);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.vgs .sg-offer b{font-size:var(--fs-md);line-height:1.3}
+.vgs .sg-tiles2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 var(--g) 16px}
+.vgs .sg-tile2{background:#fff;border-radius:20px;padding:16px;text-align:left;font-weight:700;font-size:var(--fs-sm);min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
+.vgs .sg-tile2 small{display:block;color:var(--ink2);font-weight:500;font-size:var(--fs-xs);margin-top:4px}
+.vgs .sg-ctile{height:118px;border-radius:22px;background:var(--c);color:var(--fg,#fff);text-align:left;padding:16px;font-weight:800;font-size:var(--fs-md);display:flex;flex-direction:column;justify-content:space-between}
+.vgs .sg-ctile small{font-size:var(--fs-xs);font-weight:600;opacity:.85}
+.vgs .sg-ctiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 var(--g);margin:0 0 14px}
+.vgs .sg-cut{display:flex;align-items:center;justify-content:space-between;margin:0 var(--g) 12px;background:#fff;border-radius:20px;padding:14px 16px;font-size:var(--fs-sm)}
+.vgs .sg-code{margin:0 var(--g);background:#fff;border-radius:26px;padding:24px;text-align:center}
+.vgs .sg-code small{color:var(--ink2);font-size:var(--fs-sm)}
+.vgs .sg-code b{display:block;font-size:var(--fs-lg);letter-spacing:.14em;margin:12px 0 4px;font-weight:800}
+.vgs .sg-bars{height:86px;margin:14px auto 0;max-width:260px;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,#fff 3px 5px,var(--ink) 5px 6px,#fff 6px 10px,var(--ink) 10px 14px,#fff 14px 16px)}
+.vgs .sg-para{margin:0 var(--g) 12px;background:#fff;border-radius:20px;padding:16px;font-size:var(--fs-sm);color:var(--ink2);line-height:1.55}
+.vgs .sg-para b{display:block;color:var(--ink);font-size:var(--fs-md);margin-bottom:6px}
+.vgs .sg-danger{color:#B42318}
+.vgs .sg-pill{font-size:var(--fs-xs);font-weight:700;padding:4px 10px;border-radius:99px;background:var(--paper);color:var(--ink2)}
+.vgs .sg-pill.ok{background:var(--accent);color:#fff}
+.vgs .sg-list .row[data-a]:active{background:var(--paper)}
+.vgs .sg-step{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:14px 16px;margin:0 var(--g) 10px;font-size:var(--fs-sm)}
+
+/* centre slot: the main app bar shrinks into this hamburger when the store is open */
+.vgs .sg-mid{justify-self:center;width:56px;height:56px;border-radius:50%;background:var(--accent);position:relative;display:block}
+.vgs .sg-mid::before{content:"";position:absolute;left:50%;top:50%;width:22px;height:2px;margin:-1px 0 0 -11px;border-radius:2px;background:#fff;box-shadow:0 -7px 0 #fff,0 7px 0 #fff}
+html.vapp body.vg-st #vgx-vn{left:50%!important;right:auto!important;width:56px!important;height:56px!important;max-width:56px!important;min-width:0!important;bottom:calc(env(safe-area-inset-bottom) + 20px)!important;margin:0!important;transform:translateX(-50%)!important;border-radius:50%!important;background:#0055FF!important;border:0!important;box-shadow:none!important;padding:0!important;justify-content:center!important;overflow:hidden!important;z-index:15!important;transition:left .55s cubic-bezier(.2,.8,.2,1),width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1),border-radius .55s,background .55s,bottom .55s,max-width .55s!important}
+html.vapp #vgx-vn{transition:left .55s cubic-bezier(.2,.8,.2,1),width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1),border-radius .55s,background .55s,bottom .55s,max-width .55s}
+html.vapp body.vg-st #vgx-vn button{opacity:0!important;pointer-events:none!important;transition:opacity .15s!important}
+html.vapp body.vg-st #vgx-vn::before{content:"";position:absolute;left:50%;top:50%;width:22px;height:2px;margin:-1px 0 0 -11px;border-radius:2px;background:#fff;box-shadow:0 -7px 0 #fff,0 7px 0 #fff;opacity:1;transition:opacity .25s .4s}
+html.vapp #vgx-vn::before{opacity:0}
 `;
 const norm=(x,i=0)=>({...x,colour:x.colour||['blue','black','mist'][i%3],details:Array.isArray(x.details)?x.details:[],images:Array.isArray(x.images)?x.images:[]});
 const S={view:'home',cat:'All',q:'',items:[],banners:[],posts:[],ui:{...DEF_UI},cart:{},fav:new Set(),cur:null,curPost:null,qty:1,demo:true,root:null,splashed:false,
- profile:{name:'',phone:'',email:'',dob:'',notify:true},pop:null,bump:false,gl:null,io:null};
+ profile:{name:'',phone:'',email:'',dob:'',notify:true},mode:'delivery',role:'',cutlery:1,coins:0,orders:null,pop:null,bump:false,gl:null,io:null,scrollP:0,scrolled:false};
 const item=id=>S.items.find(x=>x.id==id);
 const cats=()=>['All',...new Set(S.items.map(x=>x.category).filter(Boolean))];
 const filtered=()=>S.items.filter(i=>(S.cat=='All'||i.category==S.cat)&&(!S.q||i.name.toLowerCase().includes(S.q)));
@@ -193,48 +233,64 @@ const url=p=>!p?'':/^https?:/.test(p)?p:(db()?db().storage.from('post-images').g
 const media=(path,colour,label,cls)=>`<div class="${cls}" style="--c:${col(colour)};--fg:${fgOf(colour)}">${path?`<img src="${E(url(path))}" alt="">`:`<span>${E((label||'?')[0])}</span>`}</div>`;
 const imgOf=i=>(i.images&&i.images[0])||'';
 const span=()=>+S.ui.cols===3?' c3':'';
-let rvIdx=0;const rv=(html,extra='')=>{const i=rvIdx++;return `<div class="rv ${extra}" style="--i:${Math.min(i,8)}">${html}</div>`};
+let rvIdx=0;
+const initial=()=>(S.profile.name||'V').trim()[0].toUpperCase();
 function card(i){const f=S.fav.has(String(i.id));const pop=S.pop==String(i.id)?' pop':'';
  return `<article class="sg-card${span()} rv" style="--i:${Math.min(rvIdx++,8)}" data-open="${E(i.id)}"><div class="sg-img" style="--c:${col(i.colour)};--fg:${fgOf(i.colour)}">${imgOf(i)?`<img src="${E(url(imgOf(i)))}" alt="">`:`<span>${E((i.name||'?')[0])}</span>`}<button class="sg-fav${f?' on':''}${pop}" data-a="fav" data-id="${E(i.id)}" aria-label="Favourite">${ICO.fav}</button></div><b>${E(i.name)}</b><small>${E(i.category)}</small><div class="sg-row"><strong>${rub(i.price)}</strong><button class="sg-add" data-a="add" data-id="${E(i.id)}" aria-label="Add to cart">+</button></div></article>`}
 function grid(list){rvIdx=0;return `<div class="sg-grid">${list.map(card).join('')||'<p class="sg-empty">No items here yet.</p>'}</div>`}
+function topBar(){return `<div class="sg-top"><button class="sg-av" data-a="profile" aria-label="Account">${initial()}</button><div><small>Hello${S.profile.name?'':''}</small><b>${E(S.profile.name||'Welcome')}</b></div><button class="sg-coins" data-a="rewards">${S.coins} coins</button><button class="sg-ib" data-a="profile" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button></div>`}
+function modeSeg(){return `<div class="sg-seg" role="tablist"><button class="${S.mode=='delivery'?'on':''}" data-a="mode" data-v="delivery">Delivery</button><button class="${S.mode=='restaurant'?'on':''}" data-a="mode" data-v="restaurant">Restaurant</button></div>`}
 function heroBlock(){return `<section class="sg-hero" data-gl><canvas class="sg-gl" aria-hidden="true"></canvas><div class="sg-hero-in"><div class="sg-kick">VEGA Store</div><h1>What are you eating today?</h1><p>Pay from your wallet or UPI in seconds. Fresh every morning.</p><button class="sg-btn m" data-a="menu">Order now</button></div></section>`}
 function bannerBlock(){if(S.ui.bannerOn!='yes'||!S.banners.length)return '';
- return `<div class="sg-banners">${S.banners.map((b,k)=>`<article class="sg-ban" style="--c:${col(b.colour)};--fg:${fgOf(b.colour)}">${b.image?`<img src="${E(url(b.image))}" alt="">`:''}<div class="sg-bt"><b>${E(b.title)}</b><small>${E(b.subtitle||'')}</small><button class="${bs()}" data-a="bopen" data-id="${E(b.item_id||'')}">${b.item_id?'Order now':'See menu'}</button></div></article>`).join('')}</div>`}
+ return `<div class="sg-banners">${S.banners.map(b=>`<article class="sg-ban" style="--c:${col(b.colour)}">${b.image?`<img src="${E(url(b.image))}" alt="">`:''}<div class="sg-bt"><b>${E(b.title)}</b><small>${E(b.subtitle||'')}</small><button class="${bs()}" data-a="bopen" data-id="${E(b.item_id||'')}">${b.item_id?'Order now':'See menu'}</button></div></article>`).join('')}</div>`}
 function postsBlock(){if(!S.posts.length)return '';
- return `<div class="sg-posts">${S.posts.map(p=>`<article class="sg-pc"><div class="pi" style="--c:${col(p.colour)};--fg:${fgOf(p.colour)}">${p.image?`<img src="${E(url(p.image))}" alt="">`:''}</div><div class="pb"><b>${E(p.title)}</b><p>${E(p.body||'')}</p><button class="${bs()}" data-a="pread" data-id="${E(p.id)}">${p.item_id?'View item':'Read more'}</button></div></article>`).join('')}</div>`}
+ return `<div class="sg-posts">${S.posts.map(p=>`<article class="sg-pc"><div class="pi" style="--c:${col(p.colour)}">${p.image?`<img src="${E(url(p.image))}" alt="">`:''}</div><div class="pb"><b>${E(p.title)}</b><p>${E(p.body||'')}</p><button class="${bs()}" data-a="pread" data-id="${E(p.id)}">${p.item_id?'View item':'Read more'}</button></div></article>`).join('')}</div>`}
 function sec(t,btn){return `<div class="sg-sec"><h2>${t}</h2>${btn?'<button data-a="menu">See all</button>':''}</div>`}
+function offer(){const f=S.items[0];return `<div class="sg-offer"><div><small>Personal offer</small><b>${f?E(f.name)+' is 5% off this week':'Welcome offer for you'}</b></div><button class="${bs()}" data-a="${f?'openitem':'menu'}" data-id="${f?E(f.id):''}">Order</button></div>`}
+function tiles2(){return `<div class="sg-tiles2"><button class="sg-tile2" data-a="go" data-v="referral">Referral programme<small>Invite friends, earn coins</small></button><button class="sg-tile2" data-a="go" data-v="orders">Order history<small>Track and repeat orders</small></button></div>`}
 function catsBlock(){return `${sec('Categories',1)}<div class="sg-chips">${cats().map(c=>`<button data-cat="${E(c)}" class="${c==S.cat?'on':''}">${E(c)}</button>`).join('')}</div>`}
+function catTiles(){const list=cats().filter(c=>c!='All');const tone=['blue','black','mist'];
+ return `<div class="sg-ctiles">${list.map((c,k)=>{const n=S.items.filter(x=>x.category==c).length;const cc=tone[k%3];return `<button class="sg-ctile" style="--c:${col(cc)};--fg:${fgOf(cc)}" data-cat="${E(c)}"><span>${E(c)}</span><small>${n} item${n==1?'':'s'}</small></button>`}).join('')}</div>`}
 function popular(){return `${sec('Popular now',0)}${grid(S.items.slice(0,4))}`}
 function home(){rvIdx=0;
  const seq={top:['posts','banner','cats','grid'],after_banner:['banner','posts','cats','grid'],bottom:['banner','cats','grid','posts']}[S.ui.postPos]||['banner','posts','cats','grid'];
  const B={banner:()=>bannerBlock()?`${sec('Offers',0)}${bannerBlock()}`:'',posts:()=>postsBlock()?`${sec('From the kitchen',0)}${postsBlock()}`:'',cats:catsBlock,grid:popular};
- return heroBlock()+seq.map(k=>B[k]()).join('')}
-function menu(){return `<div class="sg-q-wrap" style="display:block;padding:0 var(--g)"><input class="sg-q" data-q placeholder="Search the menu" value="${E(S.q)}" aria-label="Search"></div>
-<div class="sg-chips-wrap" style="display:block;padding:0"><div class="sg-chips">${cats().map(c=>`<button data-cat="${E(c)}" class="${c==S.cat?'on':''}">${E(c)}</button>`).join('')}</div></div>
+ return topBar()+modeSeg()+heroBlock()+offer()+tiles2()+seq.map(k=>B[k]()).join('')}
+function menu(){return `<div style="padding:0 var(--g)"><input class="sg-q" data-q placeholder="Search the menu" value="${E(S.q)}" aria-label="Search" style="margin:0 0 14px;width:100%;box-sizing:border-box"></div>
+${catTiles()}<div class="sg-chips-wrap" style="display:block;padding:0"><div class="sg-chips">${cats().map(c=>`<button data-cat="${E(c)}" class="${c==S.cat?'on':''}">${E(c)}</button>`).join('')}</div></div>
 <div id="sgm">${grid(filtered())}</div>`}
 function itemView(i){const q=S.qty;
  return `<section class="sg-spost">${media(imgOf(i),i.colour,i.name,'sg-pimg')}<div class="sg-pb"><small>${E(i.category)}</small><h2>${E(i.name)}</h2><div class="sg-price">${rub(i.price)}</div>
 ${i.description?`<p class="sg-desc">${E(i.description)}</p>`:''}
 ${i.post_text?`<span class="sg-tag">${E(i.post_text)}</span>`:''}
 ${i.details.length?`<dl class="sg-det">${i.details.map(([k,v])=>`<div><dt>${E(k)}</dt><dd>${E(v)}</dd></div>`).join('')}</dl>`:''}</div>
-<div class="sg-qtyrow" style="padding:0 var(--g)"><div class="sg-qty"><button data-a="minus" aria-label="Less">−</button><b>${q}</b><button data-a="plus" aria-label="More">+</button></div><button class="${bs()} block" style="flex:1" data-a="addp" data-id="${E(i.id)}">Add to cart · ${rub(i.price*q)}</button></div></section>`}
+<div class="sg-qtyrow" style="padding:0 var(--g)"><div class="sg-qty"><button data-a="minus" aria-label="Less">−</button><b>${q} pc</b><button data-a="plus" aria-label="More">+</button></div><button class="${bs()} block" style="flex:1" data-a="addp" data-id="${E(i.id)}">Add to cart · ${rub(i.price*q)}</button></div></section>`}
 function storePost(p){const i=item(p.item_id);
  return `<section class="sg-spost">${media(p.image,p.colour,p.title,'sg-pimg')}<div class="sg-pb"><small>From the kitchen</small><h2>${E(p.title)}</h2><p class="sg-desc">${E(p.body||'')}</p>${i?`<button class="${bs()} block" data-a="openitem" data-id="${E(i.id)}">View ${E(i.name)}</button>`:''}</div></section>`}
-function favs(){const L=S.items.filter(i=>S.fav.has(String(i.id)));return L.length?grid(L):`<div class="sg-blank"><div class="sg-bask"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg></div><h2>No favourites yet</h2><p>Tap the heart on any item to save it here.</p></div>`}
+function favs(){const L=S.items.filter(i=>S.fav.has(String(i.id)));return L.length?grid(L):`<div class="sg-blank"><div class="sg-bask"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg></div><h2>No favourites yet</h2><p>Tap the heart on any item to save it here.</p><button class="${bs()}" data-a="menu">Browse menu</button></div>`}
 function cart(){const L=cartLines();
- if(!L.length)return `<section class="sg-blank"><div class="sg-bask" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M10 26h44l-5 26H15z"/><path d="M22 26l10-16 10 16"/></svg></div><h2>Your cart is empty</h2><p>Add something tasty from the menu.</p><button class="${bs()}" data-a="menu">Browse menu</button></section>`;
- return `<section>${sec('Your cart',0)}${L.map(l=>`<div class="sg-line">${media(imgOf(l.i),l.i.colour,l.i.name,'sg-th')}<div><b>${E(l.i.name)}</b><small>${rub(l.i.price)} each</small></div><div class="sg-qty"><button data-a="dec" data-id="${E(l.i.id)}" aria-label="Less">−</button><b>${l.q}</b><button data-a="inc" data-id="${E(l.i.id)}" aria-label="More">+</button></div></div>`).join('')}
+ if(!L.length)return `<section class="sg-blank"><div class="sg-bask" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M10 26h44l-5 26H15z"/><path d="M22 26l10-16 10 16"/></svg></div><h2>Your cart is empty</h2><p>Add something tasty from the menu.</p><button class="${bs()}" data-a="menu">Go to menu</button></section>`;
+ return `<section>${modeSeg()}${sec('Your cart',0)}${L.map(l=>`<div class="sg-line">${media(imgOf(l.i),l.i.colour,l.i.name,'sg-th')}<div><b>${E(l.i.name)}</b><small>${rub(l.i.price)} each</small></div><div class="sg-qty"><button data-a="dec" data-id="${E(l.i.id)}" aria-label="Less">−</button><b>${l.q}</b><button data-a="inc" data-id="${E(l.i.id)}" aria-label="More">+</button></div></div>`).join('')}
+<div class="sg-cut"><span>Cutlery sets</span><div class="sg-qty"><button data-a="cdec" aria-label="Less">−</button><b>${S.cutlery}</b><button data-a="cinc" aria-label="More">+</button></div></div>
 <div class="sg-total"><span>Total</span><b>${rub(total())}</b></div><div class="sg-cartbtn"><button class="${bs()} block" data-a="checkout">Checkout · ${rub(total())}</button></div></section>`}
-function rewards(){return `${sec('Rewards',0)}<div class="sg-coin"><small>Your VEGA coins</small><b>0</b></div>${sec('How it works',0)}<div class="sg-list"><div class="row"><span>Earn coins on every order</span></div><div class="row"><span>Use coins at checkout</span></div><div class="row"><span>Coins never expire</span></div></div>`}
+function rewards(){return `${sec('Your coins',0)}<div class="sg-coin"><small>Available coins</small><b>${S.coins}</b></div>${sec('Member code',0)}<div class="sg-code"><small>Show this code at the counter</small><div class="sg-bars" aria-hidden="true"></div><b>VEGA-${initial()}${(S.profile.phone||'0000').slice(-4)}</b></div>${sec('How it works',0)}<div class="sg-para"><b>Earn</b>Get coins on every order.</div><div class="sg-para"><b>Use</b>Apply coins at checkout.</div><div class="sg-para"><b>Expiry</b>Coins never expire.</div>`}
+function orders(){if(S.orders===null)return `<div class="sg-blank"><p>Loading your orders…</p></div>`;
+ if(!S.orders.length)return `<div class="sg-blank"><h2>No orders yet</h2><p>Your orders will show here after checkout.</p><button class="${bs()}" data-a="menu">Browse menu</button></div>`;
+ return `${sec('Recent orders',0)}${S.orders.map(o=>`<div class="sg-step"><div><b>${E(o.item)}</b><small style="display:block;color:var(--ink2);font-size:var(--fs-xs)">#${E(o.id)} · ${E(o.when||'')}</small></div><div style="text-align:right"><b>${rub(o.amount)}</b><div><span class="sg-pill${o.status=='confirmed'?' ok':''}">${E(o.status)}</span></div></div></div>`).join('')}`}
+function referral(){return `${sec('Invite friends',0)}<div class="sg-para"><b>Your code</b>VEGA-${initial()}${(S.profile.phone||'0000').slice(-4)}</div><div class="sg-para"><b>How it works</b>Share your code. When a friend places their first order, you both get coins.</div><div class="sg-step"><span>Friends joined</span><b>0</b></div><div style="padding:0 var(--g)"><button class="${bs()} block" data-a="copyref">Copy invite code</button></div>`}
+function payments(){return `${sec('Payment methods',0)}<div class="sg-step"><div><b>UPI</b><small style="display:block;color:var(--ink2);font-size:var(--fs-xs)">Pay with any UPI app</small></div><span class="sg-pill ok">Default</span></div><div class="sg-step"><div><b>Wallet balance</b><small style="display:block;color:var(--ink2);font-size:var(--fs-xs)">Use your VEGA balance</small></div><span class="sg-pill">Available</span></div><div class="sg-step"><div><b>Cards</b><small style="display:block;color:var(--ink2);font-size:var(--fs-xs)">Coming soon</small></div><span class="sg-pill">Soon</span></div>`}
+function legal(){return `${sec('Legal documents',0)}<div class="sg-para"><b>Terms of use</b>By using the VEGA store you agree to these terms. Prices include applicable taxes.</div><div class="sg-para"><b>Privacy</b>We store only the details you give us, such as name, phone and email, to run your orders.</div><div class="sg-para"><b>Refunds</b>Refunds are reviewed by the VEGA team after payment is verified.</div>`}
 function profile(){const p=S.profile,tg=(k,on)=>`<button class="sg-tg${on?' on':''}" data-a="tg" data-k="${k}" aria-label="Toggle"></button>`;
  return `${sec('Your details',0)}<div class="sg-list"><label>Name<input data-p="name" type="text" value="${E(p.name)}" placeholder="Your name"></label><label>Phone<input data-p="phone" type="text" value="${E(p.phone)}" placeholder="Phone number"></label><label>Email<input data-p="email" type="text" value="${E(p.email)}" placeholder="Email"></label><label>Birthday<input data-p="dob" type="text" value="${E(p.dob)}" placeholder="DD/MM/YYYY"></label></div>
-${sec('Settings',0)}<div class="sg-list"><div class="row"><span>Offers and updates</span>${tg('notify',p.notify)}</div><div class="row" data-a="rewards"><span>Rewards</span><span>›</span></div><div class="row" data-a="fullprofile"><span>Orders and account</span><span>›</span></div></div>`}
+${S.role=='admin'||S.role=='management'?`${sec('Admin',0)}<div class="sg-list"><div class="row" data-a="adminstore"><span>Manage store (banners, posts, items, look)</span><span>›</span></div></div>`:''}${sec('Settings',0)}<div class="sg-list"><div class="row"><span>Offers and updates</span>${tg('notify',p.notify)}</div><div class="row" data-a="go" data-v="fav"><span>Favourites</span><span>›</span></div><div class="row" data-a="go" data-v="rewards"><span>Rewards</span><span>›</span></div><div class="row" data-a="go" data-v="payments"><span>Payment methods</span><span>›</span></div><div class="row" data-a="go" data-v="referral"><span>Referral</span><span>›</span></div><div class="row" data-a="go" data-v="orders"><span>Order history</span><span>›</span></div><div class="row" data-a="go" data-v="legal"><span>Legal documents</span><span>›</span></div><div class="row" data-a="fullprofile"><span>Account and login</span><span>›</span></div><div class="row" data-a="fullprofile"><span class="sg-danger">Delete account</span><span>›</span></div></div>`}
 function splash(){return `<div class="sg-splash"><div><b>VEGA</b><small>Store</small></div></div>`}
-function head(){const t={home:'Store',menu:'Menu',fav:'Favourites',cart:'Cart',profile:'Profile',item:'Item',spost:'Post',rewards:'Rewards'}[S.view]||'Store';
- const sub=['item','spost','rewards'].includes(S.view);
- return `<header class="sg-h${S.view=='home'&&S.scrolled?' sm':''}">${sub?`<button class="sg-ib" data-a="back" aria-label="Back">‹</button>`:`<button class="sg-ib" data-a="exit" aria-label="Close store">✕</button>`}<b>${t}</b></header>`}
+const TITLES={home:'Store',menu:'Menu',fav:'Favourites',cart:'Cart',profile:'Profile',item:'Item',spost:'Post',rewards:'Rewards',orders:'Order history',referral:'Referral',payments:'Payment methods',legal:'Legal documents'};
+const SUB=['item','spost','rewards','orders','referral','payments','legal','fav'];
+function head(){const t=TITLES[S.view]||'Store';
+ return `<header class="sg-h${S.view=='home'&&S.scrolled?' sm':''}">${SUB.includes(S.view)?`<button class="sg-ib" data-a="back" aria-label="Back">‹</button>`:`<button class="sg-ib" data-a="exit" aria-label="Close store">✕</button>`}<b>${t}</b></header>`}
 function tabs(){const n=count();const t=(v,l)=>`<button data-a="tab" data-v="${v}" class="${S.view==v||(S.view=='item'&&v=='menu')?'on':''}">${ICO[v]}<span>${l}</span>${v=='cart'&&n?`<em class="sg-badge${S.bump?' bump':''}">${n}</em>`:''}</button>`;
- return `<nav class="sg-tabs" aria-label="Store">${t('home','Home')}${t('menu','Menu')}${t('fav','Favourites')}${t('cart','Cart')}${t('profile','Profile')}</nav>`}
+ return `<nav class="sg-tabs" aria-label="Store">${t('home','Home')}${t('menu','Menu')}<span class="sg-mid" data-a="exit" role="button" aria-label="Back to app"></span>${t('cart','Cart')}${t('profile','Profile')}</nav>`}
+/* WebGL hero */
 /* WebGL hero: soft blue-to-ink flow. Falls back to the CSS gradient when WebGL is missing. */
 function startGL(){if(S.gl){S.gl.stop();S.gl=null}
  const c=S.root&&S.root.querySelector('.sg-gl');if(!c||REDUCE)return;
@@ -266,12 +322,16 @@ function paint(){if(!S.root)return;
  if(S.view=='splash'){S.root.innerHTML=splash();return}
  if(S.view=='item'&&!item(S.cur))S.view='home';
  if(S.view=='spost'&&!S.curPost)S.view='home';
- const body={home,menu,fav:favs,cart,profile,rewards,item:()=>itemView(item(S.cur)),spost:()=>storePost(S.curPost)}[S.view]();
+ const body={home,menu,fav:favs,cart,profile,rewards,orders,referral,payments,legal,item:()=>itemView(item(S.cur)),spost:()=>storePost(S.curPost)}[S.view]();
  const sc=S.root.scrollTop;
  S.root.innerHTML=head()+`<main>${body}</main>`+tabs();S.root.scrollTop=sc;S.pop=null;S.bump=false;
  startGL();reveal();onScroll()}
-function closeStore(){const n=S.root;S.root=null;if(S.gl){S.gl.stop();S.gl=null}if(S.io)S.io.disconnect();if(n)n.remove();document.querySelector('#vgx-vn [data-t=Home]')?.click()}
-function goto(v){S.view=v;paint();if(S.root)S.root.scrollTop=0}
+function closeStore(){const n=S.root;S.root=null;document.body.classList.remove('vg-st');if(S.gl){S.gl.stop();S.gl=null}if(S.io)S.io.disconnect();if(n)n.remove();document.querySelector('#vgx-vn [data-t=Home]')?.click()}
+function goto(v){S.view=v;paint();if(S.root)S.root.scrollTop=0;if(v=='orders')loadOrders()}
+async function loadOrders(){const c=db();let rows=null;
+ try{const u=(await c.auth.getSession()).data.session?.user;if(u){const r=await c.from('orders').select('id,item,amount,pay_amount,status,created_at').eq('user_id',u.id).order('created_at',{ascending:false}).limit(30);if(!r.error&&r.data)rows=r.data}}catch(e){}
+ S.orders=rows?rows.map(o=>({id:o.id,item:o.item,amount:o.pay_amount||o.amount,status:o.status,when:o.created_at?new Date(o.created_at).toLocaleDateString('en-IN'):''})):[];
+ if(S.view=='orders')paint()}
 function act(a,b){const id=b.dataset.id;
  switch(a){
   case 'exit':return closeStore();
@@ -279,8 +339,12 @@ function act(a,b){const id=b.dataset.id;
   case 'tab':return goto(b.dataset.v);
   case 'menu':return goto('menu');
   case 'profile':return goto('profile');
+  case 'go':return goto(b.dataset.v);
+  case 'adminstore':closeStore();return setTimeout(()=>window.vgCards&&vgCards.open(),60);
   case 'rewards':return goto('rewards');
   case 'fullprofile':return document.querySelector('#vgx-vn [data-t=Profile]')?.click();
+  case 'mode':S.mode=b.dataset.v;return paint();
+  case 'copyref':{const code='VEGA-'+initial()+(S.profile.phone||'0000').slice(-4);try{navigator.clipboard&&navigator.clipboard.writeText(code)}catch(e){}b.textContent='Copied: '+code;return}
   case 'fav':S.fav.has(String(id))?S.fav.delete(String(id)):S.fav.add(String(id));S.pop=String(id);return paint();
   case 'add':add(id,1);S.bump=true;return paint();
   case 'addp':add(id,S.qty);S.qty=1;S.bump=true;return goto('cart');
@@ -288,6 +352,8 @@ function act(a,b){const id=b.dataset.id;
   case 'minus':S.qty=Math.max(1,S.qty-1);return paint();
   case 'inc':add(id,1);S.bump=true;return paint();
   case 'dec':add(id,-1);return paint();
+  case 'cinc':S.cutlery=Math.min(5,S.cutlery+1);return paint();
+  case 'cdec':S.cutlery=Math.max(0,S.cutlery-1);return paint();
   case 'openitem':S.cur=id;S.qty=1;return goto('item');
   case 'bopen':if(id){S.cur=id;S.qty=1;return goto('item')}return goto('menu');
   case 'pread':{const p=S.posts.find(x=>x.id==id);if(!p)return;if(p.item_id&&item(p.item_id)){S.cur=p.item_id;S.qty=1;return goto('item')}S.curPost=p;return goto('spost')}
@@ -312,15 +378,19 @@ async function load(){let items=null,banners=null,posts=null,ui=null;const c=db(
   items=a.data&&a.data.length?a.data:null;banners=b.data&&b.data.length?b.data:null;posts=p.data&&p.data.length?p.data:null;ui=u.data?.value||null}catch(e){}}
  S.items=(items||SAMPLE.items).map((x,i)=>norm(x,i));
  S.banners=banners||SAMPLE.banners;S.posts=posts||SAMPLE.posts;
- S.ui={...DEF_UI,...(ui||{})};S.demo=!items}
+ S.ui={...DEF_UI,...(ui||{})};S.demo=!items;
+ try{const u=c&&(await c.auth.getSession()).data.session?.user;if(u){const r=await c.from('profiles').select('name,phone,wallet,role').eq('id',u.id).single();if(r.data){S.profile.name=S.profile.name||r.data.name||'';S.profile.phone=S.profile.phone||r.data.phone||'';S.coins=Math.round(r.data.wallet||0);S.role=r.data.role||''}}}catch(e){}}
+let navHooked=false;
 async function open(){
  if(!document.getElementById('vgx-store-css'))document.head.insertAdjacentHTML('beforeend',`<style id="vgx-store-css">${CSS}</style>`);
  S.root&&S.root.remove();
  const root=document.createElement('div');root.id='vgx-soon';root.className='vgs';
  document.body.append(root);S.root=root;root.onclick=onClick;root.oninput=onInput;
  root.addEventListener('scroll',onScroll,{passive:true});
- if(!S.splashed){S.splashed=true;S.view='splash';paint();setTimeout(()=>{if(S.root===root&&S.view=='splash'){S.view='home';paint()}},REDUCE?0:1100)}
- else{S.view='home';paint()}
- await load();if(S.root===root&&S.view!='splash')paint()}
+ document.body.classList.add('vg-st');
+ if(!navHooked){navHooked=true;const nav=document.getElementById('vgx-vn');
+  nav&&nav.addEventListener('click',e=>{if(document.body.classList.contains('vg-st')&&!e.target.closest('button'))closeStore()})}
+ S.view='home';paint();
+ await load();if(S.root===root&&S.view=='home')paint()}
 window.vgStore={open};
 })();
