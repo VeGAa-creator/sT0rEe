@@ -10,6 +10,7 @@ if(!solo&&(phone||ev))vi.className='on';
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(!solo)vi.className='on'});
 addEventListener('appinstalled',()=>vi.className='');
 vi.onclick=async()=>{ev=ev||window.vgBip;if(ev){ev.prompt();await ev.userChoice;ev=window.vgBip=null;return}
+ if(!/pwa\.html$/.test(location.pathname)){location.href='pwa.html?install';return}
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),h=el(`<div id="vgx-how"><div><b>VEGA app install karein</b><p>${ios?'Safari mein is site ko kholein, Share button dabayein, phir “Add to Home Screen”.':'Chrome mein is site ko kholein, ⋮ menu dabayein, phir “Install app” ya “Add to Home screen”.'}</p><button>OK</button></div></div>`);h.onclick=e=>{if(e.target==h||e.target.tagName=='BUTTON')h.remove()}};
 if('serviceWorker' in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(!app)return;R.classList.add('vapp');try{localStorage.removeItem('vx_auth_pending')}catch(e){}
@@ -77,8 +78,8 @@ async function openAn(){
 const dot=v=>vn.querySelector('[data-t=Updates]').classList.toggle('new',v);
 const checkNew=async()=>{const c=getSb();if(!c)return setTimeout(checkNew,500);const {data}=await c.from('announcements').select('created_at').order('created_at',{ascending:false}).limit(1);let s='';try{s=localStorage.getItem('vg_seen')||''}catch(e){}dot(!!data?.[0]&&data[0].created_at!==s&&!an.classList.contains('on'))};
 setTimeout(checkNew,0);setInterval(()=>{if(!document.hidden)checkNew()},30000);
-document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="vg-admin.css?v=49">');
-{const n=document.createElement('script');n.src='vg-admin.js?v=49';document.body.append(n)}
+document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="vg-admin.css?v=51">');
+{const n=document.createElement('script');n.src='vg-admin.js?v=51';document.body.append(n)}
 /* system bars take the screen colour */
 document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content='#fffdf3');
 vn.onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;
@@ -129,7 +130,7 @@ for(let i=0;i<M;i++){
   layer.append(e);C.push(e);
   /* motion trail: copies of the card art, moved and faded on the GPU */
   const art=e.querySelector('.bg').style.backgroundImage;
-  GH.push([1,2].map(()=>{const g=document.createElement('i');g.className='gh';g.style.backgroundImage=art;e.querySelector('.msh').after(g);return g}));
+  GH.push([1].map(()=>{const g=document.createElement('i');g.className='gh';g.style.backgroundImage=art;e.querySelector('.msh').after(g);return g}));
 }
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp=v=>Math.max(0,Math.min(1,v)),lerp=(a,b,u)=>a+(b-a)*u;
@@ -141,7 +142,7 @@ const slotOf=(i,p)=>((((i+p)%R)+R)%R)-HALF;
 function draw(dt){
  const w=innerWidth,h=innerHeight;
  const FW=Math.min(w*.86,360),FH=FW*.66,FL=(w-FW)/2,MID=h*.5-FH/2;STEPY=Math.max(38,(h*.92-FH)/(R-1));
- const p=Math.max(0,(t-T0)/STEP)+pDrag;
+ const p=Math.min(2,Math.max(0,t-T0))/STEP+pDrag;
  /* speed of the user's own scrolling drives blur and sound */
  const dv=dt?(pDrag-pPrev)/dt:0;pPrev=pDrag;sv=still?0:sv+(dv-sv)*(1-Math.exp(-14*(dt||.016)));if(Math.abs(sv)<.06)sv=0;vel=Math.abs(sv);
  const step=Math.round(pDrag);if(step!==pStep){if(pStep!==null&&vel>.15)SFX.card(((-step%M)+M)%M,vel);pStep=step}
@@ -160,7 +161,7 @@ function draw(dt){
   else if(e._f){GH[i].forEach(g=>{g.style.opacity=0;g.style.visibility='hidden'});e._f=0}
   if(e._w!=FW){e._w=FW;e.style.left=FL+'px';e.style.width=FW+'px';e.style.height=FH+'px'}
   e.style.transform=`translate3d(0,${Y.toFixed(1)}px,0) scale(${SC.toFixed(4)},${(SC*(1+Math.min(.06,vel*.012))).toFixed(4)})`;
-  const o=clamp(O).toFixed(3),n=(Math.round(INFO*20)/20)+'';
+  const o=clamp(O).toFixed(3),n=(Math.round(INFO*5)/5)+'';
   if(e._o!==o)e.style.opacity=e._o=o;if(e._z!==Z)e.style.zIndex=e._z=Z;if(e._n!==n)(e._bn||(e._bn=e.querySelector('.bnr'))).style.setProperty('--info',e._n=n);
  });
 }
@@ -172,7 +173,7 @@ folders();credits();
 const seen=new IntersectionObserver(l=>l.forEach(x=>{x.target.classList.toggle('pop',x.isIntersecting);if(x.isIntersecting&&va.scrollTop>40)SFX.folder(+x.target.dataset.k)}),{threshold:.7});
 va.querySelectorAll('#vgx-fd .fd').forEach(n=>seen.observe(n));
 (function f(now){const dt=Math.min((now-(last||now))/1000,.05);last=now;if(!still)t+=dt;
- const tg=-Math.min(va.scrollTop,RUN)/PER;pDrag+=(tg-pDrag)*(1-Math.exp(-11*dt));if(Math.abs(tg-pDrag)<.0008)pDrag=tg;
+ const tg=-Math.min(va.scrollTop,RUN)/PER;pDrag+=(tg-pDrag)*(1-Math.exp(-28*dt));if(Math.abs(tg-pDrag)<.0008)pDrag=tg;
  const key=t<T0+2?t:pDrag+'|'+vel+'|'+innerWidth+'|'+innerHeight;if(key===drawn)return requestAnimationFrame(f);
  if(!va.classList.contains('off')&&va.scrollTop<RUN+va.clientHeight&&!ov&&!$('#vgx-pl')&&!$('#vgx-me')&&!an.classList.contains('on')){draw(dt);drawn=key}requestAnimationFrame(f)})(performance.now());
 }
@@ -332,34 +333,20 @@ function credits(){const fd=$('#vgx-fd');fd.insertAdjacentHTML('afterend',`<foot
  /* page ends in a curl; scrolling further peels it and shows the credits behind */
  const end=$('#vgx-end'),tail=document.createElement('div'),sh=document.createElement('div'),gap=document.createElement('div');
  tail.id='vgx-tail';sh.id='vgx-sh';gap.id='vgx-gap';fd.before(tail);tail.append(sh,gap);sh.append(fd);va.append(end);
- sh.insertAdjacentHTML('beforeend','<svg id="vgx-curl" aria-hidden="true"><defs><linearGradient id="vgxPg" gradientUnits="userSpaceOnUse"><stop stop-color="#777b83"/><stop offset=".09" stop-color="#c4c7cd"/><stop offset=".26" stop-color="#fff"/><stop offset=".55" stop-color="#eceef1"/><stop offset=".85" stop-color="#d3d6dc"/><stop offset="1" stop-color="#f4f5f7"/></linearGradient></defs><path class="c1"/><path class="s1"/><path class="pg" fill="url(#vgxPg)"/><path class="hl"/></svg>');
- const Q=c=>sh.querySelector('#vgx-curl '+c),gr=Q('#vgxPg'),pg=Q('.pg'),hl=Q('.hl'),SH=[Q('.s1')],CR=[Q('.c1')],FOOT=90,RUNP=640;
- let W=0,H=0,cur=0,goal=0,raf=0,start=0,last=0,pv=0;
- const cut=(pts,f,keep)=>{const o=[];pts.forEach((A,i)=>{const B=pts[(i+1)%pts.length],x=f(A)*keep,y=f(B)*keep;if(x>=0)o.push(A);if(x*y<0){const k=x/(x-y);o.push([A[0]+(B[0]-A[0])*k,A[1]+(B[1]-A[1])*k])}});return o};
- const N=q=>q[0].toFixed(1)+' '+q[1].toFixed(1);
- const draw=p=>{if(!W)return;const e=p*p*(3-2*p),a=104*Math.pow(W*7/104,e),b=104+e*150,
-  f=([x,y])=>(W-x)/a+(H-y)/b-1,len=Math.hypot(1/a,1/b),n2=len*len,nx=-1/a/len,ny=-1/b/len,k=1-.68*e,
-  kept=cut([[0,-60],[W,-60],[W,H],[0,H]],f,1),off=cut([[0,0],[W,0],[W,H],[0,H]],f,-1),
-  back=off.map(q=>{const m=(1+k)*f(q)/n2;return[q[0]+m/a,q[1]+m/b]}),
-  on=off.map(q=>Math.abs(f(q))<1e-6),crease=off.filter((_,i)=>on[i]);
-  fd.style.clipPath=`polygon(${kept.map(q=>q[0].toFixed(1)+'px '+q[1].toFixed(1)+'px').join(',')})`;
-  end.style.setProperty('--o',Math.min(1,.15+e*1.2).toFixed(2));
-  if(crease.length<2)return;
-  /* flap outline: paper edges bow a little, the crease rolls over */
-  const cx=back.reduce((s,q)=>s+q[0],0)/back.length,cy=back.reduce((s,q)=>s+q[1],0)/back.length;
-  let d='M'+N(back[0]),far=1;
-  back.forEach((A,i)=>{const j=(i+1)%back.length,B=back[j],mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2;
-   let ex=B[1]-A[1],ey=A[0]-B[0];const l=Math.hypot(ex,ey)||1;ex/=l;ey/=l;if(ex*(mx-cx)+ey*(my-cy)<0){ex=-ex;ey=-ey}
-   const bow=on[i]&&on[j]?Math.min(16,l*.05):on[i]||on[j]?-Math.min(22,l*.09):0;
-   d+='Q'+N([mx+ex*bow,my+ey*bow])+' '+N(B);far=Math.max(far,(A[0]-crease[0][0])*nx+(A[1]-crease[0][1])*ny)});
-  d+='Z';
-  const [P,R]=crease,mx=(P[0]+R[0])/2,my=(P[1]+R[1])/2;
-
-  gr.setAttribute('x1',mx);gr.setAttribute('y1',my);gr.setAttribute('x2',mx+nx*far);gr.setAttribute('y2',my+ny*far);
-  pg.setAttribute('d',d);hl.setAttribute('d',d);
-  SH.forEach((s,i)=>{s.setAttribute('d',d);s.setAttribute('transform',`translate(${-5-i*5-e*6} ${-7-i*7-e*8})`)});
-  CR.forEach((c,i)=>c.setAttribute('d','M'+N([P[0]-nx*i*7,P[1]-ny*i*7])+'L'+N([R[0]-nx*i*7,R[1]-ny*i*7])))};
- const tick=t=>{const was_=cur;const dt=Math.min(.05,last?(t-last)/1000:.016);last=t;if(calmA){cur=goal}else{cur+=(goal-cur)*(1-Math.exp(-24*dt))}if(Math.abs(goal-cur)<.0008){cur=goal;pv=0}if(Math.abs(cur-was_)>1e-5||!tick.n){draw(cur);tick.n=1}sh.dataset.busy=cur==goal?'':'1';if(cur==goal){raf=0;last=0}else raf=requestAnimationFrame(tick)};
+ const pc=document.createElement('div'),pi=document.createElement('div');pc.id='vgx-pc';pi.id='vgx-pi';pi.append(fd);pc.append(pi);sh.append(pc);
+ sh.insertAdjacentHTML('beforeend','<i class="vfl sdw" aria-hidden="true"></i><i class="vfl pap" aria-hidden="true"></i>');
+ const sdw=sh.querySelector('.sdw'),pap=sh.querySelector('.pap'),FOOT=90,RUNP=640,S=600;
+ let W=0,H=0,cur=0,goal=0,raf=0,start=0,last=0;
+ const mx=m=>`matrix(${m.map(v=>v.toFixed(6)).join(',')})`;
+ const draw=p=>{if(!W)return;const e=p*p*(3-2*p),a=104*Math.pow(W*7/104,e),b=104+e*150;window.vgPeel={a,b,W,H};const len=Math.hypot(1/a,1/b),nx=1/a/len,ny=1/b/len,tx=ny,ty=-nx;
+  /* clip box: its bottom edge lies on the crease; the inner layer gets the exact inverse, so the page itself never moves */
+  const big=2*(W+H+a+b),sx=big/W,sy=big/H,A=tx*sx,B=ty*sx,C=nx*sy,D=ny*sy,E=W-a/2-A*W/2-C*H,F=H-b/2-B*W/2-D*H,det=A*D-B*C;
+  pc.style.transform=mx([A,B,C,D,E,F]);pi.style.transform=mx([D/det,-B/det,-C/det,A/det,(C*F-D*E)/det,(B*E-A*F)/det]);
+  /* folded flap: one painted triangle mapped onto the fold */
+  const r=(2-.68*e)/len,kx=W-r*nx,ky=H-r*ny,m=mx([(W-kx)/S,(H-b-ky)/S,(W-a-kx)/S,(H-ky)/S,kx,ky]);
+  pap.style.transform=m;sdw.style.transform=`translate(${(-9-e*8).toFixed(1)}px,${(-12-e*10).toFixed(1)}px) ${m}`;
+  end.style.setProperty('--o',Math.min(1,.15+e*1.2).toFixed(2))};
+ const tick=t=>{const was_=cur;const dt=Math.min(.05,last?(t-last)/1000:.016);last=t;if(calmA){cur=goal}else{cur+=(goal-cur)*(1-Math.exp(-30*dt))}if(Math.abs(goal-cur)<.0008){cur=goal;pv=0}if(Math.abs(cur-was_)>1e-5||!tick.n){draw(cur);tick.n=1}sh.dataset.busy=cur==goal?'':'1';if(cur==goal){raf=0;last=0}else raf=requestAnimationFrame(tick)};
  let top=0,shown=false;const onScroll=()=>{const on=va.scrollTop>=top;if(on!=shown)end.classList.toggle('on',shown=on);goal=Math.max(0,Math.min(1,(va.scrollTop-start)/RUNP));if(!raf)raf=requestAnimationFrame(tick)};
  const size=()=>{const vh=va.clientHeight;if(!vh||!sh.offsetHeight)return;W=sh.offsetWidth;H=sh.offsetHeight;sh.style.top=Math.min(0,vh-FOOT-H)+'px';gap.style.height=(RUNP+FOOT)+'px';
   start=tail.offsetTop+H-vh+FOOT;top=tail.offsetTop;onScroll();draw(cur)};
@@ -395,43 +382,7 @@ start();
  if(was&&back&&inst&&!solo){const n=el('<div id="vgx-done" role="status"><b>Login ho gaya ✓</b><span>App mein lautne ke liye upar ✕ dabayein.</span><input type="password" placeholder="Naya app password (6+)" autocomplete="new-password"><button class="sp">App password set karein</button><em></em><button class="ok">Yahin use karein</button></div>');n.querySelector('.ok').onclick=()=>n.remove();
   n.querySelector('.sp').onclick=async()=>{const v=n.querySelector('input').value,m=n.querySelector('em');if(v.length<6)return m.textContent='Kam se kam 6 letters.';const r=await db.auth.updateUser({password:v}),u=(await db.auth.getSession()).data.session?.user;m.textContent=r.error?r.error.message:'Ho gaya ✓ Ab app mein '+(u?.email||'apne email')+' aur is password se login karein.'}}
 })().catch(e=>console.log('VGX',e.stack));
-/* snow (web app only): soft lit flakes, settles on visible card tops, shaken off by movement and touch */
-(()=>{if(!R.classList.contains('vapp')||calm)return;
- const cv=document.createElement('canvas');cv.id='vgx-snow';cv.setAttribute('aria-hidden','true');document.body.append(cv);
- const g=cv.getContext('2d'),B=5,MAX=13,air=[],piles=new Map();let W,H,els=[],scanAt=-1e9,last=0,touch=null;
- const fit=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cv.style.width=W+'px';cv.style.height=H+'px';g.setTransform(d,0,0,d,0,0)};fit();addEventListener('resize',fit);
- const spr=document.createElement('canvas');spr.width=spr.height=32;{const c=spr.getContext('2d'),r=c.createRadialGradient(13,12,1,16,16,15);r.addColorStop(0,'#fff');r.addColorStop(.5,'#f4f7fff0');r.addColorStop(.75,'#b9c4d699');r.addColorStop(1,'#b9c4d600');c.fillStyle=r;c.fillRect(0,0,32,32)}
- const move=e=>{const n=performance.now(),p=touch;touch={x:e.clientX,y:e.clientY,t:n,vx:p&&n-p.t<120?e.clientX-p.x:0,vy:p&&n-p.t<120?e.clientY-p.y:0}};
- ['pointerdown','pointermove'].forEach(n=>addEventListener(n,move,{capture:true,passive:true}));
- addEventListener('touchmove',e=>move(e.touches[0]),{capture:true,passive:true});
- const shed=(p,r,i,amt)=>{const h=Math.min(p.h[i],amt);if(h<.3)return;p.h[i]-=h;if(air.length<260)air.push({x:r.left+i*B,y:r.top-h,vx:(Math.random()-.5)*40,vy:20+Math.random()*40,r:1+h*.28,fall:1})};
- const frame=t=>{const dt=Math.min(.05,(t-last)/1000||.016);last=t;
-  if(document.getElementById('vgx-sh')?.dataset.busy||document.getElementById('ad45')){g.clearRect(0,0,W,H);return requestAnimationFrame(frame)}
-  if(t-scanAt>300){scanAt=t;els=[...document.querySelectorAll('#vgx-fd .fd,#vgx-vl .c')];for(const [el,p] of piles)if(!el.isConnected)piles.delete(el);
-   for(const el of els){const r=el.getBoundingClientRect(),n=Math.max(1,Math.floor(r.width/B));let p=piles.get(el);if(!p||Math.abs(p.h.length-n)>3)piles.set(el,p={h:new Float32Array(n),see:[],x:r.left,y:r.top});
-    for(let i=0;i<p.h.length;i+=4){const top=document.elementFromPoint(r.left+i*B+2,r.top+9);p.see[i/4]=!!top&&el.contains(top)}}}
-  g.clearRect(0,0,W,H);const tops=[];
-  for(const el of els){const p=piles.get(el);if(!p)continue;const r=el.getBoundingClientRect(),n=p.h.length,moved=Math.hypot(r.left-p.x,r.top-p.y);p.x=r.left;p.y=r.top;
-   if(r.bottom<0||r.top>H)continue;
-   if(moved>2.5)for(let k=0;k<Math.min(8,moved/3);k++)shed(p,r,Math.random()*n|0,2+moved*.15);
-   if(touch&&t-touch.t<90&&Math.abs(touch.y-r.top)<34)for(let i=0;i<n;i++)if(Math.abs(r.left+i*B-touch.x)<26)shed(p,r,i,4);
-   tops.push({p,r});
-   /* draw each visible run as one smooth, shaded drift */
-   for(let i=0;i<n;){if(!p.see[i>>2]||p.h[i]<.4){i++;continue}let k=i;while(k<n&&p.see[k>>2]&&p.h[k]>=.4)k++;
-    const x=m=>r.left+m*B+B/2,gr=g.createLinearGradient(0,r.top-MAX,0,r.top+3);gr.addColorStop(0,'#fff');gr.addColorStop(.65,'#eef2f9');gr.addColorStop(1,'#bcc6d8');
-    g.beginPath();g.moveTo(x(i)-B,r.top+2);for(let m=i;m<k;m++){const nx=m+1<k?p.h[m+1]:0;g.quadraticCurveTo(x(m),r.top-p.h[m],x(m)+B/2,r.top-(p.h[m]+nx)/2)}
-    g.lineTo(x(k-1)+B,r.top+2);g.closePath();g.fillStyle=gr;g.shadowColor='#3a456033';g.shadowBlur=5;g.shadowOffsetY=2;g.fill();g.shadowBlur=g.shadowOffsetY=0;i=k}}
-  if(air.length<130&&Math.random()<.45){const z=Math.random();air.push({x:Math.random()*W,y:-8,z,vx:0,vy:28+z*62,r:1.2+z*2.6,ph:Math.random()*6.3})}
-  const wind=Math.sin(t/4200)*13+5;
-  for(let i=air.length-1;i>=0;i--){const f=air[i],py=f.y;
-   if(f.fall)f.vy+=420*dt;else{f.ph+=dt*1.6;f.vx+=(Math.sin(f.ph)*14+wind-f.vx)*dt*2;f.vy+=(28+f.z*62-f.vy)*dt*2}
-   if(touch&&t-touch.t<120){const dx=f.x-touch.x,dy=f.y-touch.y,d=Math.hypot(dx,dy);if(d<70&&d>1){const k=1-d/70;f.vx+=(dx/d*520+touch.vx*30)*k*dt;f.vy+=(dy/d*520+touch.vy*30)*k*dt}}
-   f.x+=f.vx*dt;f.y+=f.vy*dt;let gone=f.y>H+10;
-   if(!f.fall&&f.z>.3)for(const {p,r} of tops){const c=Math.floor((f.x-r.left)/B);if(c<0||c>=p.h.length||!p.see[c>>2])continue;const top=r.top-p.h[c];
-    if(py<top&&f.y>=top){for(let d=-2;d<=2;d++){const m=c+d;if(m>=0&&m<p.h.length){const edge=Math.min(1,(Math.min(m,p.h.length-1-m)+1)/6);p.h[m]=Math.min(MAX*edge,p.h[m]+f.r*.35/(1+Math.abs(d)))}}gone=true;break}}
-   if(gone){air.splice(i,1);continue}
-   g.globalAlpha=f.fall?1:.55+f.z*.45;g.drawImage(spr,f.x-f.r*1.5,f.y-f.r*1.5,f.r*3,f.r*3);g.globalAlpha=1}
-  requestAnimationFrame(frame)};
- requestAnimationFrame(frame)})();
+/* snow: separate file, web app only */
+if(app){const n=document.createElement('script');n.src='vg-snow.js?v=51';document.body.append(n)}
 
 })();

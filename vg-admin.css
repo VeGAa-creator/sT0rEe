@@ -1,5 +1,5 @@
 /* admin: chat-bubble panel. Each feature is one bubble that opens in place */
-#ad45{position:fixed;inset:0;z-index:15;background:#f7f1e9;color:#141210;overflow-y:auto;overscroll-behavior:contain;padding:calc(max(env(safe-area-inset-top,0px),44px) + 10px) 14px calc(env(safe-area-inset-bottom) + 120px);box-sizing:border-box;font:500 14px/1.35 'Inter Tight',Inter,system-ui,sans-serif;animation:adin .45s cubic-bezier(.22,1,.36,1)}
+#ad45{position:fixed;inset:0;z-index:15;background:#f7f1e9;color:#141210;overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom) + 120px);box-sizing:border-box;font:500 14px/1.35 'Inter Tight',Inter,system-ui,sans-serif;animation:adin .45s cubic-bezier(.22,1,.36,1)}
 @keyframes adin{from{opacity:0;transform:translateY(30px)}}
 #ad45>header{display:flex;align-items:center;gap:12px;margin:0 4px 14px}
 #ad45 h1{margin:0;flex:1;font:700 38px/1.1 'Inter Tight',Inter,system-ui,sans-serif;letter-spacing:-1.2px;color:#141210}
@@ -51,7 +51,7 @@ html.vapp body.ad #vgx-vn button svg{stroke:currentColor}
 html.vapp body.ad #vgx-vn button span{color:inherit!important}
 html.vapp body.ad #vgx-vn button img{filter:grayscale(1) opacity(.55)}
 html.vapp body.ad #vgx-vn button.on img{filter:grayscale(1) brightness(2)}
-html.vapp body.ad,html.vapp body.ad::before,html.vapp body.ad::after{background:#f7f1e9!important}
+html.vapp body.ad{background:#f7f1e9!important}
 body.ad #vgx-snow{display:none}
 @media(prefers-reduced-motion:reduce){#ad45,#ad45 *{animation:none!important;transition:none!important}}
 html.vapp body.ad #vgx-vn button img{filter:brightness(0) opacity(.45)}

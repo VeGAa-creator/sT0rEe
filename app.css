@@ -576,8 +576,6 @@ html.vapp #vgx-vi{left:14px;right:auto}
 /* peel */
 #vgx-curl .glue{fill:none;stroke:#fff4c8;stroke-width:1.3;stroke-linecap:round;opacity:.85}
 #vgx-curl .c1{stroke-width:14;opacity:.2}
-#vgx-sh #vgx-fd{will-change:clip-path}
-#vgx-sh .fd{will-change:transform}
 
 /* v41: smooth — nothing that repaints every frame */
 #vgx-vl .c{will-change:transform,opacity;backface-visibility:hidden}
@@ -697,11 +695,8 @@ body:has(#vgx-an.on) #vgx-vn{z-index:19!important;display:flex!important;visibil
 
 /* v47: no black bars in the installed app. Cream fills the top (notch) and bottom (gesture bar) safe areas */
 html.vapp,html.vapp body,html.vapp #vgx-va{background:#f4efd8!important;animation:none!important}
-html.vapp body::before,html.vapp body::after{content:'';position:fixed;left:0;right:0;background:#f4efd8;pointer-events:none;z-index:2147483600}
-html.vapp body::before{top:0;height:max(env(safe-area-inset-top,0px),44px)}
-html.vapp body::after{bottom:0;height:max(env(safe-area-inset-bottom,0px),12px)}
 html.vapp #vgx-va{top:0;bottom:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
-html.vapp #vgx-vh{top:max(env(safe-area-inset-top,0px),0px)}
+html.vapp #vgx-vh{top:0}
 
 /* v48: login splash in black & white, Plopp-style page peel between the two screens */
 #vgx-pl{background:#fff!important;color:#000!important}
@@ -742,10 +737,19 @@ html.vapp #vgx-vh{top:max(env(safe-area-inset-top,0px),0px)}
 #vgx-pl .pl-hill{transition:transform .6s cubic-bezier(.7,0,.2,1)}
 #vgx-pl.form .pl-hill{height:220px;border-radius:50% 50% 0 0/55% 55% 0 0;transform:translateY(105%)}
 #vgx-pl .pl-x{z-index:3}
-html.vapp body:has(#vgx-pl)::before,html.vapp body:has(#vgx-pl)::after{background:#fff}
 @media(prefers-reduced-motion:reduce){#vgx-pl .pl-g,.pl-d{transition:none!important;animation:none!important}}
 
 /* v49: home cards, directional motion blur from two composited ghost layers */
 #vgx-vl .c{transition:none}
-#vgx-vl .c .gh{position:absolute;inset:0 3%;z-index:-1;border-radius:22px;background-size:cover;background-position:center;filter:blur(7px);opacity:0;visibility:hidden;pointer-events:none;will-change:transform,opacity}
+#vgx-vl .c .gh{position:absolute;inset:0 3%;z-index:-1;border-radius:22px;background-size:cover;background-position:center;opacity:0;visibility:hidden;pointer-events:none;will-change:transform,opacity}
 .form .pl-eye{box-shadow:0 0 0 2px #14151a}
+
+/* v50: transform-only page peel */
+#vgx-sh{overflow:clip}
+#vgx-pc,#vgx-pi{transform-origin:0 0;will-change:transform}
+#vgx-pc{overflow:hidden}
+#vgx-sh .vfl{position:absolute;left:0;top:0;width:600px;height:600px;transform-origin:0 0;will-change:transform;pointer-events:none;z-index:3;clip-path:path('M600 0Q300 40 0 0Q40 300 0 600Z')}
+#vgx-sh .pap{background:linear-gradient(315deg,#777b83 50%,#c4c7cd 54%,#fff 63%,#eceef1 77%,#d3d6dc 91%,#f4f5f7)}
+#vgx-sh .sdw{background:#0000002e}
+/* v50: endless text shimmer repainted the header every frame */
+#vgx-vh .eu{animation:none!important}

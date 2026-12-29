@@ -11,6 +11,10 @@ Never commit or share the service role key.
 
 ## Website aur web app
 - Website (default): `https://USERNAME.github.io/REPO/` ko browser mein kholein.
-- Web app: "Install app" / "Add to Home Screen" karke icon se kholein.
+- Web app: "Install app" / "Add to Home Screen" karke icon se kholein (entry page `pwa.html`, ise delete na karein).
+- Purana installed app ho to pehle uninstall karke dobara install karein.
 - Installed app mein bhi website dekhni ho: URL ke aage `?web=1`.
 - Browser mein app UI test karna ho: URL ke aage `?app=1`.
+
+## Snow
+Sirf web app ke main page par. Code `vg-snow.js` mein hai: flakes ki ginti `MAXF`, shake ki sensitivity `jolt>11`.

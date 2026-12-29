@@ -1,5 +1,5 @@
 self.addEventListener('install',()=>self.skipWaiting());
-self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>l.length?l[0].focus():clients.openWindow('./')))});
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>l.length?l[0].focus():clients.openWindow('./pwa.html')))});
 
 /* images and videos: serve from cache, refresh in background */
 const C='vega-img-v1';
