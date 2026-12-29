@@ -700,7 +700,7 @@ html,body{background:linear-gradient(160deg,#4d525c 0%,#7a808b 45%,#b4bac4 100%)
 /* MutationObserver callbacks: ek frame mein ek hi baar (lag fix) */
 (()=>{const N=window.MutationObserver;window.MutationObserver=class extends N{constructor(cb){let q=[],s=0;super((r,o)=>{for(const x of r)q.push(x);if(s)return;s=1;const run=()=>{s=0;const x=q;q=[];cb(x,o)};document.hidden?setTimeout(run,200):requestAnimationFrame(run)})}}})();
 </script>
-<script>addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.vgBip=e})</script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="icon-192-v3.png"><link rel="stylesheet" href="app.css?v=55">
+<script>addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.vgBip=e})</script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="icon-192-v4.png"><link rel="stylesheet" href="app.css?v=55">
 </head><body><div id="boot"><b class="gold">V<em>€</em>GA STOR<em>€</em></b><img src="a/loading.gif" alt="Loading" width="160" height="120" style="object-fit:cover"></div>
 <main id="stage"><div id="wash"></div>
 <div class="a dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
@@ -3018,7 +3018,7 @@ const show=async()=>{if(document.documentElement.classList.contains('vapp')||doc
 setTimeout(show,5000);setInterval(show,60000);
 })();
 </script>
-<script src="app.js?v=59"></script>
+<script src="app.js?v=61"></script>
 <script src="vg-money.js?v=58"></script>
 </body></html><style>
 .gt .st{contain:strict}#post .gt figure{backface-visibility:hidden}#post .gt figure img{box-shadow:0 12px 28px #000a}.gfl{opacity:.6;contain:strict}

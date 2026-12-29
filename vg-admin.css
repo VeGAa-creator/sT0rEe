@@ -58,3 +58,12 @@ html.vapp body.ad #vgx-vn button img{filter:brightness(0) opacity(.45)}
 html.vapp body.ad #vgx-vn button.on img{filter:brightness(0) invert(1)}
 html.vapp body.ad #vgx-vn button.on{flex:0 0 auto!important;width:auto!important;min-width:104px;padding:0 16px!important}
 html.vapp body.ad #vgx-vn button.on span{overflow:visible!important;max-width:none!important}
+
+/* smooth transitions */
+#ad45{animation:adIn .35s cubic-bezier(.2,.8,.2,1) both}
+#ad45 .ak{transition:margin .45s cubic-bezier(.2,.8,.2,1),transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+#ad45 .ak.on .ain>*{animation:adUp .45s cubic-bezier(.2,.8,.2,1) both}
+#ad45 .ak.on .ain>*:nth-child(2){animation-delay:.07s}#ad45 .ak.on .ain>*:nth-child(3){animation-delay:.14s}#ad45 .ak.on .ain>*:nth-child(n+4){animation-delay:.2s}
+#ad45 button{transition:transform .18s,opacity .2s}#ad45 button:active{transform:scale(.97)}
+@keyframes adIn{from{opacity:0}}@keyframes adUp{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){#ad45,#ad45 *{animation:none!important;transition:none!important}}

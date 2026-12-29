@@ -14,7 +14,7 @@ vi.onclick=async()=>{ev=ev||window.vgBip;if(ev){ev.prompt();await ev.userChoice;
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),h=el(`<div id="vgx-how"><div><b>Install VEGA app</b><p>${ios?'Open this site in Safari, tap Share, then “Add to Home Screen”.':'Open this site in Chrome, tap the ⋮ menu, then “Install app” ya “Add to Home screen”.'}</p><button>OK</button></div></div>`);h.onclick=e=>{if(e.target==h||e.target.tagName=='BUTTON')h.remove()}};
 if('serviceWorker' in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(!app)return;R.classList.add('vapp');try{localStorage.removeItem('vx_auth_pending')}catch(e){}
-const va=el('<div id="vgx-va"><div id="vgx-vl"></div></div>'),vh=el('<header id="vgx-vh"><b><img src="icon-192-v3.png" alt="">V<i class="eu">€</i>GA</b><button id="vgx-vme">Login</button><button id="vgx-vbal" hidden><span>₹0</span><i>+</i></button></header>');
+const va=el('<div id="vgx-va"><div id="vgx-vl"></div></div>'),vh=el('<header id="vgx-vh"><b><img src="icon-192-v4.png" alt="">V<i class="eu">€</i>GA</b><button id="vgx-vme">Login</button><button id="vgx-vbal" hidden><span>₹0</span><i>+</i></button></header>');
 const I={Home:'M4 10l8-6 8 6v9a1 1 0 01-1 1H5a1 1 0 01-1-1z',Category:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',Save:'M7 7h9v14l-4.5-3L7 21zM10 7V4h9v13l-3-2',Profile:'M12 4a4 4 0 110 8 4 4 0 010-8zM5 20c0-7 14-7 14 0z'};
 const NAV=[['Home',I.Home],['Dashboard',I.Category],['Updates',0],['Store',1],['Profile',I.Profile]];
 const vn=el('<div id="vgx-vn">'+NAV.map(([k,d])=>`<button data-t="${k}" aria-label="${k}">${d===1?'<img class="bag" src="bag-nav.png" alt="">':d?`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`:'<img class="bell" src="bell.png" alt="">'}<span>${k}</span></button>`).join('')+'</div>');
@@ -78,8 +78,8 @@ async function openAn(){
 const dot=v=>vn.querySelector('[data-t=Updates]').classList.toggle('new',v);
 const checkNew=async()=>{const c=getSb();if(!c)return setTimeout(checkNew,500);const {data}=await c.from('announcements').select('created_at').order('created_at',{ascending:false}).limit(1);let s='';try{s=localStorage.getItem('vg_seen')||''}catch(e){}dot(!!data?.[0]&&data[0].created_at!==s&&!an.classList.contains('on'))};
 setTimeout(checkNew,0);setInterval(()=>{if(!document.hidden)checkNew()},30000);
-document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="vg-admin.css?v=53">');
-{const n=document.createElement('script');n.src='vg-admin.js?v=53';document.body.append(n)}
+document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="vg-admin.css?v=54">');
+{const n=document.createElement('script');n.src='vg-admin.js?v=54';document.body.append(n)}
 /* system bars take the screen colour */
 document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content='#fffdf3');
 vn.onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;
@@ -383,6 +383,6 @@ start();
   n.querySelector('.sp').onclick=async()=>{const v=n.querySelector('input').value,m=n.querySelector('em');if(v.length<6)return m.textContent='At least 6 characters.';const r=await db.auth.updateUser({password:v}),u=(await db.auth.getSession()).data.session?.user;m.textContent=r.error?r.error.message:'Done. Now log in to the app with '+(u?.email||'your email')+' and this password.'}}
 })().catch(e=>console.log('VGX',e.stack));
 /* snow: separate file, web app only */
-if(app){const n=document.createElement('script');n.src='vg-snow.js?v=57';document.body.append(n);const u=document.createElement('script');u.src='vg-ui.js?v=58';document.body.append(u);const w=document.createElement('script');w.src='vg-profile.js?v=56';document.body.append(w);const st=document.createElement('script');st.src='vg-store.js?v=6';document.body.append(st)}
+if(app){const n=document.createElement('script');n.src='vg-snow.js?v=57';document.body.append(n);const u=document.createElement('script');u.src='vg-ui.js?v=58';document.body.append(u);const w=document.createElement('script');w.src='vg-profile.js?v=56';document.body.append(w);const st=document.createElement('script');st.src='vg-store.js?v=7';document.body.append(st)}
 
 })();
