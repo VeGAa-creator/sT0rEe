@@ -694,3 +694,11 @@ body:has(#vgx-an.on) #vgx-vn{z-index:19!important;display:flex!important;visibil
 .pl-sw-t{font-size:12px}
 .pl-msg{position:absolute;left:16px;right:16px;bottom:8px;margin:0;text-align:center;font-size:13px;font-weight:600;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#vgx-pl,#vgx-pl *{transition:none!important;animation:none!important}}
+
+/* v47: no black bars in the installed app. Cream fills the top (notch) and bottom (gesture bar) safe areas */
+html.vapp,html.vapp body,html.vapp #vgx-va{background:#f4efd8!important;animation:none!important}
+html.vapp body::before,html.vapp body::after{content:'';position:fixed;left:0;right:0;background:#f4efd8;pointer-events:none;z-index:2147483600}
+html.vapp body::before{top:0;height:max(env(safe-area-inset-top,0px),44px)}
+html.vapp body::after{bottom:0;height:max(env(safe-area-inset-bottom,0px),12px)}
+html.vapp #vgx-va{top:0;bottom:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+html.vapp #vgx-vh{top:max(env(safe-area-inset-top,0px),0px)}
