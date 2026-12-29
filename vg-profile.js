@@ -10,7 +10,7 @@ const load=async()=>{const s=(await db()?.auth.getSession())?.data.session;uid=s
  try{const c=JSON.parse(localStorage.getItem('vg_set_'+uid));if(c)S={...DEF,...c}}catch(e){}
  if(uid){const r=await run(db().from('user_settings').select('data').eq('user_id',uid).maybeSingle());if(r)S={...DEF,...r.data}}};
 const keep=()=>{try{localStorage.setItem('vg_set_'+uid,JSON.stringify(S))}catch(e){}};
-const save=async()=>{keep();if(uid)try{await run(db().from('user_settings').upsert({user_id:uid,data:S}))}catch(e){toast('Save nahi hua. user_settings.sql run hua hai?')}};
+const save=async()=>{keep();if(uid)try{await run(db().from('user_settings').upsert({user_id:uid,data:S}))}catch(e){toast('Could not save. Did you run user_settings.sql?')}};
 const day=d=>{const x=new Date(d),p=n=>String(n).padStart(2,'0'),[D,M,Y]=[p(x.getDate()),p(x.getMonth()+1),x.getFullYear()];return S.date=='MM/DD/YYYY'?`${M}/${D}/${Y}`:S.date=='YYYY-MM-DD'?`${Y}-${M}-${D}`:`${D}/${M}/${Y}`};
 const toast=m=>{const t=document.createElement('div');t.className='vgt';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2600)};
 
@@ -37,7 +37,7 @@ const page=(title,html,back,cls='vgs')=>{document.querySelectorAll('.vgs').forEa
  const p=document.createElement('div');p.className=cls+(S.theme=='Dark'||S.theme=='System'&&matchMedia('(prefers-color-scheme:dark)').matches?' dk':'');
  p.innerHTML=`<header><button data-b aria-label="Back">‹</button><h1>${title}</h1><button data-s aria-label="Search">⌕</button></header><div>${html}</div>`;document.body.append(p);
  $('[data-b]',p).onclick=()=>back?back():p.remove();
- $('[data-s]',p).onclick=()=>{let i=$('[data-f]',p);if(!i){$('header',p).insertAdjacentHTML('afterend','<input data-f placeholder="Is page mein khojein">');i=$('[data-f]',p);i.oninput=()=>p.querySelectorAll('.row').forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(i.value.toLowerCase()));}i.focus()};
+ $('[data-s]',p).onclick=()=>{let i=$('[data-f]',p);if(!i){$('header',p).insertAdjacentHTML('afterend','<input data-f placeholder="Search this page">');i=$('[data-f]',p);i.oninput=()=>p.querySelectorAll('.row').forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(i.value.toLowerCase()));}i.focus()};
  return p};
 const row=(k,icon,label,note='')=>`<button class="row" data-k="${E(k)}"><i>${icon}</i><span>${E(label)}</span><em>${E(note)}</em>›</button>`;
 const box=h=>`<div class="box">${h}</div>`;
@@ -45,40 +45,40 @@ const on=(p,fn)=>p.addEventListener('click',e=>{const b=e.target.closest('[data-
 
 /* settings */
 function settings(){
- const p=page('Settings',`<h2>Account</h2>${box(row('sign','👤',uid?'Signed in':'Sign in',email)+row('accounts','💳','Bank accounts & E-wallets',S.accounts.length)+row('categories','☷','Categories',S.categories.length)+row('currency','💱','Main currency',S.currency))}
- <h2>Preferences</h2>${box(row('theme','◐','Theme',S.theme)+row('date','🗓','Date format',S.date)+row('notify','🔔','Notifications'))}
+ const p=page('Settings',`<h2>Account</h2>${box(row('sign','',uid?'Signed in':'Sign in',email)+row('accounts','','Bank accounts & e-wallets',S.accounts.length)+row('categories','☷','Categories',S.categories.length)+row('currency','','Main currency',S.currency))}
+ <h2>Preferences</h2>${box(row('theme','◐','Theme',S.theme)+row('date','','Date format',S.date)+row('notify','','Notifications'))}
  <h2>Data management</h2>${box(row('export','⤴','Export data')+row('import','⤵','Import data')+row('backup','↺','Backup & Restore'))}`);
  p.classList.add('set');on(p,k=>SUB[k]())}
 const sub=(t,h)=>page(t,h,settings,'vgs set');
 const choose=(title,key,list)=>{const p=sub(title,box(list.map(v=>row(v,S[key]==v?'●':'○',v)).join('')));on(p,async v=>{S[key]=v;await save();settings()})};
-const editList=(title,key,hint)=>{const p=sub(title,box(S[key].map((v,i)=>row(i,'•',v,'Remove')).join('')||'<p class="row">Abhi kuch nahi hai.</p>')+`<input maxlength="40" placeholder="${hint}"><button class="main">Add</button>`);
+const editList=(title,key,hint)=>{const p=sub(title,box(S[key].map((v,i)=>row(i,'•',v,'Remove')).join('')||'<p class="row">Nothing here yet.</p>')+`<input maxlength="40" placeholder="${hint}"><button class="main">Add</button>`);
  on(p,async i=>{S[key]=S[key].filter((_,j)=>j!=i);await save();editList(title,key,hint)});
  $('.main',p).onclick=async()=>{const v=$('input',p).value.trim();if(!v)return;S[key]=[...S[key],v];await save();editList(title,key,hint)}};
 const orders=()=>uid?run(db().from('orders').select('*').eq('user_id',uid).order('created_at',{ascending:false})):[];
 const clean=d=>{const o={...DEF};for(const k in DEF){const v=d?.[k];if(v!=null&&typeof v==typeof DEF[k]&&Array.isArray(v)==Array.isArray(DEF[k]))o[k]=v}return o};
 const SUB={
  sign:async()=>{if(!uid){document.querySelectorAll('.vgs').forEach(n=>n.remove());return window.VA?.login()}const p=sub('Account',box(row('out','⏻','Log out',email)));on(p,async()=>{await db().auth.signOut();location.reload()})},
- accounts:()=>editList('Bank accounts & E-wallets','accounts','UPI ID ya wallet ka naam (account number nahi)'),
+ accounts:()=>editList('Bank accounts & e-wallets','accounts','UPI ID or wallet name (not account number)'),
  categories:()=>editList('Categories','categories','Nayi category'),
  currency:()=>choose('Main currency','currency',Object.keys(RATE)),
  theme:()=>choose('Theme','theme',['Light','Dark','System']),
  date:()=>choose('Date format','date',['DD/MM/YYYY','MM/DD/YYYY','YYYY-MM-DD']),
  notify:()=>{const p=sub('Notifications',box(Object.entries(S.notify).map(([k,v])=>row(k,v?'●':'○',k,v?'On':'Off')).join('')));on(p,async k=>{S.notify={...S.notify,[k]:!S.notify[k]};await save();SUB.notify()})},
- export:async()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({settings:S,orders:await orders()},null,2)],{type:'application/json'}));a.download='vega-data.json';a.click();toast('Export ho gaya')}catch(e){toast('Export nahi hua')}},
- import:()=>{const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>{try{const d=JSON.parse(await i.files[0].text());if(!d.settings)throw 0;S=clean(d.settings);await save();settings();toast('Settings import ho gayi')}catch(e){toast('Ye file sahi nahi hai')}};i.click()},
- backup:async()=>{if(!uid)return toast('Pehle login karein');let r;try{r=await run(db().from('user_settings').select('backup,backup_at').eq('user_id',uid).maybeSingle())}catch(e){return toast('user_settings.sql run karein')}
-  const p=sub('Backup & Restore',box(row('b','⤴','Backup now',r?.backup_at?day(r.backup_at):'Kabhi nahi')+row('r','↺','Restore backup')));
-  on(p,async k=>{try{if(k=='b'){await run(db().from('user_settings').upsert({user_id:uid,data:S,backup:S,backup_at:new Date().toISOString()}));toast('Backup ho gaya');SUB.backup()}else{if(!r?.backup)return toast('Koi backup nahi hai');S=clean(r.backup);await save();settings();toast('Restore ho gaya')}}catch(e){toast('Nahi hua. Dobara try karein.')}})}
+ export:async()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({settings:S,orders:await orders()},null,2)],{type:'application/json'}));a.download='vega-data.json';a.click();toast('Export done')}catch(e){toast('Export failed')}},
+ import:()=>{const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>{try{const d=JSON.parse(await i.files[0].text());if(!d.settings)throw 0;S=clean(d.settings);await save();settings();toast('Settings import ho gayi')}catch(e){toast('This file is not valid')}};i.click()},
+ backup:async()=>{if(!uid)return toast('Log in first');let r;try{r=await run(db().from('user_settings').select('backup,backup_at').eq('user_id',uid).maybeSingle())}catch(e){return toast('run user_settings.sql')}
+  const p=sub('Backup & Restore',box(row('b','⤴','Backup now',r?.backup_at?day(r.backup_at):'Never')+row('r','↺','Restore backup')));
+  on(p,async k=>{try{if(k=='b'){await run(db().from('user_settings').upsert({user_id:uid,data:S,backup:S,backup_at:new Date().toISOString()}));toast('Backup done');SUB.backup()}else{if(!r?.backup)return toast('No backup found');S=clean(r.backup);await save();settings();toast('Restore done')}}catch(e){toast('Failed. Please try again.')}})}
 };
 
 /* profile: saving goes through the existing edit form */
 async function profile(me){
  const f=$('.med',me),v=n=>f.elements[n].value,pic=$('.av2',me).innerHTML;
- const fields=[['name','👤','Name'],['username','@','Username'],['phone','📞','Phone'],['game_id','🎮','BGMI ID'],['discord_id','💬','Discord ID'],['bio','✎','Bio']];
+ const fields=[['name','','Name'],['username','@','Username'],['phone','','Phone'],['game_id','','BGMI ID'],['discord_id','','Discord ID'],['bio','✎','Bio']];
  const p=page('Profile',`<button class="ava" data-k="pic" aria-label="Change photo">${pic}</button><h2 style="text-align:center">${E(v('name'))}</h2>
- ${box(fields.map(([k,i,l])=>row(k,i,v(k)||'Add '+l,l)).join('')+`<div class="row"><i>✉</i><span>${E(email)}</span><em>Email</em></div>`)}
- <h2>My records</h2><div class="tiles">${['orders','tickets','enquiries'].map(t=>`<button class="tile" data-k="old">📄<br><br>${t[0].toUpperCase()+t.slice(1)}<small data-c="${t}">…</small></button>`).join('')}</div>
- <h2>More</h2>${box(row('banner','🖼','Edit banner')+row('set','⚙','Settings')+row('old','🛒','My orders & support'))}`);
+ ${box(fields.map(([k,i,l])=>row(k,i,v(k)||'Add '+l,l)).join('')+`<div class="row"><i></i><span>${E(email)}</span><em>Email</em></div>`)}
+ <h2>My records</h2><div class="tiles">${['orders','tickets','enquiries'].map(t=>`<button class="tile" data-k="old"><br><br>${t[0].toUpperCase()+t.slice(1)}<small data-c="${t}">…</small></button>`).join('')}</div>
+ <h2>More</h2>${box(row('banner','','Edit banner')+row('set','⚙','Settings')+row('old','','My orders & support'))}`);
  on(p,k=>{
   if(k=='pic'||k=='banner'){p.remove();f.hidden=false;f.querySelector(`[data-f="${k=='pic'?'avatar':'banner'}"]`).click();return}
   if(k=='set')return settings();

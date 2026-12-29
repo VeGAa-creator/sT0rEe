@@ -2,5 +2,5 @@
 /* Installed app ka entry page. Manifest ka scope sirf yahi file hai, isliye normal link browser mein website kholta hai.
    Yeh index.html hi load karta hai, code do jagah nahi rakhna padta. */
 (()=>{const x=new XMLHttpRequest();try{x.open('GET','index.html',false);x.send()}catch(e){}
-document.write(x.status==200?x.responseText:'<meta name="viewport" content="width=device-width"><p style="font:600 16px system-ui;text-align:center;margin-top:40vh">Internet check karein aur dobara kholein.</p>')})();
+document.write(x.status==200?x.responseText:'<meta name="viewport" content="width=device-width"><p style="font:600 16px system-ui;text-align:center;margin-top:40vh">Check your internet and open again.</p>')})();
 </script>

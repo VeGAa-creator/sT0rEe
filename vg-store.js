@@ -1,6 +1,6 @@
 /* STORE (web app). Design system:
    - 12-column grid, 18px gutters, every block aligned to it
-   - one accent colour (Lukit Blue #0055FF); everything else is ink, paper or mist
+   - one accent colour (Lukit Blue #710014); everything else is ink, paper or mist
    - type scale 12 / 14 / 16 / 20 / 28 / 40 (major third, 1.25 steps)
    - WebGL hero (falls back to CSS gradient), staggered reveal, scroll-linked motion, micro-interactions
    Data: Supabase store_items, store_banners, store_posts, store_settings. Empty table = sample content. */
@@ -8,11 +8,11 @@
 const db=()=>window.vsb;
 const E=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const rub=n=>'₹'+Number(n||0).toLocaleString('en-IN');
-const PAL={blue:'#0055FF',black:'#16191B',mist:'#DFE7F5'};
-const ACCENT='#0055FF';
+const PAL={blue:'#710014',black:'#161616',mist:'#E7E3DA'};
+const ACCENT='#710014';
 const DEF_UI={btn:'m',btnColour:'blue',postPos:'after_banner',bannerOn:'yes',cols:'2'};
 const col=k=>PAL[k]||PAL.mist;
-const fgOf=k=>(k=='mist'||!PAL[k])?'#16191B':'#fff';
+const fgOf=k=>(k=='mist'||!PAL[k])?'#161616':'#fff';
 const REDUCE=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const SAMPLE={
  items:[
@@ -41,9 +41,9 @@ const ICO={
 };
 const CSS=`
 /* type scale: 12 / 14 / 16 / 20 / 28 / 40 */
-.vgs{--ink:#16191B;--ink2:#5b6470;--paper:#EEF4FD;--mist:#DFE7F5;--accent:#0055FF;--btn:#0055FF;
+.vgs{--ink:#161616;--ink2:#5b5853;--paper:#F2F1ED;--mist:#E7E3DA;--accent:#710014;--btn:#710014;
  --fs-xs:12px;--fs-sm:14px;--fs-md:16px;--fs-lg:20px;--fs-xl:28px;--fs-2xl:40px;--g:18px;
- position:fixed;inset:0;z-index:13;overflow:auto;background:var(--paper);color:var(--ink);font-family:Inter,'Red Hat Display',system-ui,sans-serif;font-size:var(--fs-md);line-height:1.45;padding:max(14px,env(safe-area-inset-top)) 0 110px;box-sizing:border-box;-webkit-tap-highlight-color:transparent;scroll-behavior:auto}
+ position:fixed;inset:0;z-index:13;overflow:auto;background-color:var(--paper);background-image:radial-gradient(#16161621 1px,transparent 1.3px);background-size:18px 18px;color:var(--ink);font-family:'Red Hat Display',Inter,system-ui,sans-serif;overflow-x:hidden;font-size:var(--fs-md);line-height:1.45;padding:max(14px,env(safe-area-inset-top)) 0 110px;box-sizing:border-box;-webkit-tap-highlight-color:transparent;scroll-behavior:auto}
 .vgs button{font:inherit;color:inherit;border:0;cursor:pointer;transition:transform .18s ease,background .25s ease,color .25s ease,box-shadow .25s ease}
 .vgs button:active{transform:scale(.96)}
 .vgs .sg-grid12,.vgs .sg-sec,.vgs .sg-hero,.vgs .sg-banners-wrap,.vgs .sg-pg,.vgs .sg-chips-wrap,.vgs .sg-q-wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:12px;padding:0 var(--g)}
@@ -54,11 +54,11 @@ const CSS=`
 .vgs .sg-h b{grid-column:span 9;font-size:var(--fs-lg);font-weight:800;letter-spacing:-.01em}
 .vgs .sg-h .sg-ib{grid-column:1/span 2;justify-self:start}
 .vgs .sg-h.sm b{font-size:var(--fs-md)}
-.vgs .sg-ib{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--ink);box-shadow:0 4px 14px #0055ff1a}
-.vgs .sg-ib:hover{box-shadow:0 6px 18px #0055ff33}
+.vgs .sg-ib{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--ink);box-shadow:0 4px 14px #7100141a}
+.vgs .sg-ib:hover{box-shadow:0 6px 18px #71001433}
 .vgs .sg-ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
 /* WebGL hero */
-.vgs .sg-hero{position:relative;margin:0 var(--g) 8px;padding:0;min-height:260px;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,#0055FF,#16191B);color:#fff;display:block;align-items:end}
+.vgs .sg-hero{position:relative;margin:0 var(--g) 8px;padding:0;min-height:260px;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,#710014,#161616);color:#fff;display:block;align-items:end}
 .vgs .sg-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .vgs .sg-hero-in{position:relative;z-index:1;padding:26px 22px 24px;transform:translateY(calc(var(--p,0) * -36px));opacity:calc(1 - var(--p,0) * .5);transition:transform .15s linear}
 .vgs .sg-kick{font-size:var(--fs-xs);letter-spacing:.08em;text-transform:uppercase;opacity:.85;font-weight:700}
@@ -66,7 +66,7 @@ const CSS=`
 .vgs .sg-hero p{margin:0 0 18px;font-size:var(--fs-sm);opacity:.9;max-width:30ch}
 /* buttons: size set in admin (s/m/l), always accent */
 .vgs .sg-btn{border-radius:99px;font-weight:700;color:#fff;background:var(--btn);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.vgs .sg-btn:hover{box-shadow:0 8px 20px #0055ff40}
+.vgs .sg-btn:hover{box-shadow:0 8px 20px #71001440}
 .vgs .sg-btn.s{padding:7px 12px;font-size:var(--fs-xs)}
 .vgs .sg-btn.m{padding:13px 20px;font-size:var(--fs-sm)}
 .vgs .sg-btn.l{padding:18px 28px;font-size:var(--fs-md)}
@@ -95,14 +95,14 @@ const CSS=`
 .vgs .sg-chips::-webkit-scrollbar{display:none}
 .vgs .sg-chips button{flex:none;padding:9px 16px;border-radius:99px;background:#fff;font-size:var(--fs-sm);font-weight:600}
 .vgs .sg-chips button.on{background:var(--ink);color:#fff}
-.vgs .sg-chips button:hover{box-shadow:0 4px 12px #16191b1a}
+.vgs .sg-chips button:hover{box-shadow:0 4px 12px #1616161a}
 .vgs .sg-q{grid-column:1/-1;display:block;width:100%;box-sizing:border-box;border:0;border-radius:99px;padding:14px 18px;margin:0 0 14px;background:#fff;font:inherit;font-size:var(--fs-sm);outline:none;color:var(--ink)}
 .vgs .sg-q:focus{box-shadow:0 0 0 2px var(--accent)}
 /* product grid: 12 columns, cards span 6 (2 per row) or 4 (3 per row) */
 .vgs .sg-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;padding:0 var(--g);margin:0}
 .vgs .sg-card{grid-column:span 6;background:#fff;border-radius:22px;padding:8px 8px 14px;cursor:pointer;display:flex;flex-direction:column;transition:transform .3s ease,box-shadow .3s ease}
 .vgs .sg-card.c3{grid-column:span 4}
-@media (hover:hover){.vgs .sg-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px #16191b14}}
+@media (hover:hover){.vgs .sg-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px #16161614}}
 .vgs .sg-img{position:relative;height:124px;border-radius:16px;background:var(--c);display:grid;place-items:center;overflow:hidden;color:#fff;font-size:var(--fs-xl);font-weight:800}
 .vgs .sg-img img,.vgs .sg-pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vgs .sg-fav{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--ink2);display:grid;place-items:center;padding:0}
@@ -116,7 +116,7 @@ const CSS=`
 .vgs .sg-row{display:flex;align-items:center;justify-content:space-between;margin:auto 6px 0;padding-top:10px}
 .vgs .sg-row strong{font-size:var(--fs-md);color:var(--accent);font-weight:800}
 .vgs .sg-add{width:36px;height:36px;border-radius:12px;background:var(--accent);color:#fff;font-size:var(--fs-lg);font-weight:700;display:grid;place-items:center}
-.vgs .sg-add:hover{box-shadow:0 6px 14px #0055ff55}
+.vgs .sg-add:hover{box-shadow:0 6px 14px #71001455}
 .vgs .sg-empty{grid-column:1/-1;text-align:center;color:var(--ink2);padding:30px 0;margin:0}
 /* item post template */
 .vgs .sg-spost{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:12px}
@@ -209,14 +209,49 @@ const CSS=`
 .vgs .sg-list .row[data-a]:active{background:var(--paper)}
 .vgs .sg-step{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:14px 16px;margin:0 var(--g) 10px;font-size:var(--fs-sm)}
 
+/* store: no snowfall, ever */
+body.vg-st #vgx-snow{display:none!important}
 /* centre slot: the main app bar shrinks into this hamburger when the store is open */
 .vgs .sg-mid{justify-self:center;width:56px;height:56px;border-radius:50%;background:var(--accent);position:relative;display:block}
 .vgs .sg-mid::before{content:"";position:absolute;left:50%;top:50%;width:22px;height:2px;margin:-1px 0 0 -11px;border-radius:2px;background:#fff;box-shadow:0 -7px 0 #fff,0 7px 0 #fff}
-html.vapp body.vg-st #vgx-vn{left:50%!important;right:auto!important;width:56px!important;height:56px!important;max-width:56px!important;min-width:0!important;bottom:calc(env(safe-area-inset-bottom) + 20px)!important;margin:0!important;transform:translateX(-50%)!important;border-radius:50%!important;background:#0055FF!important;border:0!important;box-shadow:none!important;padding:0!important;justify-content:center!important;overflow:hidden!important;z-index:15!important;transition:left .55s cubic-bezier(.2,.8,.2,1),width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1),border-radius .55s,background .55s,bottom .55s,max-width .55s!important}
+html.vapp body.vg-st #vgx-vn{left:50%!important;right:auto!important;width:56px!important;height:56px!important;max-width:56px!important;min-width:0!important;bottom:calc(env(safe-area-inset-bottom) + 20px)!important;margin:0!important;transform:translateX(-50%)!important;border-radius:50%!important;background:#710014!important;border:0!important;box-shadow:none!important;padding:0!important;justify-content:center!important;overflow:hidden!important;z-index:15!important;transition:left .55s cubic-bezier(.2,.8,.2,1),width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1),border-radius .55s,background .55s,bottom .55s,max-width .55s!important}
 html.vapp #vgx-vn{transition:left .55s cubic-bezier(.2,.8,.2,1),width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1),border-radius .55s,background .55s,bottom .55s,max-width .55s}
 html.vapp body.vg-st #vgx-vn button{opacity:0!important;pointer-events:none!important;transition:opacity .15s!important}
 html.vapp body.vg-st #vgx-vn::before{content:"";position:absolute;left:50%;top:50%;width:22px;height:2px;margin:-1px 0 0 -11px;border-radius:2px;background:#fff;box-shadow:0 -7px 0 #fff,0 7px 0 #fff;opacity:1;transition:opacity .25s .4s}
 html.vapp #vgx-vn::before{opacity:0}
+/* ---- layout fixes: nothing shifts, nothing scrolls sideways ---- */
+.vgs,.vgs *{box-sizing:border-box}
+.vgs main{width:100%;min-width:0;overflow-x:clip}
+/* ---- logo header ---- */
+.vgs .sg-logo-h{padding:16px var(--g) 12px;display:flex;align-items:center}
+.vgs .sg-logo{font:900 30px/1 'Red Hat Display',system-ui,sans-serif;letter-spacing:.02em;color:var(--ink)}
+.vgs .sg-logo i{font-style:normal;color:var(--accent)}
+/* ---- search panel: hard zenz shadow ---- */
+.vgs .sg-search{padding:0 var(--g);margin:0 0 18px}
+.vgs .sg-sbox{position:relative;background:#fff;border:1.5px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);margin-bottom:12px}
+.vgs .sg-sbox svg{position:absolute;left:14px;top:50%;margin-top:-10px;width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2;pointer-events:none}
+.vgs .sg-sbox .sg-q{margin:0;width:100%;padding:14px 14px 14px 44px;background:transparent;box-shadow:none;border-radius:16px;font-size:var(--fs-sm)}
+/* ---- hero: crimson/obsidian/pearl with doodle labels ---- */
+.vgs .sg-hero{background:linear-gradient(160deg,var(--accent),var(--ink));border:1.5px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.vgs .sg-hero .sg-btn{background:linear-gradient(180deg,#F2F1ED,#E2DED4);color:var(--ink);border:1.5px solid var(--ink);box-shadow:0 8px 18px #0006,inset 0 -3px 0 #0002}
+.vgs .sg-doodle{position:absolute;font-family:'Caveat','Comic Sans MS',cursive;font-size:22px;line-height:1;color:var(--paper);pointer-events:none;z-index:2;white-space:nowrap}
+.vgs .sg-doodle.d1{top:16px;right:18px;transform:rotate(-8deg)}
+.vgs .sg-doodle.d2{bottom:26px;right:26px;transform:rotate(-6deg)}
+.vgs .sg-search .sg-chips{padding:0 0 4px;margin:0}
+.vgs .sg-doodle::after{content:"";display:block;width:46px;height:14px;margin:2px 0 0 10px;border-bottom:2px solid currentColor;border-radius:0 0 40px 40px;opacity:.9}
+/* ---- zenz sticker cards: tilt, hard shadow, border ---- */
+.vgs .sg-card{border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:20px}
+.vgs .sg-card:nth-child(odd){rotate:-1deg}
+.vgs .sg-card:nth-child(even){rotate:1deg}
+@media (hover:hover){.vgs .sg-card:hover{rotate:0deg;box-shadow:6px 6px 0 var(--ink)}}
+.vgs .sg-card .sg-img{border:1.5px solid var(--ink);border-radius:14px}
+.vgs .sg-add{border:1.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.vgs .sg-btn{border:1.5px solid var(--ink)}
+.vgs .sg-btn:active{box-shadow:none;transform:translate(2px,2px) scale(.98)}
+.vgs .sg-btn:not(.s){box-shadow:3px 3px 0 var(--ink)}
+.vgs .sg-ban,.vgs .sg-pc{border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.vgs .sg-tabs{border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.vgs .sg-sec h2::after{content:"";display:inline-block;width:44px;height:8px;margin-left:8px;vertical-align:middle;background:var(--accent);border-radius:2px;transform:rotate(-3deg)}
 `;
 const norm=(x,i=0)=>({...x,colour:x.colour||['blue','black','mist'][i%3],details:Array.isArray(x.details)?x.details:[],images:Array.isArray(x.images)?x.images:[]});
 const S={view:'home',cat:'All',q:'',items:[],banners:[],posts:[],ui:{...DEF_UI},cart:{},fav:new Set(),cur:null,curPost:null,qty:1,demo:true,root:null,splashed:false,
@@ -240,7 +275,7 @@ function card(i){const f=S.fav.has(String(i.id));const pop=S.pop==String(i.id)?'
 function grid(list){rvIdx=0;return `<div class="sg-grid">${list.map(card).join('')||'<p class="sg-empty">No items here yet.</p>'}</div>`}
 function topBar(){return `<div class="sg-top"><button class="sg-av" data-a="profile" aria-label="Account">${initial()}</button><div><small>Hello${S.profile.name?'':''}</small><b>${E(S.profile.name||'Welcome')}</b></div><button class="sg-coins" data-a="rewards">${S.coins} coins</button><button class="sg-ib" data-a="profile" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button></div>`}
 function modeSeg(){return `<div class="sg-seg" role="tablist"><button class="${S.mode=='delivery'?'on':''}" data-a="mode" data-v="delivery">Delivery</button><button class="${S.mode=='restaurant'?'on':''}" data-a="mode" data-v="restaurant">Restaurant</button></div>`}
-function heroBlock(){return `<section class="sg-hero" data-gl><canvas class="sg-gl" aria-hidden="true"></canvas><div class="sg-hero-in"><div class="sg-kick">VEGA Store</div><h1>What are you eating today?</h1><p>Pay from your wallet or UPI in seconds. Fresh every morning.</p><button class="sg-btn m" data-a="menu">Order now</button></div></section>`}
+function heroBlock(){return `<section class="sg-hero" data-gl><canvas class="sg-gl" aria-hidden="true"></canvas><div class="sg-hero-in"><div class="sg-kick">VEGA Store</div><h1>What are you eating today?</h1><p>Pay from your wallet or UPI in seconds. Fresh every morning.</p><button class="sg-btn m" data-a="menu">Order now</button></div><span class="sg-doodle d1">tap tap tap</span><span class="sg-doodle d2">press</span></section>`}
 function bannerBlock(){if(S.ui.bannerOn!='yes'||!S.banners.length)return '';
  return `<div class="sg-banners">${S.banners.map(b=>`<article class="sg-ban" style="--c:${col(b.colour)}">${b.image?`<img src="${E(url(b.image))}" alt="">`:''}<div class="sg-bt"><b>${E(b.title)}</b><small>${E(b.subtitle||'')}</small><button class="${bs()}" data-a="bopen" data-id="${E(b.item_id||'')}">${b.item_id?'Order now':'See menu'}</button></div></article>`).join('')}</div>`}
 function postsBlock(){if(!S.posts.length)return '';
@@ -251,11 +286,13 @@ function tiles2(){return `<div class="sg-tiles2"><button class="sg-tile2" data-a
 function catsBlock(){return `${sec('Categories',1)}<div class="sg-chips">${cats().map(c=>`<button data-cat="${E(c)}" class="${c==S.cat?'on':''}">${E(c)}</button>`).join('')}</div>`}
 function catTiles(){const list=cats().filter(c=>c!='All');const tone=['blue','black','mist'];
  return `<div class="sg-ctiles">${list.map((c,k)=>{const n=S.items.filter(x=>x.category==c).length;const cc=tone[k%3];return `<button class="sg-ctile" style="--c:${col(cc)};--fg:${fgOf(cc)}" data-cat="${E(c)}"><span>${E(c)}</span><small>${n} item${n==1?'':'s'}</small></button>`}).join('')}</div>`}
-function popular(){return `${sec('Popular now',0)}${grid(S.items.slice(0,4))}`}
+function popular(){return `${sec(S.q||S.cat!='All'?'Results':'Popular now',0)}<div id="sgm">${grid(homeList())}</div>`}
+function homeList(){return (S.q||S.cat!='All')?filtered():S.items.slice(0,4)}
+function searchPanel(){return `<section class="sg-search"><div class="sg-sbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input class="sg-q" data-q placeholder="Search dishes, drinks, sides" value="${E(S.q)}" aria-label="Search"></div><div class="sg-chips">${cats().map(c=>`<button data-cat="${E(c)}" class="${c==S.cat?'on':''}">${E(c)}</button>`).join('')}</div></section>`}
 function home(){rvIdx=0;
  const seq={top:['posts','banner','cats','grid'],after_banner:['banner','posts','cats','grid'],bottom:['banner','cats','grid','posts']}[S.ui.postPos]||['banner','posts','cats','grid'];
  const B={banner:()=>bannerBlock()?`${sec('Offers',0)}${bannerBlock()}`:'',posts:()=>postsBlock()?`${sec('From the kitchen',0)}${postsBlock()}`:'',cats:catsBlock,grid:popular};
- return topBar()+modeSeg()+heroBlock()+offer()+tiles2()+seq.map(k=>B[k]()).join('')}
+ return heroBlock()+searchPanel()+modeSeg()+offer()+tiles2()+seq.map(k=>B[k]()).join('')}
 function menu(){return `<div style="padding:0 var(--g)"><input class="sg-q" data-q placeholder="Search the menu" value="${E(S.q)}" aria-label="Search" style="margin:0 0 14px;width:100%;box-sizing:border-box"></div>
 ${catTiles()}<div class="sg-chips-wrap" style="display:block;padding:0"><div class="sg-chips">${cats().map(c=>`<button data-cat="${E(c)}" class="${c==S.cat?'on':''}">${E(c)}</button>`).join('')}</div></div>
 <div id="sgm">${grid(filtered())}</div>`}
@@ -286,7 +323,7 @@ ${S.role=='admin'||S.role=='management'?`${sec('Admin',0)}<div class="sg-list"><
 function splash(){return `<div class="sg-splash"><div><b>VEGA</b><small>Store</small></div></div>`}
 const TITLES={home:'Store',menu:'Menu',fav:'Favourites',cart:'Cart',profile:'Profile',item:'Item',spost:'Post',rewards:'Rewards',orders:'Order history',referral:'Referral',payments:'Payment methods',legal:'Legal documents'};
 const SUB=['item','spost','rewards','orders','referral','payments','legal','fav'];
-function head(){const t=TITLES[S.view]||'Store';
+function head(){if(S.view=='home')return `<header class="sg-h sg-logo-h"><span class="sg-logo">V<i>€</i>GA</span></header>`;const t=TITLES[S.view]||'Store';
  return `<header class="sg-h${S.view=='home'&&S.scrolled?' sm':''}">${SUB.includes(S.view)?`<button class="sg-ib" data-a="back" aria-label="Back">‹</button>`:`<button class="sg-ib" data-a="exit" aria-label="Close store">✕</button>`}<b>${t}</b></header>`}
 function tabs(){const n=count();const t=(v,l)=>`<button data-a="tab" data-v="${v}" class="${S.view==v||(S.view=='item'&&v=='menu')?'on':''}">${ICO[v]}<span>${l}</span>${v=='cart'&&n?`<em class="sg-badge${S.bump?' bump':''}">${n}</em>`:''}</button>`;
  return `<nav class="sg-tabs" aria-label="Store">${t('home','Home')}${t('menu','Menu')}<span class="sg-mid" data-a="exit" role="button" aria-label="Back to app"></span>${t('cart','Cart')}${t('profile','Profile')}</nav>`}
@@ -296,7 +333,7 @@ function startGL(){if(S.gl){S.gl.stop();S.gl=null}
  const c=S.root&&S.root.querySelector('.sg-gl');if(!c||REDUCE)return;
  const gl=c.getContext('webgl',{alpha:true,premultipliedAlpha:false});if(!gl)return;
  const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
- const fs='precision mediump float;uniform vec2 r;uniform float t;uniform float k;void main(){vec2 u=gl_FragCoord.xy/r;float a=sin(u.x*3.+t*.6)+cos(u.y*4.-t*.5)+sin((u.x+u.y)*2.+t*.3);float m=smoothstep(-.4,1.6,a+k*.6);vec3 b=vec3(0.,.333,1.);vec3 d=vec3(.086,.098,.106);vec3 col=mix(b,d,m*.85);gl_FragColor=vec4(col,1.);}';
+ const fs='precision mediump float;uniform vec2 r;uniform float t;uniform float k;void main(){vec2 u=gl_FragCoord.xy/r;float a=sin(u.x*3.+t*.6)+cos(u.y*4.-t*.5)+sin((u.x+u.y)*2.+t*.3);float m=smoothstep(-.4,1.6,a+k*.6);vec3 red=vec3(.443,0.,.078);vec3 blk=vec3(.086,.086,.086);vec3 pearl=vec3(.949,.945,.929);vec3 col=mix(red,blk,m*.85);col=mix(col,pearl,smoothstep(.82,1.,a)*.10);gl_FragColor=vec4(col,1.);}';
  const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return gl.getShaderParameter(s,gl.COMPILE_STATUS)?s:null};
  const v=sh(gl.VERTEX_SHADER,vs),f=sh(gl.FRAGMENT_SHADER,fs);if(!v||!f)return;
  const pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;
@@ -367,7 +404,7 @@ function onClick(e){const b=e.target.closest('[data-a],[data-cat]');
  const o=e.target.closest('[data-open]');
  if(o){S.cur=o.dataset.open;S.qty=1;goto('item')}}
 function onInput(e){const q=e.target.closest('[data-q]');
- if(q){S.q=q.value.trim().toLowerCase();const g=S.root.querySelector('#sgm');if(g)g.innerHTML=grid(filtered());reveal();return}
+ if(q){S.q=q.value.trim().toLowerCase();const g=S.root.querySelector('#sgm');if(g)g.innerHTML=grid(S.view=='home'?homeList():filtered());reveal();return}
  const p=e.target.closest('[data-p]');if(p)S.profile[p.dataset.p]=p.value}
 async function load(){let items=null,banners=null,posts=null,ui=null;const c=db();
  if(c){try{const [a,b,p,u]=await Promise.all([
@@ -381,13 +418,14 @@ async function load(){let items=null,banners=null,posts=null,ui=null;const c=db(
  S.ui={...DEF_UI,...(ui||{})};S.demo=!items;
  try{const u=c&&(await c.auth.getSession()).data.session?.user;if(u){const r=await c.from('profiles').select('name,phone,wallet,role').eq('id',u.id).single();if(r.data){S.profile.name=S.profile.name||r.data.name||'';S.profile.phone=S.profile.phone||r.data.phone||'';S.coins=Math.round(r.data.wallet||0);S.role=r.data.role||''}}}catch(e){}}
 let navHooked=false;
+function fonts(){if(document.getElementById('vgx-store-font'))return;document.head.insertAdjacentHTML('beforeend','<link id="vgx-store-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Red+Hat+Display:wght@500;700;900&display=swap">')}
 async function open(){
  if(!document.getElementById('vgx-store-css'))document.head.insertAdjacentHTML('beforeend',`<style id="vgx-store-css">${CSS}</style>`);
  S.root&&S.root.remove();
- const root=document.createElement('div');root.id='vgx-soon';root.className='vgs';
+ const root=document.createElement('div');root.id='vgx-store';root.className='vgs';
  document.body.append(root);S.root=root;root.onclick=onClick;root.oninput=onInput;
  root.addEventListener('scroll',onScroll,{passive:true});
- document.body.classList.add('vg-st');
+ document.body.classList.add('vg-st');fonts();
  if(!navHooked){navHooked=true;const nav=document.getElementById('vgx-vn');
   nav&&nav.addEventListener('click',e=>{if(document.body.classList.contains('vg-st')&&!e.target.closest('button'))closeStore()})}
  S.view='home';paint();

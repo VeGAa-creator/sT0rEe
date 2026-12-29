@@ -5,7 +5,7 @@ if(!document.documentElement.classList.contains('vapp')||matchMedia('(prefers-re
 const va=document.getElementById('vgx-va');if(!va)return;
 const cv=document.createElement('canvas');cv.id='vgx-snow';cv.setAttribute('aria-hidden','true');cv.style.zIndex=2147483000;document.body.append(cv);
 const g=cv.getContext('2d'),TAU=Math.PI*2,rnd=(a,b)=>a+Math.random()*(b-a);
-let W=0,H=0,D=1,MAXF=230;
+let W=0,H=0,D=1,MAXF=80;
 const fit=()=>{D=Math.min(1.25,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cv.style.width=W+'px';cv.style.height=H+'px'};
 fit();addEventListener('resize',fit);
 
@@ -57,7 +57,7 @@ const measure=()=>{const fd=document.getElementById('vgx-fd'),sh=document.getEle
 /* ---- falling flakes ---- */
 const air=[];let boost=1;
 const spawn=(y,burst)=>{const z=Math.random(),k=Math.random();air.push({x:rnd(-20,W+20),y:y??-12,z,vx:0,vy:34+z*70,r:1.6+z*z*4.2,s:k<.6?0:k<.85?1:2,a:rnd(0,TAU),spin:rnd(-1.4,1.4),ph:rnd(0,TAU),skip:null})};
-for(let i=0;i<120;i++)spawn(rnd(0,innerHeight));
+for(let i=0;i<30;i++)spawn(rnd(0,innerHeight));
 const deposit=(p,i,amt)=>{const n=p.h.length;for(let d=-3;d<=3;d++){const m=i+d;if(m<0||m>=n)continue;const edge=Math.min(1,(Math.min(m,n-1-m)+1.5)/6);p.h[m]=Math.min(p.max*edge,p.h[m]+amt*(1-Math.abs(d)/4))}};
 const shed=(p,i)=>{const h=p.h[i];if(h<3||!p.see[i]||air.length>MAXF+70)return;const cut=h*.55;p.h[i]-=cut;air.push({x:p.r.left+(i+.5)*p.r.width/p.h.length,y:p.y[i]-h,z:1,vx:rnd(-35,35),vy:rnd(20,70),r:1.5+cut*.3,s:1,a:0,spin:rnd(-3,3),ph:0,fall:1})};
 
@@ -90,7 +90,7 @@ let last=0,slow=0;
 const frame=t=>{requestAnimationFrame(frame);
  const real=(t-last)/1000||.016,dt=Math.min(.05,real);last=t;
  const inner=!!covered(),cap=MAXF*(inner?.4:1);
- slow=real>.024?slow+1:Math.max(0,slow-1);if(slow>40&&MAXF>140){MAXF-=40;slow=0}   /* weak phone: fewer flakes */
+ slow=real>.024?slow+1:Math.max(0,slow-1);if(slow>40&&MAXF>30){MAXF-=20;slow=0}   /* weak phone: fewer flakes */
  if(t-listAt>600){listAt=t;collect()}
  measure();if(inner){for(const p of list)p.on=false;if(air.length>cap)air.splice(0,2)}
  const ds=va.scrollTop-sc;sc=va.scrollTop;

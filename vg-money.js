@@ -51,47 +51,39 @@ async function pay(item,amount){
  if(item==='Wallet top-up'||!amount)return upi(item,amount);
  const u=await me();if(!u)return login();
  const low=u.wallet<amount;
- const b=sheet(`<h3>${inr(amount)}</h3><p>${E(String(item).slice(0,160))}</p><button class="vmd" data-w ${low?'disabled':''}>Pay with balance (${inr(u.wallet)})</button>${low?'<button data-add>Balance kam hai, add karein</button>':''}<button data-u>Pay with UPI</button><p class="err"></p>`);
+ const b=sheet(`<h3>${inr(amount)}</h3><p>${E(String(item).slice(0,160))}</p><button class="vmd" data-w ${low?'disabled':''}>Pay with balance (${inr(u.wallet)})</button>${low?'<button data-add>Balance is low, add money</button>':''}<button data-u>Pay with UPI</button><p class="err"></p>`);
  b.querySelector('[data-u]').onclick=()=>{close();upi(item,amount)};
  const ad=b.querySelector('[data-add]');if(ad)ad.onclick=add;
- b.querySelector('[data-w]').onclick=async()=>{if(busy)return;busy=true;state('wait','Processing...','Payment ho raha hai');
+ b.querySelector('[data-w]').onclick=async()=>{if(busy)return;busy=true;state('wait','Processing...','Payment in progress');
   const [r]=await Promise.all([db().rpc('pay_with_wallet',{p_item:String(item),p_amount:amount}),wait(1500)]).catch(e=>[{error:e}]);busy=false;
-  if(r.error){const x=sheet(`<h3>Payment nahi hua</h3><p>${E(r.error.message)}</p><button class="vmd" data-x>Theek hai</button>`);x.querySelector('[data-x]').onclick=close;return}
-  state('ok','Payment successful',`${inr(amount)} aapke balance se cut ho gaya. Order #${E(r.data)}`,1);refresh()};
+  if(r.error){const x=sheet(`<h3>Payment failed</h3><p>${E(r.error.message)}</p><button class="vmd" data-x>OK</button>`);x.querySelector('[data-x]').onclick=close;return}
+  state('ok','Payment successful',`${inr(amount)} was deducted from your balance. Order #${E(r.data)}`,1);refresh()};
 }
 function add(){const b=sheet(`<h3>Add money</h3><div class="row">${[100,500,1000].map(n=>`<button data-a="${n}">₹${n}</button>`).join('')}</div><input type="number" inputmode="numeric" placeholder="Amount (₹10 – ₹50,000)"><button class="vmd" data-go>Continue with UPI</button><p class="err"></p>`),i=b.querySelector('input');
  b.querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>i.value=x.dataset.a);
- b.querySelector('[data-go]').onclick=()=>{const n=Math.floor(+i.value);if(!(n>=10&&n<=50000))return b.querySelector('.err').textContent='₹10 se ₹50,000 ke beech daalein';close();upi('Wallet top-up',n)}}
+ b.querySelector('[data-go]').onclick=()=>{const n=Math.floor(+i.value);if(!(n>=10&&n<=50000))return b.querySelector('.err').textContent='Enter an amount between ₹10 and ₹50,000';close();upi('Wallet top-up',n)}}
 
 /* withdraw: amount, UPI QR, admin pays */
 async function withdraw(){
  const u=await me();if(!u)return login();
  const past=(await db().from('withdrawals').select('amount,status,created_at').eq('user_id',u.id).order('id',{ascending:false}).limit(3)).data||[];
- const b=sheet(`<h3>Withdraw</h3><p>Balance ${inr(u.wallet)}</p><input type="number" inputmode="numeric" placeholder="Amount (kam se kam ₹10)"><button class="vmd" data-n>Next</button><p class="err"></p>${past.map(w=>`<div class="it"><b>${inr(w.amount)}</b> · ${E(w.status)} · ${new Date(w.created_at).toLocaleDateString('en-IN')}</div>`).join('')}${u.role==='admin'?'<button data-ad>Withdraw requests (admin)</button>':''}`);
- const ad=b.querySelector('[data-ad]');if(ad)ad.onclick=admin;
- b.querySelector('[data-n]').onclick=()=>{const n=Math.floor(+b.querySelector('input').value);
-  if(!(n>=10))return b.querySelector('.err').textContent='Kam se kam ₹10';
-  if(n>u.wallet)return b.querySelector('.err').textContent='Itna balance nahi hai';
-  const m=sheet(`<h3>Paise kaise chahiye?</h3><p>${inr(n)}</p><button class="vmd" data-q>UPI QR</button>`);
+ const b=sheet(`<h3>Withdraw</h3><p>Balance ${inr(u.wallet)}</p><input type="number" inputmode="numeric" placeholder="Amount (minimum ₹10)"><button class="vmd" data-n>Next</button><p class="err"></p>${past.map(w=>`<div class="it"><b>${inr(w.amount)}</b> · ${E(w.status)} · ${new Date(w.created_at).toLocaleDateString('en-IN')}</div>`).join('')}`);
+  b.querySelector('[data-n]').onclick=()=>{const n=Math.floor(+b.querySelector('input').value);
+  if(!(n>=10))return b.querySelector('.err').textContent='Minimum ₹10';
+  if(n>u.wallet)return b.querySelector('.err').textContent='Not enough balance';
+  const m=sheet(`<h3>How do you want to receive the money?</h3><p>${inr(n)}</p><button class="vmd" data-q>UPI QR</button>`);
   m.querySelector('[data-q]').onclick=()=>qr(u,n)};
 }
 function qr(u,n){let file=null;
- const b=sheet(`<h3>Apna UPI QR daalein</h3><p>${inr(n)} isi QR par bheja jayega</p><label class="up"><span>Tap karke QR image choose karein</span><input type="file" accept="image/png,image/jpeg,image/webp" hidden></label><button class="vmd" data-s disabled>Submit</button><p class="err"></p>`),go=b.querySelector('[data-s]');
- b.querySelector('input').onchange=e=>{file=e.target.files[0];if(!file)return;if(file.size>2097152){file=null;go.disabled=true;return b.querySelector('.err').textContent='Image 2 MB se chhoti honi chahiye'}
+ const b=sheet(`<h3>Upload your UPI QR</h3><p>${inr(n)} will be sent to this QR</p><label class="up"><span>Tap to choose a QR image</span><input type="file" accept="image/png,image/jpeg,image/webp" hidden></label><button class="vmd" data-s disabled>Submit</button><p class="err"></p>`),go=b.querySelector('[data-s]');
+ b.querySelector('input').onchange=e=>{file=e.target.files[0];if(!file)return;if(file.size>2097152){file=null;go.disabled=true;return b.querySelector('.err').textContent='Image must be smaller than 2 MB'}
   const im=new Image();im.src=URL.createObjectURL(file);b.querySelector('.up span').replaceChildren(im);go.disabled=false;b.querySelector('.err').textContent=''};
- go.onclick=async()=>{if(busy||!file)return;busy=true;state('wait','Processing...','Aapki request bheji ja rahi hai');const t=wait(1600);
+ go.onclick=async()=>{if(busy||!file)return;busy=true;state('wait','Processing...','Sending your request');const t=wait(1600);
   try{const path=`${u.id}/${Date.now()}.${file.type.split('/')[1]}`;
    let r=await db().storage.from('withdraw-qr').upload(path,file,{contentType:file.type});if(r.error)throw r.error;
    r=await db().rpc('request_withdraw',{p_amount:n,p_qr:path});if(r.error)throw r.error;
-   await t;busy=false;state('ok','Success!',`Request submit ho gayi. ${inr(n)} balance se cut ho gaya. QR par payment hote hi notification aayega.`,1);refresh()
-  }catch(e){busy=false;const x=sheet(`<h3>Request nahi gayi</h3><p>${E(e.message)}</p><button class="vmd" data-x>Theek hai</button>`);x.querySelector('[data-x]').onclick=close}};
-}
-async function admin(){
- const {data=[],error}=await db().from('withdrawals').select('*').eq('status','pending').order('id');
- const rows=await Promise.all((data||[]).map(async w=>({...w,url:(await db().storage.from('withdraw-qr').createSignedUrl(w.qr_path,600)).data?.signedUrl,name:(await db().from('profiles').select('username').eq('id',w.user_id).single()).data?.username})));
- const b=sheet(`<h3>Withdraw requests</h3><p>Pehle apne UPI app se pay karein, phir Paid dabayein.</p>${rows.map(w=>`<div class="it" data-id="${w.id}"><b>${inr(w.amount)}</b> · ${E(w.name)}<label class="up"><img src="${E(w.url)}" alt="UPI QR"></label><div class="row"><button class="vmd" data-p="1">Paid</button><button data-p="">Reject</button></div></div>`).join('')||`<p>${error?E(error.message):'Koi pending request nahi'}</p>`}`);
- b.querySelectorAll('[data-p]').forEach(x=>x.onclick=async()=>{if(!x.dataset.sure){x.dataset.sure=1;x.textContent='Pakka? Dobara tap';return}
-  x.disabled=true;const r=await db().rpc('admin_review_withdraw',{p_id:+x.closest('[data-id]').dataset.id,p_paid:!!x.dataset.p});if(r.error){x.textContent=r.error.message;return}admin()});
+   await t;busy=false;state('ok','Success!',`Request submitted. ${inr(n)} was deducted from your balance. You will get a notification once it is paid to your QR.`,1);refresh()
+  }catch(e){busy=false;const x=sheet(`<h3>Request not sent</h3><p>${E(e.message)}</p><button class="vmd" data-x>OK</button>`);x.querySelector('[data-x]').onclick=close}};
 }
 window.vgWithdraw=withdraw;
 

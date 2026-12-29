@@ -18,3 +18,9 @@ Never commit or share the service role key.
 
 ## Snow
 Sirf web app ke main page par. Code `vg-snow.js` mein hai: flakes ki ginti `MAXF`, shake ki sensitivity `jolt>11`.
+
+## Store (Lukit theme)
+- Supabase: `store.sql` ek baar SQL Editor mein run karein (table `store_items`, RLS admin-only write).
+- Admin panel > Manage Store: item add, edit, hide/show, delete. Har item ka post (Post text + Details) wahin se bharein.
+- Web app > Store tab: home grid, item post, cart, favourites. Table khali ho to sample items dikhte hain.
+- Preview bina database ke: `store-preview.html` kholein (`vg-store.js` isi folder mein honi chahiye).

@@ -7,8 +7,8 @@ const anim=(n,k,o)=>calm?null:n.animate(k,{duration:520,easing:EASE,fill:'backwa
 document.head.insertAdjacentHTML('beforeend',`<style>
 .vg-grow{position:fixed;inset:0;z-index:5000;pointer-events:none;background:#fff;display:grid;place-items:center}.vg-grow img{width:46%;max-height:40%;object-fit:contain}
 .arc{position:relative;height:150px;overflow:hidden;touch-action:pan-y;user-select:none;width:100%}
-.arc b{position:absolute;left:50%;top:14px;width:62px;margin-left:-31px;height:58px;border:1px solid #0001;border-radius:16px;background:#fff;color:#111;display:grid;place-items:center;font:700 11px/1.15 system-ui;text-align:center;overflow:hidden;padding:3px;transform-origin:50% 270px;transition:transform .45s ${EASE},opacity .45s}
-.arc b.on{background:#f0f0f3;font-weight:900;font-size:13px}
+.arc b{position:absolute;left:50%;top:14px;width:62px;margin-left:-31px;height:58px;border:0;border-radius:16px;background:#17181c;color:#fff;display:grid;place-items:center;font:700 11px/1.15 system-ui;text-align:center;overflow:hidden;padding:3px;transform-origin:50% 270px;transition:transform .45s ${EASE},opacity .45s}
+.arc b.on{background:#17181c;box-shadow:0 0 0 2px #fff}
 .arc:after{content:"";position:absolute;left:50%;top:92px;width:380px;height:380px;margin-left:-190px;border-radius:50%;background:#f3f3f5}
 .dsub+div{width:100%}
 #vgp{position:fixed;inset:0;z-index:2000;overflow:auto;background:#f6f1de73;backdrop-filter:blur(48px);-webkit-backdrop-filter:blur(48px);color:#111;font-family:'Red Hat Display',system-ui;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) env(safe-area-inset-right,0px) env(safe-area-inset-bottom) env(safe-area-inset-left,0px)}
@@ -44,7 +44,7 @@ const grow=card=>{if(calm)return;const r=card.getBoundingClientRect(),im=card.qu
 
 /* arc scrollbar: drag or tap */
 const arc=(to,labels,pick)=>{const a=mk('<div class="arc" role="listbox"></div>',to),B=labels.map((t,i)=>{const b=mk('<b role="option" tabindex="0"></b>',a);b.textContent=t;b.dataset.i=i;return b});
- let cur=0,x=null,s=0,drag=false;const set=n=>{cur=n;B.forEach((b,i)=>{const d=i-n;b.style.transform=`rotate(${d*16}deg)`;b.style.opacity=Math.abs(d)>3?0:1-Math.abs(d)*.18;b.classList.toggle('on',Math.abs(d)<.5);b.setAttribute('aria-selected',Math.abs(d)<.5)})};
+ let cur=0,x=null,s=0,drag=false;const set=n=>{cur=n;B.forEach((b,i)=>{const d=i-n;b.style.transform=`rotate(${d*16}deg)`;b.style.opacity=Math.abs(d)>3?0:1;b.classList.toggle('on',Math.abs(d)<.5);b.setAttribute('aria-selected',Math.abs(d)<.5)})};
  const go=n=>pick(Math.max(0,Math.min(B.length-1,Math.round(n))));
  a.onpointerdown=e=>{e.stopPropagation();x=e.clientX;s=cur;drag=false};
  a.onpointermove=e=>{e.stopPropagation();if(x===null)return;const n=Math.round(s-(e.clientX-x)/60);if(Math.abs(e.clientX-x)>8){drag=true;if(n!==cur)go(n)}};
