@@ -77,10 +77,12 @@ async function openAn(){
 const dot=v=>vn.querySelector('[data-t=Updates]').classList.toggle('new',v);
 const checkNew=async()=>{const c=getSb();if(!c)return setTimeout(checkNew,500);const {data}=await c.from('announcements').select('created_at').order('created_at',{ascending:false}).limit(1);let s='';try{s=localStorage.getItem('vg_seen')||''}catch(e){}dot(!!data?.[0]&&data[0].created_at!==s&&!an.classList.contains('on'))};
 setTimeout(checkNew,0);setInterval(()=>{if(!document.hidden)checkNew()},30000);
+document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="vg-admin.css">');
+{const n=document.createElement('script');n.src='vg-admin.js';document.body.append(n)}
 /* system bars take the screen colour */
 document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content='#fffdf3');
 vn.onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;
-if(t=='Admin'){closeAn();close();sel('Home');window.vgGoAdmin&&vgGoAdmin();return}
+if(t=='Admin'){closeAn();close();sel('Admin');window.vgCards?vgCards.open():window.vgGoAdmin&&vgGoAdmin();return}
 closeFold();const so=$('#vgx-soon');so&&fadeOut(so);$('#vgx-me')&&fadeOut($('#vgx-me'));if(t=='Updates'){sel(t);return openAn()}
 closeAn();close();$('#va')&&$('#va').classList.remove('on');window.closePost&&closePost();window.setOpen&&setOpen(false);sel(t);
 if(t=='Home')va.scrollTo({top:0,behavior:'smooth'});
