@@ -753,3 +753,31 @@ html.vapp #vgx-vh{top:0}
 #vgx-sh .sdw{background:#0000002e}
 /* v50: endless text shimmer repainted the header every frame */
 #vgx-vh .eu{animation:none!important}
+
+/* v53: edge to edge, no black gap (app mode) */
+html.vapp,html.vapp body{margin:0!important;padding:0!important;width:100%;height:100%!important;min-height:100vh;min-height:100dvh;overflow:hidden;background:#f4efd8!important}
+html.vapp #vgx-vh{padding-left:calc(14px + env(safe-area-inset-left,0px));padding-right:calc(14px + env(safe-area-inset-right,0px))}
+html.vapp #vgx-vn{left:calc(12px + env(safe-area-inset-left,0px));right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
+html.vapp body #post#post{padding-left:env(safe-area-inset-left,0px)!important;padding-right:env(safe-area-inset-right,0px)!important;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+html.vapp body #axm .axx{top:calc(env(safe-area-inset-top,0px) + 10px)}
+/* category sliders open over the blurred main screen */
+html.vapp body:has(#post.db.on) #vgx-va.off{display:block!important;pointer-events:none}
+html.vapp body #post#post.db{z-index:15!important;background:#f4efd873!important;backdrop-filter:blur(48px);-webkit-backdrop-filter:blur(48px);padding-top:env(safe-area-inset-top,0px)!important}
+html.vapp body:has(#post.db.on) #vgx-vn{z-index:16}
+html.vapp #post.db .db_{background:transparent!important;color:#111!important}
+html.vapp #post.db .db_ h1{color:#111!important}
+/* blur the screen behind the sheet directly (backdrop-filter is not reliable here) */
+html.vapp body:has(#post.db.on) #vgx-va.off{filter:blur(26px)!important;transform:scale(1.12)}
+html.vapp body:has(#vgp) #post.db .db_,html.vapp body:has(#vgp) #vgx-va{filter:blur(26px)!important;opacity:.55}
+html.vapp body:has(#vgp) #vgx-vn{visibility:hidden!important}
+/* v55: pale yellow-white screens everywhere except settings */
+html.vapp{--pale:#fbf8e9}
+html.vapp,html.vapp body,html.vapp body #vgx-va,html.vapp body #vgx-me,html.vapp body #vgx-an,html.vapp body #ad45,html.vapp body #vgx-pk,html.vapp body #post#post.ig,html.vapp body #post#post.cg,html.vapp body #axm,html.vapp body #axm .axc,html.vapp body #axm .axf,html.vapp body #axm .axb,html.vapp body .vgs:not(.set){background:var(--pale)!important}
+html.vapp body #post#post.db{background:#fbf8e973!important}
+html.vapp body #vgp{background:#fbf8e973!important}
+html.vapp body .vgs:not(.set){color:#111!important}
+html.vapp body .vgs:not(.set) .box,html.vapp body .vgs:not(.set) .tile{background:#fff!important;border-color:#0000000f!important}
+html.vapp body #vgx-me h2,html.vapp body #vgx-me>.mtop small,html.vapp body #vgx-me .mrw2 p,html.vapp body #vgx-me .mrw2 b,html.vapp body #axm .axf h2,html.vapp body #axm .axs,html.vapp body #axm .axlogo,html.vapp body #axm .axl,html.vapp body #axm #axforgot,html.vapp body #vgx-an h2,html.vapp body #vgx-an h3,html.vapp body #ad45>header *{color:#17181c!important}
+html.vapp body #vgx-me .mtop{background-color:var(--pale)}
+html.vapp body #axm #axform{background:#fff!important;border-color:#0000001a!important}
+html.vapp body #axm #axe,html.vapp body #axm #axp,html.vapp body #axm #axu{background:#f6f4ea!important;color:#111!important;border:1px solid #0000001f!important}

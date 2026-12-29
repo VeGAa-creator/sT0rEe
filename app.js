@@ -20,7 +20,7 @@ const NAV=[['Home',I.Home],['Dashboard',I.Category],['Updates',0],['Store',1],['
 const vn=el('<div id="vgx-vn">'+NAV.map(([k,d])=>`<button data-t="${k}" aria-label="${k}">${d===1?'<img class="bag" src="bag-nav.png" alt="">':d?`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`:'<img class="bell" src="bell.png" alt="">'}<span>${k}</span></button>`).join('')+'</div>');
 const vs=el('<div id="vgx-vs"><div><p>Add money to VEGA Vault</p><button data-a="100">₹100</button><button data-a="500">₹500</button><button data-a="1000">₹1000</button><input type="number" min="10" max="50000" placeholder="Amount (₹10 – ₹50,000)"><button class="go">Add money</button></div></div>');
 const an=el('<div id="vgx-an"></div>');
-const ab=document.createElement('button');ab.dataset.t='Admin';ab.setAttribute('aria-label','Admin');ab.hidden=true;ab.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Admin</span>';vn.insertBefore(ab,vn.children[vn.children.length-1]);
+const ab=document.createElement('button');ab.dataset.t='Admin';ab.setAttribute('aria-label','Admin');ab.hidden=true;ab.innerHTML='<img src="a/admin-icon.png" alt="" style="width:26px;height:26px"><span>Admin</span>';vn.insertBefore(ab,vn.children[vn.children.length-1]);
 const $=s=>document.querySelector(s),auth=()=>{const b=$('#tb #auth button');b&&b.click()};
 const sel=t=>[...vn.children].forEach(b=>b.classList.toggle('on',b.dataset.t==t));sel('Home');
 const close=()=>{const m=$('#modal');if(m)m.classList.remove('on');if($('#stage').classList.contains('open'))$('#back').click()};
@@ -383,6 +383,6 @@ start();
   n.querySelector('.sp').onclick=async()=>{const v=n.querySelector('input').value,m=n.querySelector('em');if(v.length<6)return m.textContent='Kam se kam 6 letters.';const r=await db.auth.updateUser({password:v}),u=(await db.auth.getSession()).data.session?.user;m.textContent=r.error?r.error.message:'Ho gaya ✓ Ab app mein '+(u?.email||'apne email')+' aur is password se login karein.'}}
 })().catch(e=>console.log('VGX',e.stack));
 /* snow: separate file, web app only */
-if(app){const n=document.createElement('script');n.src='vg-snow.js?v=51';document.body.append(n)}
+if(app){const n=document.createElement('script');n.src='vg-snow.js?v=52';document.body.append(n);const u=document.createElement('script');u.src='vg-ui.js?v=53';document.body.append(u);const w=document.createElement('script');w.src='vg-profile.js?v=55';document.body.append(w)}
 
 })();
