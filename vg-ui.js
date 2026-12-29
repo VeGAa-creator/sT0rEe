@@ -10,14 +10,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .arc b{position:absolute;left:50%;top:14px;width:62px;margin-left:-31px;height:58px;border:1px solid #0001;border-radius:16px;background:#fff;color:#111;display:grid;place-items:center;font:700 11px/1.15 system-ui;text-align:center;overflow:hidden;padding:3px;transform-origin:50% 270px;transition:transform .45s ${EASE},opacity .45s}
 .arc b.on{background:#f0f0f3;font-weight:900;font-size:13px}
 .arc:after{content:"";position:absolute;left:50%;top:92px;width:380px;height:380px;margin-left:-190px;border-radius:50%;background:#f3f3f5}
-.dsub .dsl[data-side=l]{clip-path:url(#vgL)!important}.dsub .dsl[data-side=r]{clip-path:url(#vgR)!important}.dsub .dsl[data-side=c]{clip-path:url(#vgC)!important}.dsub+div{width:100%;padding-bottom:90px}
-html.vapp #post .dsub .dsl{clip-path:url(#vgS)!important;height:340px!important;background:#1b1340!important;padding:0!important;border:0!important;box-shadow:none!important}
-html.vapp #post .dsub .fi{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;transform:none!important;border-radius:0!important}
-html.vapp #post .dsub .fi img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;border-radius:0!important;object-fit:cover!important;transform:none!important;box-shadow:none!important}
-html.vapp #post .dsub .tx{position:absolute!important;left:20px!important;right:20px!important;bottom:26px!important;top:auto!important;z-index:2;display:block!important;padding:12px 20px!important;border-radius:99px;background:linear-gradient(100deg,#0522ff,#00a8ff);color:#fff!important;text-align:left;transform:rotate(-4deg)!important}
-html.vapp #post .dsub .tx b,html.vapp #post .dsub .tx small{display:block!important;margin:0!important;color:#fff!important;letter-spacing:0!important;text-shadow:none!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html.vapp #post .dsub .tx b{font-size:18px!important;font-style:normal!important}html.vapp #post .dsub .tx small{font-size:11px!important}html.vapp #post .dsub .tx small::before{content:none!important}
-html.vapp #post .dsub .dsl .pp{display:none!important}
+.dsub+div{width:100%}
 #vgp{position:fixed;inset:0;z-index:2000;overflow:auto;background:#f6f1de73;backdrop-filter:blur(48px);-webkit-backdrop-filter:blur(48px);color:#111;font-family:'Red Hat Display',system-ui;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) env(safe-area-inset-right,0px) env(safe-area-inset-bottom) env(safe-area-inset-left,0px)}
 #vgp button{font:inherit;cursor:pointer;color:inherit}
 #vgp header{display:flex;gap:14px;align-items:center;padding:0 18px}#vgp .bk{border:0;background:#f0f0f3;width:40px;height:40px;border-radius:50%;font-size:22px;flex:none}
@@ -76,7 +69,7 @@ function product(P,start=0){
  q('.car').onpointerdown=e=>x0=e.clientX;q('.car').onpointerup=e=>{if(x0!==null&&Math.abs(e.clientX-x0)>40)show(i+(e.clientX<x0?1:-1));x0=null};
  q('.bk').onclick=()=>{const a=anim(p,[{opacity:1,transform:'none'},{opacity:0,transform:'scale(.9)'}],{duration:280,fill:'forwards'});a?a.onfinish=()=>p.remove():p.remove()};
  q('.q').onclick=e=>{const b=e.target.closest('button');if(b){n=Math.max(1,Math.min(10,n+ +b.dataset.q));price()}};
- q('.go').onclick=()=>{const x=P[i],item=n>1?`${x.item} × ${n}`:x.item;p.remove();window.checkout&&window.checkout(item,x.price*n)};
+ q('.go').onclick=()=>{const x=P[i],item=n>1?'Cart: '+Array(n).fill(x.item.replace(/: ₹.*$/,'')).join(', '):x.item;p.remove();window.checkout&&window.checkout(item,x.price*n)};
 }
 
 /* clicks: product card or slider opens the product page, other cards just animate open */

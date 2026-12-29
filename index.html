@@ -1,9 +1,9 @@
 <!doctype html><html lang="en"><head>
 <meta name="theme-color" content="#15161c">
 <meta name="color-scheme" content="dark"><meta charset="utf-8">
-<script>try{const q=new URLSearchParams(location.search);if(!q.has('web')&&(q.has('app')||navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: minimal-ui)').matches)){document.documentElement.classList.add('vapp');document.querySelector('meta[name=color-scheme]').content='light'}}catch(e){}</script>
+<script>try{const q=new URLSearchParams(location.search);if(!q.has('web')&&(q.has('app')||navigator.standalone||matchMedia('(display-mode: fullscreen),(display-mode: standalone),(display-mode: minimal-ui)').matches)){document.documentElement.classList.add('vapp');document.querySelector('meta[name=color-scheme]').content='light'}}catch(e){}</script>
 <script>try{const h=location.hash;if(/access_token=|error_description=/.test(h)&&!/type=recovery/.test(h)&&!new URLSearchParams(location.search).has('web')&&(Date.now()-(+localStorage.getItem('vg_back')||0)<6e5||/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||matchMedia('(pointer:coarse)').matches))location.replace('auth.html'+h)}catch(e){}</script>
-<style>html.vapp #tb,html.vapp #gh,html.vapp #stage:not(.open){display:none!important}html.vapp body{background:#000!important}</style>
+<style>html.vapp #tb,html.vapp #gh,html.vapp #stage:not(.open){display:none!important}html.vapp body{background:#f4efd8!important}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
 <title>VEGA STOR€</title>
 <meta name="claude:search" content="VEGA STOR€ is a store front page with a black and white logo intro and an endless sliding card carousel. Visitors browse categories, send feedback and try a demo login or sign up.">
@@ -1920,7 +1920,7 @@ if(on&&on.textContent!==last){last=on.textContent;const n=on.parentNode;n.scroll
 function slider(s){
 s.dataset.sl=1;const C=[...s.querySelectorAll('.dsl')];let pos=0,x0=null,p0=0,moved=0,wt=0;
 const draw=()=>C.forEach((c,i)=>{const d=i-pos,f=Math.max(0,1-Math.abs(d));const set=(k,v)=>c.style.setProperty(k,v,'important');
-set('animation','none');c.dataset.side=d<-.5?'l':d>.5?'r':'c';set('transform',`translateX(${d*215}px) translateY(${-f*14}px) scale(${.82+f*.28})`);set('opacity',Math.abs(d)>2.5?0:.6+f*.4);set('transition',x0===null?'transform .45s cubic-bezier(.34,1.3,.64,1),opacity .45s':'none');c.style.zIndex=50-Math.round(Math.abs(d)*10)});
+set('animation','none');c.dataset.side=d<-.5?'l':d>.5?'r':'c';const app=document.documentElement.classList.contains('vapp');set('transform',app?`translateX(${d*205}px) translateY(${d*d*38-f*14}px) rotate(${d*13}deg) scale(${.82+f*.24})`:`translateX(${d*215}px) translateY(${-f*14}px) scale(${.82+f*.28})`);set('opacity',Math.abs(d)>2.5?0:.6+f*.4);set('transition',x0===null?'transform .45s cubic-bezier(.34,1.3,.64,1),opacity .45s':'none');c.style.zIndex=50-Math.round(Math.abs(d)*10)});
 const emit=()=>s.dispatchEvent(new CustomEvent('vgpos',{detail:Math.round(pos)}));
 const go=n=>{pos=Math.max(0,Math.min(C.length-1,n));draw();emit()};s.vgGo=go;
 s.onpointerdown=e=>{if(e.target.closest('.sl-b'))return;x0=e.clientX;p0=pos;moved=0};
@@ -3018,7 +3018,8 @@ const show=async()=>{if(document.documentElement.classList.contains('vapp')||doc
 setTimeout(show,5000);setInterval(show,60000);
 })();
 </script>
-<script src="app.js?v=56"></script>
+<script src="app.js?v=57"></script>
+<script src="vg-money.js?v=57"></script>
 </body></html><style>
 .gt .st{contain:strict}#post .gt figure{backface-visibility:hidden}#post .gt figure img{box-shadow:0 12px 28px #000a}.gfl{opacity:.6;contain:strict}
 .stg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stg button{display:flex;flex-direction:column;align-items:flex-start;padding:14px!important;border-radius:18px!important;background:#ffffff14!important;border:1px solid #ffffff24!important;color:#fff}.stg b{font-size:28px}

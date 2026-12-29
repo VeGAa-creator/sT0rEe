@@ -1,6 +1,6 @@
 (()=>{
 const q=new URLSearchParams(location.search),demo=q.get('demo'),R=document.documentElement;
-const solo=matchMedia('(display-mode: standalone),(display-mode: minimal-ui)').matches||!!navigator.standalone;
+const solo=matchMedia('(display-mode: fullscreen),(display-mode: standalone),(display-mode: minimal-ui)').matches||!!navigator.standalone;
 const app=!q.has('web')&&(solo||q.has('app'));
 let back=false;try{back=Date.now()-(+localStorage.getItem('vg_back')||0)<6e5;if(solo)localStorage.setItem('vg_inst','1')}catch(e){}
 try{sessionStorage.removeItem('vg_app');localStorage.removeItem('vg_back')}catch(e){}
@@ -329,7 +329,7 @@ ${[['name','Name',40],['username','Username (max 8)',8],['bio','Bio',80],['game_
 /* sticker peel + credits under the folder sheet */
 const PX={A:'01110 10001 10001 11111 10001 10001 10001',x:'00000 00000 10001 01010 00100 01010 10001',T:'11111 00100 00100 00100 00100 00100 00100',E:'11111 10000 10000 11110 10000 10000 11111',R:'11110 10001 10001 11110 10100 10010 10001'};
 const pixel=w=>`<svg class="vpx" viewBox="0 0 ${w.length*6-1} 7" role="img" aria-label="${w}">${[...w].map((ch,i)=>PX[ch].split(' ').map((r,y)=>[...r].map((v,x)=>v=='1'?`<rect x="${i*6+x}" y="${y}" width=".92" height=".92"/>`:'').join('')).join('')).join('')}</svg>`;
-function credits(){const fd=$('#vgx-fd');fd.insertAdjacentHTML('afterend',`<footer id="vgx-end"><p><b>V€GA STORE © | All-in-One Digital Marketplace</b></p><p>BGMI IDs &amp; UC • Wildcards • Discord Nitro &amp; Boosts<br>Websites • Apps • GFX Assets • Phones • Laptops &amp; More</p><p>Developed &amp; Managed by ${pixel('AxTER')}</p><p>v43</p></footer>`);
+function credits(){const fd=$('#vgx-fd');fd.insertAdjacentHTML('afterend',`<footer id="vgx-end"><p><b>V€GA STORE © | All-in-One Digital Marketplace</b></p><p>BGMI IDs &amp; UC • Wildcards • Discord Nitro &amp; Boosts<br>Websites • Apps • GFX Assets • Phones • Laptops &amp; More</p><p>Developed &amp; Managed by ${pixel('AxTER')}</p><p>v44</p></footer>`);
  /* page ends in a curl; scrolling further peels it and shows the credits behind */
  const end=$('#vgx-end'),tail=document.createElement('div'),sh=document.createElement('div'),gap=document.createElement('div');
  tail.id='vgx-tail';sh.id='vgx-sh';gap.id='vgx-gap';fd.before(tail);tail.append(sh,gap);sh.append(fd);va.append(end);
@@ -383,6 +383,6 @@ start();
   n.querySelector('.sp').onclick=async()=>{const v=n.querySelector('input').value,m=n.querySelector('em');if(v.length<6)return m.textContent='Kam se kam 6 letters.';const r=await db.auth.updateUser({password:v}),u=(await db.auth.getSession()).data.session?.user;m.textContent=r.error?r.error.message:'Ho gaya ✓ Ab app mein '+(u?.email||'apne email')+' aur is password se login karein.'}}
 })().catch(e=>console.log('VGX',e.stack));
 /* snow: separate file, web app only */
-if(app){const n=document.createElement('script');n.src='vg-snow.js?v=56';document.body.append(n);const u=document.createElement('script');u.src='vg-ui.js?v=56';document.body.append(u);const w=document.createElement('script');w.src='vg-profile.js?v=55';document.body.append(w)}
+if(app){const n=document.createElement('script');n.src='vg-snow.js?v=56';document.body.append(n);const u=document.createElement('script');u.src='vg-ui.js?v=57';document.body.append(u);const w=document.createElement('script');w.src='vg-profile.js?v=55';document.body.append(w)}
 
 })();
