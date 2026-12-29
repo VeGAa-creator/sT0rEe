@@ -1,9 +1,9 @@
 (()=>{
 const q=new URLSearchParams(location.search),demo=q.get('demo'),R=document.documentElement;
-const solo=matchMedia('(display-mode: standalone)').matches||!!navigator.standalone;
-let app=!q.has('web')&&(solo||q.has('app'));
+const solo=matchMedia('(display-mode: standalone),(display-mode: minimal-ui)').matches||!!navigator.standalone;
+const app=!q.has('web')&&(solo||q.has('app'));
 let back=false;try{back=Date.now()-(+localStorage.getItem('vg_back')||0)<6e5;if(solo)localStorage.setItem('vg_inst','1')}catch(e){}
-try{if(app||Date.now()-(+localStorage.getItem('vg_back')||0)<6e5)sessionStorage.setItem('vg_app','1');app=app||(!q.has('web')&&sessionStorage.getItem('vg_app')=='1');localStorage.removeItem('vg_back')}catch(e){}
+try{sessionStorage.removeItem('vg_app');localStorage.removeItem('vg_back')}catch(e){}
 const el=(h)=>{document.body.insertAdjacentHTML('beforeend',h);return document.body.lastElementChild};
 let ev=window.vgBip;const vi=el('<button id="vgx-vi">Install app</button>'),phone=matchMedia('(pointer:coarse)').matches;
 if(!solo&&(phone||ev))vi.className='on';
@@ -77,8 +77,8 @@ async function openAn(){
 const dot=v=>vn.querySelector('[data-t=Updates]').classList.toggle('new',v);
 const checkNew=async()=>{const c=getSb();if(!c)return setTimeout(checkNew,500);const {data}=await c.from('announcements').select('created_at').order('created_at',{ascending:false}).limit(1);let s='';try{s=localStorage.getItem('vg_seen')||''}catch(e){}dot(!!data?.[0]&&data[0].created_at!==s&&!an.classList.contains('on'))};
 setTimeout(checkNew,0);setInterval(()=>{if(!document.hidden)checkNew()},30000);
-document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="vg-admin.css">');
-{const n=document.createElement('script');n.src='vg-admin.js';document.body.append(n)}
+document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="vg-admin.css?v=49">');
+{const n=document.createElement('script');n.src='vg-admin.js?v=49';document.body.append(n)}
 /* system bars take the screen colour */
 document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content='#fffdf3');
 vn.onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;
@@ -117,9 +117,7 @@ const FILL=0;
 const SFX={card(){},folder(){},peel(){},snap(){}};
 function start(){const src=[...document.querySelectorAll('#track .c')];if(!src.length)return setTimeout(start,100);
 const layer=document.getElementById('vgx-vl'),NR=src.length,M=NR,R=M,HALF=R/2;
-const SVG='http://www.w3.org/2000/svg';const fx=document.createElementNS(SVG,'svg');fx.setAttribute('width','0');fx.setAttribute('height','0');fx.style.position='absolute';va.append(fx);
-const defs=document.createElementNS(SVG,'defs');fx.append(defs);
-const C=[],BLUR=[],PREV=[];
+const C=[],GH=[];
 for(let i=0;i<M;i++){
   const real=true,s=src[i%NR];
   const name=real?(s.querySelector('h3')?.textContent||'').trim():'';
@@ -129,15 +127,15 @@ for(let i=0;i<M;i++){
   if(real){const bgEl=e.querySelector('.bg');if(CARD_BG[name])bgEl.style.setProperty('background-image',`url("${CARD_BG[name]}")`,'important');else bgEl.style.setProperty('background-image','linear-gradient(160deg,#ffffff,#e6e8ec 60%,#d4d8de)','important');e.querySelector('.bnr').innerHTML=`<div class="in"><h3>${name}</h3></div><ul class="items">${items.map(x=>`<li>${x}</li>`).join('')}</ul>`}
   e.insertAdjacentHTML('afterbegin','<div class="msh"></div>');e.insertAdjacentHTML('beforeend','<div class="pbr"></div>');
   layer.append(e);C.push(e);
-  const f=document.createElementNS(SVG,'filter');f.setAttribute('id','vm'+i);f.setAttribute('x','-20%');f.setAttribute('y','-60%');f.setAttribute('width','140%');f.setAttribute('height','220%');
-  const g=document.createElementNS(SVG,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');f.append(g);defs.append(f);
-  BLUR.push(g);PREV.push(null);
+  /* motion trail: copies of the card art, moved and faded on the GPU */
+  const art=e.querySelector('.bg').style.backgroundImage;
+  GH.push([1,2].map(()=>{const g=document.createElement('i');g.className='gh';g.style.backgroundImage=art;e.querySelector('.msh').after(g);return g}));
 }
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp=v=>Math.max(0,Math.min(1,v)),lerp=(a,b,u)=>a+(b-a)*u;
 const spring=v=>{v=clamp(v);return v==1?1:1-Math.exp(-6*v)*Math.cos(6*v)};
 const T0=2.2,STEP=2.4;let STEPY=38;
-let t=still?T0+5:0,last=0,pDrag=0,pPrev=0,vel=0,pStep=null,drawn=null;
+let t=still?T0+5:0,last=0,pDrag=0,pPrev=0,vel=0,sv=0,pStep=null,drawn=null;
 // ring position of card i: continuous, wraps from +HALF back to -HALF where both ends are fully transparent
 const slotOf=(i,p)=>((((i+p)%R)+R)%R)-HALF;
 function draw(dt){
@@ -145,7 +143,7 @@ function draw(dt){
  const FW=Math.min(w*.86,360),FH=FW*.66,FL=(w-FW)/2,MID=h*.5-FH/2;STEPY=Math.max(38,(h*.92-FH)/(R-1));
  const p=Math.max(0,(t-T0)/STEP)+pDrag;
  /* speed of the user's own scrolling drives blur and sound */
- const dv=dt?Math.abs(pDrag-pPrev)/dt:0;pPrev=pDrag;vel=still?0:vel+(dv-vel)*.35;if(vel<.12)vel=0;
+ const dv=dt?(pDrag-pPrev)/dt:0;pPrev=pDrag;sv=still?0:sv+(dv-sv)*(1-Math.exp(-14*(dt||.016)));if(Math.abs(sv)<.06)sv=0;vel=Math.abs(sv);
  const step=Math.round(pDrag);if(step!==pStep){if(pStep!==null&&vel>.15)SFX.card(((-step%M)+M)%M,vel);pStep=step}
  C.forEach((e,i)=>{
   let Y,O,SC,Z,INFO;
@@ -156,12 +154,10 @@ function draw(dt){
    const s=slotOf(i,p),a=Math.abs(s);
    const u=clamp(s);Y=MID+s*STEPY+u*u*(3-2*u)*(FH-STEPY)*.72;O=clamp((HALF-a)/1.0);SC=1-.03*a;Z=50+Math.round(s*10);INFO=clamp(1-a*1.8);
   }
-  /* glide: each card eases toward its slot, so fast scrolling stays smooth */
-  const ky=1-Math.exp(-16*(dt||.016));if(e._y===undefined)e._y=Y;e._y+=(Y-e._y)*ky;Y=e._y;
-  /* motion blur only while the stack moves: blur grows with scroll speed */
-  const bl=vel>.12&&O>.5?Math.min(4,vel*5):0;
-  if(bl){BLUR[i].setAttribute('stdDeviation','0 '+bl.toFixed(2));if(e._f!=1){e.style.filter=`url(#vm${i})`;e._f=1}}
-  else if(e._f){e.style.filter='';e._f=0}
+  /* motion blur: the trail stays behind the direction of travel */
+  const off=-Math.sign(sv)*Math.min(34,vel*9),str=O>.5?Math.min(.6,vel*.16):0;
+  if(str>.01){GH[i].forEach((g,n)=>{g.style.visibility='visible';g.style.opacity=(str/(n+1)).toFixed(3);g.style.transform=`translate3d(0,${(off*(n+1)).toFixed(1)}px,0)`});e._f=1}
+  else if(e._f){GH[i].forEach(g=>{g.style.opacity=0;g.style.visibility='hidden'});e._f=0}
   if(e._w!=FW){e._w=FW;e.style.left=FL+'px';e.style.width=FW+'px';e.style.height=FH+'px'}
   e.style.transform=`translate3d(0,${Y.toFixed(1)}px,0) scale(${SC.toFixed(4)},${(SC*(1+Math.min(.06,vel*.012))).toFixed(4)})`;
   const o=clamp(O).toFixed(3),n=(Math.round(INFO*20)/20)+'';
@@ -176,7 +172,7 @@ folders();credits();
 const seen=new IntersectionObserver(l=>l.forEach(x=>{x.target.classList.toggle('pop',x.isIntersecting);if(x.isIntersecting&&va.scrollTop>40)SFX.folder(+x.target.dataset.k)}),{threshold:.7});
 va.querySelectorAll('#vgx-fd .fd').forEach(n=>seen.observe(n));
 (function f(now){const dt=Math.min((now-(last||now))/1000,.05);last=now;if(!still)t+=dt;
- const tg=-Math.min(va.scrollTop,RUN)/PER;pDrag+=(tg-pDrag)*(1-Math.exp(-12*dt));if(Math.abs(tg-pDrag)<.0008)pDrag=tg;
+ const tg=-Math.min(va.scrollTop,RUN)/PER;pDrag+=(tg-pDrag)*(1-Math.exp(-11*dt));if(Math.abs(tg-pDrag)<.0008)pDrag=tg;
  const key=t<T0+2?t:pDrag+'|'+vel+'|'+innerWidth+'|'+innerHeight;if(key===drawn)return requestAnimationFrame(f);
  if(!va.classList.contains('off')&&va.scrollTop<RUN+va.clientHeight&&!ov&&!$('#vgx-pl')&&!$('#vgx-me')&&!an.classList.contains('on')){draw(dt);drawn=key}requestAnimationFrame(f)})(performance.now());
 }
@@ -250,7 +246,7 @@ const face=(c,body,cls)=>{const k='g'+cls.slice(-3),dk='#00000040';return `<svg 
 <ellipse cx="28" cy="63" rx="6" ry="3.500" fill="#ff5a6e66"/><ellipse cx="72" cy="63" rx="6" ry="3.500" fill="#ff5a6e66"/><path class="vmo" fill="none" stroke="#111" stroke-width="3.500" stroke-linecap="round" d="M42 66q8 8 16 0"/></svg>`};
 const STAR='M50 4l13 26 29 5-21 21 5 30-26-14-26 14 5-30L8 35l29-5z',BLOB='M50 14c28 0 40 20 40 42S76 88 50 88 10 78 10 56 22 14 50 14z',PAD='M28 24h44c22 0 30 56 14 60-10 2-15-12-24-12H38c-9 0-14 14-24 12C-2 80 6 24 28 24z';
 function openLogin(){if($('#vgx-pl'))return;audio();let mode='up';
- const x=el(`<div id="vgx-pl" role="dialog" aria-label="Login"><i class="pl-d pl-d1"></i><i class="pl-d pl-d2"></i><i class="pl-d pl-d3"></i><div class="pl-hill"></div><div class="pl-face" aria-hidden="true"><span class="pl-tuft"></span><span class="pl-br"></span><span class="pl-br"></span><span class="pl-eye"><i></i></span><span class="pl-eye"><i></i></span><span class="pl-nose"></span></div><button class="pl-x" aria-label="Close">✕</button>
+ const x=el(`<div id="vgx-pl" role="dialog" aria-label="Login"><i class="pl-d pl-d1"></i><i class="pl-d pl-d2"></i><i class="pl-d pl-d3"></i><div class="pl-hill"></div><div class="pl-g"></div><div class="pl-face" aria-hidden="true"><span class="pl-tuft"></span><span class="pl-br"></span><span class="pl-br"></span><span class="pl-eye"><i></i></span><span class="pl-eye"><i></i></span><span class="pl-nose"></span></div><button class="pl-x" aria-label="Close">✕</button>
 <section class="pl-a"><h1>Let's pop<br>some deals!</h1><p>Your store. Your loot.<br>Welcome to V€GA.</p><button class="pl-su">Sign Up</button><button class="pl-li">Log In</button></section>
 <section class="pl-b"><button class="pl-bk" aria-label="Back">‹</button><h1 class="pl-h">Ready for focus?</h1><input class="pl-nm" placeholder="Your Name" autocomplete="name"><input class="pl-em" type="email" placeholder="Email" autocomplete="email"><input class="pl-pw" type="password" placeholder="Password" autocomplete="current-password">
 <div class="pl-soc"><button class="pl-dc">Discord</button><button class="pl-gg">Google</button></div><button class="pl-go">Let's go!</button>
@@ -262,8 +258,12 @@ function openLogin(){if($('#vgx-pl'))return;audio();let mode='up';
  if(!calm){tone(523,.1,.12);tone(659,.2,.14);tone(784,.3,.18);
   x.querySelectorAll('.vm').forEach((m,i)=>m.animate([{scale:0,translate:'0 -40px'},{scale:'1.08 .92',translate:'0 6px',offset:.7},{scale:1,translate:'0 0'}],{duration:700,delay:150+i*150,fill:'backwards',easing:'ease-out'}));
   x.querySelectorAll('.pl-a>h1,.pl-a>p,.pl-su,.pl-li').forEach((n,i)=>n.animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:600,delay:450+i*100,easing:'ease-out',fill:'backwards'}))}
- /* eyes follow the pointer */
- x.onpointermove=e=>{const r=x.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;x.style.setProperty('--ex',(px*7).toFixed(1)+'px');x.style.setProperty('--ey',(py*5).toFixed(1)+'px')};
+ /* eyes look left, right and at the camera; a touch makes them look down */
+ const eyes=(a,b)=>{x.style.setProperty('--ex',a+'px');x.style.setProperty('--ey',b+'px')};
+ let step=0,hold=0;const LOOK=[[0,0,1100],[-19,0,1000],[19,0,1000],[0,0,1600]];
+ const roam=()=>{if(!x.isConnected)return;const wait=hold-Date.now();if(wait>0)return setTimeout(roam,wait);const [a,b,ms]=LOOK[step++%LOOK.length];eyes(a,b);setTimeout(roam,ms)};
+ if(!calm)roam();
+ x.addEventListener('pointerdown',()=>{hold=Date.now()+1300;eyes(0,21)},true);
  /* Discord sign-in link is prepared now so the popup can open straight from the tap */
  const links={};(async()=>{for(let i=0;i<40&&!getSb();i++)await new Promise(r=>setTimeout(r,150));const db=getSb();if(!db)return;
   const r=await db.auth.signInWithOAuth({provider:'discord',options:{redirectTo:new URL('auth.html',location.href).href,skipBrowserRedirect:true}});if(!r.error&&r.data&&r.data.url)links.discord=r.data.url})().catch(()=>{});
@@ -359,10 +359,10 @@ function credits(){const fd=$('#vgx-fd');fd.insertAdjacentHTML('afterend',`<foot
   pg.setAttribute('d',d);hl.setAttribute('d',d);
   SH.forEach((s,i)=>{s.setAttribute('d',d);s.setAttribute('transform',`translate(${-5-i*5-e*6} ${-7-i*7-e*8})`)});
   CR.forEach((c,i)=>c.setAttribute('d','M'+N([P[0]-nx*i*7,P[1]-ny*i*7])+'L'+N([R[0]-nx*i*7,R[1]-ny*i*7])))};
- const tick=t=>{const was_=cur;const dt=Math.min(.05,last?(t-last)/1000:.016);last=t;if(calmA){cur=goal}else{cur+=(goal-cur)*(1-Math.exp(-13*dt))}if(Math.abs(goal-cur)<.0008){cur=goal;pv=0}if(Math.abs(cur-was_)>1e-5||!tick.n){draw(cur);tick.n=1}const sp=Math.abs(cur-was_)/(dt||.016);sh.classList.toggle('peeling',cur!=goal);if(sp>.03){SFX.peel(sp);if(was_<.02&&cur>=.02)SFX.snap()}if(cur==goal){raf=0;last=0}else raf=requestAnimationFrame(tick)};
- const onScroll=()=>{end.classList.toggle('on',tail.getBoundingClientRect().top<=0);goal=Math.max(0,Math.min(1,(va.scrollTop-start)/RUNP));if(!raf)raf=requestAnimationFrame(tick)};
+ const tick=t=>{const was_=cur;const dt=Math.min(.05,last?(t-last)/1000:.016);last=t;if(calmA){cur=goal}else{cur+=(goal-cur)*(1-Math.exp(-24*dt))}if(Math.abs(goal-cur)<.0008){cur=goal;pv=0}if(Math.abs(cur-was_)>1e-5||!tick.n){draw(cur);tick.n=1}sh.dataset.busy=cur==goal?'':'1';if(cur==goal){raf=0;last=0}else raf=requestAnimationFrame(tick)};
+ let top=0,shown=false;const onScroll=()=>{const on=va.scrollTop>=top;if(on!=shown)end.classList.toggle('on',shown=on);goal=Math.max(0,Math.min(1,(va.scrollTop-start)/RUNP));if(!raf)raf=requestAnimationFrame(tick)};
  const size=()=>{const vh=va.clientHeight;if(!vh||!sh.offsetHeight)return;W=sh.offsetWidth;H=sh.offsetHeight;sh.style.top=Math.min(0,vh-FOOT-H)+'px';gap.style.height=(RUNP+FOOT)+'px';
-  start=tail.offsetTop+H-vh+FOOT;onScroll();draw(cur)};
+  start=tail.offsetTop+H-vh+FOOT;top=tail.offsetTop;onScroll();draw(cur)};
  new ResizeObserver(size).observe(sh);new ResizeObserver(size).observe(va);
  va.addEventListener('scroll',onScroll,{passive:true})}
 
@@ -406,6 +406,7 @@ start();
  addEventListener('touchmove',e=>move(e.touches[0]),{capture:true,passive:true});
  const shed=(p,r,i,amt)=>{const h=Math.min(p.h[i],amt);if(h<.3)return;p.h[i]-=h;if(air.length<260)air.push({x:r.left+i*B,y:r.top-h,vx:(Math.random()-.5)*40,vy:20+Math.random()*40,r:1+h*.28,fall:1})};
  const frame=t=>{const dt=Math.min(.05,(t-last)/1000||.016);last=t;
+  if(document.getElementById('vgx-sh')?.dataset.busy||document.getElementById('ad45')){g.clearRect(0,0,W,H);return requestAnimationFrame(frame)}
   if(t-scanAt>300){scanAt=t;els=[...document.querySelectorAll('#vgx-fd .fd,#vgx-vl .c')];for(const [el,p] of piles)if(!el.isConnected)piles.delete(el);
    for(const el of els){const r=el.getBoundingClientRect(),n=Math.max(1,Math.floor(r.width/B));let p=piles.get(el);if(!p||Math.abs(p.h.length-n)>3)piles.set(el,p={h:new Float32Array(n),see:[],x:r.left,y:r.top});
     for(let i=0;i<p.h.length;i+=4){const top=document.elementFromPoint(r.left+i*B+2,r.top+9);p.see[i/4]=!!top&&el.contains(top)}}}

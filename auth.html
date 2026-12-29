@@ -9,7 +9,7 @@ try{const db=supabase.createClient('https://xpclrmrqiuiadpcxmugq.supabase.co','s
 const {data}=await db.auth.getSession();if(!data.session)return fail('Dobara try karein.');
 history.replaceState(null,'',location.pathname);try{localStorage.removeItem('vg_back')}catch(e){}
 let pop=false;try{pop=Date.now()-(+localStorage.getItem('vg_popup')||0)<6e5;localStorage.removeItem('vg_popup')}catch(e){}
-if(!pop)return location.replace('./?app=1');
+if(!pop)return location.replace('./');
 window.close();
 $('t').textContent='Login ho gaya ✓';$('s').textContent='Upar ✕ dabayein. App mein aap logged in milenge.';$('go').hidden=$('d').hidden=false;
 $('sp').onclick=async()=>{const v=$('pw').value;if(v.length<6)return $('m').textContent='Kam se kam 6 letters.';const r=await db.auth.updateUser({password:v});$('m').textContent=r.error?r.error.message:'Ho gaya ✓ Email: '+(data.session.user.email||'')}}catch(e){fail('Network error. Dobara try karein.')}})();</script></body></html>

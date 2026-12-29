@@ -576,8 +576,8 @@ html.vapp #vgx-vi{left:14px;right:auto}
 /* peel */
 #vgx-curl .glue{fill:none;stroke:#fff4c8;stroke-width:1.3;stroke-linecap:round;opacity:.85}
 #vgx-curl .c1{stroke-width:14;opacity:.2}
-#vgx-sh.peeling *{animation-play-state:paused!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 #vgx-sh #vgx-fd{will-change:clip-path}
+#vgx-sh .fd{will-change:transform}
 
 /* v41: smooth — nothing that repaints every frame */
 #vgx-vl .c{will-change:transform,opacity;backface-visibility:hidden}
@@ -705,17 +705,17 @@ html.vapp #vgx-vh{top:max(env(safe-area-inset-top,0px),0px)}
 
 /* v48: login splash in black & white, Plopp-style page peel between the two screens */
 #vgx-pl{background:#fff!important;color:#000!important}
-#vgx-pl .pl-a,#vgx-pl .pl-b{background:#fff;color:#000}
+#vgx-pl .pl-a,#vgx-pl .pl-b{background:transparent;color:#000}
 #vgx-pl .pl-a h1,#vgx-pl .pl-b h1{color:#000}
 #vgx-pl .pl-su,#vgx-pl .pl-go{background:#000!important;color:#fff!important;border:0;border-radius:18px}
 #vgx-pl .pl-li,#vgx-pl .pl-sw{background:#fff!important;color:#000!important;border:2px solid #000!important;border-radius:18px}
 #vgx-pl .pl-nm,#vgx-pl .pl-em,#vgx-pl .pl-pw{background:#f1f1f1!important;color:#000!important;border:2px solid #000!important;border-radius:14px}
 #vgx-pl .pl-dc,#vgx-pl .pl-gg{background:#000!important;color:#fff!important;border-radius:14px}
 #vgx-pl .pl-hill,#vgx-pl .pl-face,#vgx-pl .pl-d{filter:grayscale(1) contrast(1.1)}
-#vgx-pl .pl-a,#vgx-pl .pl-b{transition:transform .8s cubic-bezier(.7,0,.2,1),opacity .6s ease}
-#vgx-pl .pl-b{transform:translateX(104%) rotate(6deg);transform-origin:0 100%;opacity:0;pointer-events:none}
-#vgx-pl.form .pl-a{transform:translateX(-104%) rotate(-6deg);transform-origin:100% 100%;opacity:0;pointer-events:none}
-#vgx-pl.form .pl-b{transform:none;opacity:1;pointer-events:auto}
+#vgx-pl .pl-a,#vgx-pl .pl-b{z-index:2;transition:transform .75s cubic-bezier(.7,0,.2,1),opacity .45s ease,visibility .75s}
+#vgx-pl .pl-b{transform:translateY(60px);opacity:0;pointer-events:none}
+#vgx-pl.form .pl-a{transform:translateY(-75vh);opacity:0;pointer-events:none}
+#vgx-pl.form .pl-b{transform:none;opacity:1;pointer-events:auto;transition-delay:.4s,.4s,0s}
 #vgx-pl.bye{transition:opacity .3s;opacity:0}
 
 /* v48: admin tabs become chat-style colored bubbles stacked top to bottom */
@@ -727,3 +727,25 @@ html.vapp #vgx-vh{top:max(env(safe-area-inset-top,0px),0px)}
 .vtabs .vb:nth-child(4n+4){background:#000;color:#fff}
 .vtabs .vb.g{opacity:.85}
 .vtabs .vb:active{transform:scale(.97)}
+
+
+/* v49: login motion. Circles float, eyes roam, form spawns through a rising gradient */
+.pl-d{animation:plfloat 2.8s ease-in-out infinite alternate}
+.pl-d2{animation-duration:2s;animation-delay:-1.1s;animation-name:plfloat2}
+.pl-d3{animation-duration:3.4s;animation-delay:-2s}
+@keyframes plfloat{from{translate:-10px -8px}to{translate:14px 20px}}
+@keyframes plfloat2{from{translate:14px -10px}to{translate:-16px 24px}}
+.pl-eye i{left:23px;top:23px;transition:transform .42s cubic-bezier(.34,1.35,.5,1)}
+.pl-face{z-index:2}
+.pl-g{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#fff 0,#f7f7f8 45%,#e2e3e7 78%,#c3c5ca);-webkit-mask-image:linear-gradient(to top,#000 33.4%,#0000 66%);mask-image:linear-gradient(to top,#000 33.4%,#0000 66%);-webkit-mask-size:100% 300%;mask-size:100% 300%;-webkit-mask-position:0 0;mask-position:0 0;transition:-webkit-mask-position .9s cubic-bezier(.6,0,.2,1),mask-position .9s cubic-bezier(.6,0,.2,1)}
+.form .pl-g{-webkit-mask-position:0 100%;mask-position:0 100%;transition-delay:.12s}
+#vgx-pl .pl-hill{transition:transform .6s cubic-bezier(.7,0,.2,1)}
+#vgx-pl.form .pl-hill{height:220px;border-radius:50% 50% 0 0/55% 55% 0 0;transform:translateY(105%)}
+#vgx-pl .pl-x{z-index:3}
+html.vapp body:has(#vgx-pl)::before,html.vapp body:has(#vgx-pl)::after{background:#fff}
+@media(prefers-reduced-motion:reduce){#vgx-pl .pl-g,.pl-d{transition:none!important;animation:none!important}}
+
+/* v49: home cards, directional motion blur from two composited ghost layers */
+#vgx-vl .c{transition:none}
+#vgx-vl .c .gh{position:absolute;inset:0 3%;z-index:-1;border-radius:22px;background-size:cover;background-position:center;filter:blur(7px);opacity:0;visibility:hidden;pointer-events:none;will-change:transform,opacity}
+.form .pl-eye{box-shadow:0 0 0 2px #14151a}
