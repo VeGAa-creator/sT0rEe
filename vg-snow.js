@@ -1,9 +1,9 @@
-/* snow (web app, main page only). Snow rests on card tops, folder back edges, inside folder pockets,
+/* snow (web app, every screen; touch pushes it). Snow rests on card tops, folder back edges, inside folder pockets,
    the bottom bar and the header buttons. Shake the phone and it comes down faster. */
 (()=>{
 if(!document.documentElement.classList.contains('vapp')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const va=document.getElementById('vgx-va');if(!va)return;
-const cv=document.createElement('canvas');cv.id='vgx-snow';cv.setAttribute('aria-hidden','true');document.body.append(cv);
+const cv=document.createElement('canvas');cv.id='vgx-snow';cv.setAttribute('aria-hidden','true');cv.style.zIndex=2147483000;document.body.append(cv);
 const g=cv.getContext('2d'),TAU=Math.PI*2,rnd=(a,b)=>a+Math.random()*(b-a);
 let W=0,H=0,D=1,MAXF=230;
 const fit=()=>{D=Math.min(1.25,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cv.style.width=W+'px';cv.style.height=H+'px'};
@@ -74,17 +74,28 @@ if(window.DeviceMotionEvent){
 /* scrolling drags the flakes along, nearer ones more */
 let sc=va.scrollTop;
 
-const hidden=()=>va.classList.contains('off')||document.querySelector('#ad45,#vgx-pl,#vgx-me,#vgx-pk,#vgx-soon,#vgx-an.on,#vgx-vs.on,.wf');
-let last=0,slow=0,clear=false;
+const covered=()=>va.classList.contains('off')||document.querySelector('#vgp,#ad45,#vgx-pl,#vgx-me,#vgx-pk,#vgx-soon,#vgx-an.on,#vgx-vs.on,.wf,.wdet,.axm:not([hidden])');
+/* finger / mouse pushes flakes away and knocks settled snow loose */
+const touch=(x,y)=>{for(const f of air){const dx=f.x-x,dy=f.y-y,d=Math.hypot(dx,dy)||1;if(d<90){const k=(90-d)/90;f.x+=dx/d*k*26;f.y+=dy/d*k*26;f.vx+=dx/d*k*220;f.vy+=dy/d*k*160}}
+ for(const p of list){if(!p.on||!p.y)continue;const n=p.h.length,w=p.r.width/n;let cut=0;for(let c=0;c<n;c++){if(!p.see[c]||Math.abs(p.r.left+(c+.5)*w-x)>48||y-p.y[c]<-60||y-p.y[c]>40)continue;if(p.h[c]>3&&++cut%3==0)shed(p,c);p.h[c]=0}}};
+/* scrolling sweeps the settled snow off; it starts settling again a moment later */
+let calmUntil=0;const lastTop=new WeakMap();
+addEventListener('scroll',e=>{const el=e.target===document?document.scrollingElement:e.target,was=lastTop.get(el)||0,d=el.scrollTop-was;lastTop.set(el,el.scrollTop);if(!d)return;
+ calmUntil=performance.now()+1200;const keep=Math.max(0,1-Math.abs(d)/60);
+ for(const p of list){if(p.on&&p.y)for(let c=2;c<p.h.length;c+=9)if(Math.random()<.4)shed(p,c);for(let c=0;c<p.h.length;c++)p.h[c]*=keep}
+ for(const f of air){f.vy-=d*2;f.vx+=(Math.random()-.5)*Math.abs(d)*3}},{capture:true,passive:true});
+for(const ev of ['pointerdown','pointermove'])addEventListener(ev,e=>touch(e.clientX,e.clientY),{capture:true,passive:true});
+addEventListener('touchmove',e=>{const t=e.touches[0];touch(t.clientX,t.clientY)},{capture:true,passive:true});
+let last=0,slow=0;
 const frame=t=>{requestAnimationFrame(frame);
  const real=(t-last)/1000||.016,dt=Math.min(.05,real);last=t;
- if(hidden()){if(!clear){g.clearRect(0,0,cv.width,cv.height);clear=true}return}clear=false;
+ const inner=!!covered(),cap=MAXF*(inner?.4:1);
  slow=real>.024?slow+1:Math.max(0,slow-1);if(slow>40&&MAXF>140){MAXF-=40;slow=0}   /* weak phone: fewer flakes */
  if(t-listAt>600){listAt=t;collect()}
- measure();
+ measure();if(inner){for(const p of list)p.on=false;if(air.length>cap)air.splice(0,2)}
  const ds=va.scrollTop-sc;sc=va.scrollTop;
  boost=1+(boost-1)*Math.exp(-.8*dt);
- for(let c=0;c<3&&air.length<MAXF*Math.min(1.5,.6+boost*.4);c++)if(Math.random()<.5*boost)spawn();
+ for(let c=0;c<3&&air.length<cap*Math.min(1.5,.6+boost*.4);c++)if(Math.random()<.5*boost)spawn();
  const wind=Math.sin(t/4200)*14+4;
  g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);
  /* settled snow */
@@ -105,7 +116,7 @@ const frame=t=>{requestAnimationFrame(frame);
   if(f.fall)f.vy+=420*dt;else{f.ph+=dt*1.7;f.vx+=(Math.sin(f.ph)*16+wind*(.5+f.z)*boost-f.vx)*dt*2;f.vy+=((34+f.z*70)*boost-f.vy)*dt*3}
   f.x+=f.vx*dt;f.y+=f.vy*dt-ds*f.z*.3;f.a+=f.spin*dt;
   let gone=f.y>H+12||f.x<-40||f.x>W+40||f.y<-60;
-  if(!gone&&!f.fall&&f.z>.25&&f.y>py)for(const p of list){if(!p.on||p===f.skip)continue;const c=Math.floor((f.x-p.r.left)/p.r.width*p.h.length);if(c<0||c>=p.h.length||!p.see[c])continue;
+  if(!gone&&!f.fall&&t>calmUntil&&f.z>.25&&f.y>py)for(const p of list){if(!p.on||p===f.skip)continue;const c=Math.floor((f.x-p.r.left)/p.r.width*p.h.length);if(c<0||c>=p.h.length||!p.see[c])continue;
    const top=p.y[c]-p.h[c];if(py<top&&f.y>=top){
     /* some drift past a thin edge and settle lower: into the pocket or on the next card */
     const pass=p.type=='back'?.6:p.type=='sheet'?.5:p.type=='card'?.3:0;
