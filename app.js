@@ -11,7 +11,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(!solo)vi.c
 addEventListener('appinstalled',()=>vi.className='');
 vi.onclick=async()=>{ev=ev||window.vgBip;if(ev){ev.prompt();await ev.userChoice;ev=window.vgBip=null;return}
  if(!/pwa\.html$/.test(location.pathname)){location.href='pwa.html?install';return}
- const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),h=el(`<div id="vgx-how"><div><b>VEGA app install karein</b><p>${ios?'Safari mein is site ko kholein, Share button dabayein, phir “Add to Home Screen”.':'Chrome mein is site ko kholein, ⋮ menu dabayein, phir “Install app” ya “Add to Home screen”.'}</p><button>OK</button></div></div>`);h.onclick=e=>{if(e.target==h||e.target.tagName=='BUTTON')h.remove()}};
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),h=el(`<div id="vgx-how"><div><b>Install VEGA app</b><p>${ios?'Open this site in Safari, tap Share, then “Add to Home Screen”.':'Open this site in Chrome, tap the ⋮ menu, then “Install app” ya “Add to Home screen”.'}</p><button>OK</button></div></div>`);h.onclick=e=>{if(e.target==h||e.target.tagName=='BUTTON')h.remove()}};
 if('serviceWorker' in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(!app)return;R.classList.add('vapp');try{localStorage.removeItem('vx_auth_pending')}catch(e){}
 const va=el('<div id="vgx-va"><div id="vgx-vl"></div></div>'),vh=el('<header id="vgx-vh"><b><img src="icon-192-v3.png" alt="">V<i class="eu">€</i>GA</b><button id="vgx-vme">Login</button><button id="vgx-vbal" hidden><span>₹0</span><i>+</i></button></header>');
@@ -43,10 +43,10 @@ async function openAn(){
  try{const c=getSb();if(c){const get=q=>q.order('created_at',{ascending:false}).limit(30).then(r=>r.data||[]);
   const [a,n]=await Promise.all([get(c.from('announcements').select('*')),user?get(c.from('notifications').select('*').eq('user_id',user.id)):[]]);
   try{localStorage.setItem('vg_seen',a[0]?.created_at||'')}catch(e){}dot(false);
-  rows=[...a.map(r=>({...r,kind:'📣',head:'Announcement'})),...n.map(r=>({...r,kind:'🔔',head:r.title||'Notification'}))].sort((x,y)=>new Date(y.created_at)-new Date(x.created_at))}}catch(e){}
+  rows=[...a.map(r=>({...r,kind:'',head:'Announcement'})),...n.map(r=>({...r,kind:'',head:r.title||'Notification'}))].sort((x,y)=>new Date(y.created_at)-new Date(x.created_at))}}catch(e){}
  if(!mine.isConnected)return;
- if(!rows.length&&demo)rows=['New UC packs are live','Your order is confirmed','Poster pack added','Weekend giveaway','Wallet top-up received','Server boosts restocked'].map((b,i)=>({body:b+'. Demo update for preview.',kind:i%2?'🔔':'📣',head:i%2?'Notification':'Announcement',created_at:new Date(Date.now()-i*864e5).toISOString()}));
- const msg=box.querySelector('.e');if(!rows.length){msg.textContent='Abhi koi update nahi hai.';return}msg.remove();
+ if(!rows.length&&demo)rows=['New UC packs are live','Your order is confirmed','Poster pack added','Weekend giveaway','Wallet top-up received','Server boosts restocked'].map((b,i)=>({body:b+'. Demo update for preview.',kind:i%2?'':'',head:i%2?'Notification':'Announcement',created_at:new Date(Date.now()-i*864e5).toISOString()}));
+ const msg=box.querySelector('.e');if(!rows.length){msg.textContent='No updates right now.';return}msg.remove();
  const N=rows.length,K=rows.map(r=>{const e=document.createElement('article');e.className='uc';
   e.innerHTML=`<div class="fc"><div class="pl"><i>${r.kind}</i><b>${esc(r.head)}</b></div>${r.image_path?`<img src="${esc(/^https?:/.test(r.image_path)?r.image_path:getSb().storage.from('post-images').getPublicUrl(r.image_path).data.publicUrl)}" alt="">`:''}<p>${esc(r.body||'')}</p></div><u class="sh"></u><span class="bk3">${r.kind}</span>`;box.append(e);return e});
  const mark=box.querySelector('.mark'),calm_=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -78,8 +78,8 @@ async function openAn(){
 const dot=v=>vn.querySelector('[data-t=Updates]').classList.toggle('new',v);
 const checkNew=async()=>{const c=getSb();if(!c)return setTimeout(checkNew,500);const {data}=await c.from('announcements').select('created_at').order('created_at',{ascending:false}).limit(1);let s='';try{s=localStorage.getItem('vg_seen')||''}catch(e){}dot(!!data?.[0]&&data[0].created_at!==s&&!an.classList.contains('on'))};
 setTimeout(checkNew,0);setInterval(()=>{if(!document.hidden)checkNew()},30000);
-document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="vg-admin.css?v=51">');
-{const n=document.createElement('script');n.src='vg-admin.js?v=51';document.body.append(n)}
+document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="vg-admin.css?v=53">');
+{const n=document.createElement('script');n.src='vg-admin.js?v=53';document.body.append(n)}
 /* system bars take the screen colour */
 document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content='#fffdf3');
 vn.onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;
@@ -88,7 +88,7 @@ closeFold();const so=$('#vgx-soon');so&&fadeOut(so);$('#vgx-me')&&fadeOut($('#vg
 closeAn();close();$('#va')&&$('#va').classList.remove('on');window.closePost&&closePost();window.setOpen&&setOpen(false);sel(t);
 if(t=='Home')va.scrollTo({top:0,behavior:'smooth'});
 if(t=='Dashboard'&&window.VAPP)window.openPage('dash');
-if(t=='Store')openFeast();
+if(t=='Store')window.vgStore&&vgStore.open();
 if(t=='Profile')user?openMe():openLogin()};
 /* login + vault */
 let user=null,sb=null;
@@ -270,26 +270,26 @@ function openLogin(){if($('#vgx-pl'))return;audio();let mode='up';
   const r=await db.auth.signInWithOAuth({provider:'discord',options:{redirectTo:new URL('auth.html',location.href).href,skipBrowserRedirect:true}});if(!r.error&&r.data&&r.data.url)links.discord=r.data.url})().catch(()=>{});
  const discord=async()=>{tone(880,0,.15);tone(1320,.08,.2);const db=getSb();
   if(solo&&links.discord){try{localStorage.setItem('vg_popup',Date.now());localStorage.setItem('vg_back',Date.now())}catch(e){}
-   const w=window.open(links.discord,'_blank');say('Login window khul gayi hai. Login karke yahin wapas aayein.');
+   const w=window.open(links.discord,'_blank');say('A login window has opened. Log in there, then come back here.');
    const done=setInterval(()=>{let s=null;try{s=localStorage.getItem('vega-store-auth')}catch(e){}if(s){clearInterval(done);try{w&&w.close()}catch(e){}location.reload()}},500);
    if(w)return;clearInterval(done)}
-  if(!db)return say('Login load nahi hua. Page refresh karein.');
+  if(!db)return say('Login could not load. Refresh the page.');
   try{localStorage.setItem('vg_back',Date.now())}catch(e){}
-  const {error}=await db.auth.signInWithOAuth({provider:'discord',options:{scopes:'identify email',redirectTo:new URL('auth.html',location.href).href}});if(error)say('Discord login fail hua. Dobara try karein.')};
+  const {error}=await db.auth.signInWithOAuth({provider:'discord',options:{scopes:'identify email',redirectTo:new URL('auth.html',location.href).href}});if(error)say('Discord login failed. Please try again.')};
  x.onclick=async e=>{const t=e.target.closest('button');if(!t)return;const c=t.className;
   if(c=='pl-x'){x.classList.add('bye');return setTimeout(()=>x.remove(),320)}
   if(c=='pl-su')return show('up');
   if(c=='pl-li')return show('in');
   if(c=='pl-sw')return show(mode=='in'?'up':'in');
   if(c=='pl-bk')return x.classList.remove('form');
-  if(c=='pl-gg'){tone(220,0,.18,'square',.05);tone(165,.14,.25,'square',.05);say('Abhi sirf Discord login supported hai');t.animate([{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(-5px)'},{transform:'none'}],{duration:420});return}
+  if(c=='pl-gg'){tone(220,0,.18,'square',.05);tone(165,.14,.25,'square',.05);say('Only Discord login is supported right now');t.animate([{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(-5px)'},{transform:'none'}],{duration:420});return}
   if(c=='pl-dc')return discord();
   if(c=='pl-go'){const email=x.querySelector('.pl-em').value.trim(),password=x.querySelector('.pl-pw').value,db=getSb();
-   if(!email||password.length<6)return say('Email aur 6+ letter ka password daalein.');
-   if(!db)return say('Login load nahi hua. Page refresh karein.');
+   if(!email||password.length<6)return say('Enter an email and a password with 6+ characters.');
+   if(!db)return say('Login could not load. Refresh the page.');
    t.disabled=true;say('Ruko…');
    try{const r=mode=='in'?await db.auth.signInWithPassword({email,password}):await db.auth.signUp({email,password,options:{data:{username:(x.querySelector('.pl-nm').value.trim()||email.split('@')[0]).replace(/\W/g,'').slice(0,5)+Math.floor(100+Math.random()*900)}}});
-    if(r.error)say(r.error.message);else if(r.data.session)return location.reload();else say('Email check karke account confirm karein, phir yahan Log in karein.')}catch(err){say('Network error. Dobara try karein.')}
+    if(r.error)say(r.error.message);else if(r.data.session)return location.reload();else say('Check your email to confirm the account, then log in here.')}catch(err){say('Network error. Please try again.')}
    t.disabled=false}
  };
 }
@@ -304,21 +304,21 @@ async function openMe(){if(!user)return openLogin();document.querySelectorAll('#
  x.innerHTML=`<div class="mtop"><button class="bk2" data-m="back" aria-label="Back">‹</button><button class="bnb" data-m="ban">Edit banner</button>
 <div class="mrw2"><p><b id="f1">0</b>followers</p><button class="av2" data-m="pic" aria-label="Change profile picture">${av}</button><p><b id="f2">0</b>following</p></div>
 <h2>${esc(u.name||u.username||'User')}${u.role=='admin'?' ✔':''}</h2><small>@${esc(u.username||'')}${tags.length?' | '+tags.map(esc).join(' | '):''}</small>
-<div class="mtwo"><button data-m="edit">✎ Edit profile</button><button data-m="set">✦ Settings</button></div></div>
+<div class="mtwo"><button data-m="edit">✎ Edit profile</button><button data-m="set"> Settings</button></div></div>
 <div class="mgrid"><div class="mcd">${av}<p>${esc(u.bio||'Add a bio from Edit profile.')}</p><button data-m="set">My orders</button></div>
 <div class="mcd mdim"><svg viewBox="0 0 100 90"><defs><linearGradient id="chr" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#555"/><stop offset=".55" stop-color="#eee"/><stop offset="1" stop-color="#222"/></linearGradient></defs><path fill="url(#chr)" d="M50 86C-20 44 8-8 50 22 92-8 120 44 50 86z"/></svg><i>₹${Number(u.wallet||0).toLocaleString('en-IN')}</i></div></div>
-<button class="mwide" data-m="money"><span><small>✦ VEGA Vault</small>Add money to<br>your wallet</span><u>₹+</u></button>
-<div class="mdock"><button data-m="edit" aria-label="Edit">✦</button><button data-m="news" aria-label="Updates">✉</button><button data-m="money" aria-label="Add money">＋</button><button data-m="out" aria-label="Log out">⏻</button></div>
+<button class="mwide" data-m="money"><span><small> VEGA Vault</small>Add money to<br>your wallet</span><u>₹+</u></button>
+<div class="mdock"><button data-m="edit" aria-label="Edit"></button><button data-m="news" aria-label="Updates"></button><button data-m="money" aria-label="Add money">＋</button><button data-m="out" aria-label="Log out">⏻</button></div>
 <form class="med" hidden><h3>Edit profile</h3><label>Profile picture<input type="file" accept="image/*" data-f="avatar"></label><label>Banner<input type="file" accept="image/*" data-f="banner"></label>
 ${[['name','Name',40],['username','Username (max 8)',8],['bio','Bio',80],['game_id','BGMI ID',20],['discord_id','Discord ID',30],['phone','Phone',15]].map(([k,l,n])=>`<label>${l}<input name="${k}" maxlength="${n}" value="${esc(u[k]||'')}"></label>`).join('')}
 <p class="msg" role="status"></p><button class="save">Save changes</button><button type="button" data-m="cancel">Cancel</button></form>`;
  const q=a=>x.querySelector(a),top=q('.mtop'),form=q('.med'),up={};
  if(u.banner&&/^(data:image|https:)/.test(u.banner))top.style.backgroundImage=`linear-gradient(#0006,#000e),url("${u.banner.replace(/"/g,'%22')}")`;
  const pick=k=>{form.hidden=false;form.querySelector(`[data-f="${k}"]`).click()};
- form.onchange=async e=>{const k=e.target.dataset.f,f=e.target.files&&e.target.files[0];if(!k||!f)return;try{up[k]=await(k=='avatar'?shrink(f,240,240):shrink(f,800,500));q('.msg').textContent='Photo ready. Tap Save changes.'}catch(err){q('.msg').textContent='Ye image nahi khuli. Dusri choose karein.'}};
+ form.onchange=async e=>{const k=e.target.dataset.f,f=e.target.files&&e.target.files[0];if(!k||!f)return;try{up[k]=await(k=='avatar'?shrink(f,240,240):shrink(f,800,500));q('.msg').textContent='Photo ready. Tap Save changes.'}catch(err){q('.msg').textContent='This image could not be opened. Choose another one.'}};
  form.onsubmit=async e=>{e.preventDefault();const d={...up};['name','username','bio','game_id','discord_id','phone'].forEach(k=>d[k]=form.elements[k].value.trim());
-  if(!d.name||!d.username)return q('.msg').textContent='Name aur username zaroori hain.';q('.msg').textContent='Saving…';
-  const {error}=await getSb().from('profiles').update(d).eq('id',u.id);if(error)return q('.msg').textContent=error.code=='23505'?'Username pehle se liya hua hai.':'Save nahi hua. Dobara try karein.';
+  if(!d.name||!d.username)return q('.msg').textContent='Name and username are required.';q('.msg').textContent='Saving…';
+  const {error}=await getSb().from('profiles').update(d).eq('id',u.id);if(error)return q('.msg').textContent=error.code=='23505'?'This username is already taken.':'Could not save. Please try again.';
   await load();openMe()};
  x.onclick=async e=>{const t=e.target.closest('[data-m]');if(!t)return;const m=t.dataset.m;
   if(m=='back'){x.remove();sel('Home')}if(m=='edit')form.hidden=false;if(m=='cancel')form.hidden=true;if(m=='pic')pick('avatar');if(m=='ban')pick('banner');
@@ -354,10 +354,10 @@ function credits(){const fd=$('#vgx-fd');fd.insertAdjacentHTML('afterend',`<foot
  va.addEventListener('scroll',onScroll,{passive:true})}
 
 /* Store tab: V€GA WiNT€R feasT */
-const FEAST=[['1800 UC','BGMI UC PACK',400,'Special UC Pack 1800 UC','#ffc4e2','4.5 UC PER ₹'],['4500 UC','BGMI UC PACK',1300,'Special UC Pack 4500 UC','#4b9dff','3.5 UC PER ₹'],['36000 UC','BGMI UC PACK',6000,'Special UC Pack 36000 UC','#c8ffc6','6 UC PER ₹'],['GFX CLUB','EXTREME GFX MEMBERSHIP',499,'Extreme GFX Membership 3 Months','#ffc34d','3 MONTHS']];
+const FEAST=[];
 function openFeast(){
  if(!$('#vgx-font'))document.head.insertAdjacentHTML('beforeend','<link id="vgx-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&display=swap">');
- const x=el(`<div id="vgx-soon" class="wf"><div class="wfl"><header><i>V€</i><span>❄ ❄ ❄</span></header><h1>V€GA<br><em>WiNT€R feasT</em></h1>${FEAST.map((f,k)=>`<button class="wrow" data-k="${k}" style="--c:${f[4]};--n:${k}"><i>${k<3?'UC':'FX'}</i><small>${f[1]}</small><b>${f[0]}</b><u>₹<span data-n="${f[3]}">${f[2]}</span></u></button>`).join('')}</div></div>`);
+ const x=el(`<div id="vgx-soon" class="wf"><div class="wfl"></div></div>`);
  const price=k=>+x.querySelector(`[data-n="${FEAST[k][3]}"]`).textContent;
  x.onclick=e=>{const r=e.target.closest('.wrow');if(r)return detail(r,+r.dataset.k)};
  function detail(r,k){if(x.querySelector('.wdet'))return;const f=FEAST[k];
@@ -368,7 +368,7 @@ function openFeast(){
   d.onclick=e=>{e.stopPropagation();if(e.target.closest('.wdx'))d.animate([{clipPath:'inset(0 0 0 0 round 0px)'},{clipPath:from}],{...o,fill:'forwards'}).onfinish=()=>d.remove();
    if(e.target.closest('.wgo'))window.vegaBuy&&window.vegaBuy(f[3],price(k))};
  }
- const db=getSb();db&&db.from('price_list').select('name,price').in('name',FEAST.map(f=>f[3])).then(r=>(r.data||[]).forEach(v=>{const n=x.querySelector(`[data-n="${v.name}"]`);if(n)n.textContent=v.price}),()=>{});
+ const db=getSb();FEAST.length&&db&&db.from('price_list').select('name,price').in('name',FEAST.map(f=>f[3])).then(r=>(r.data||[]).forEach(v=>{const n=x.querySelector(`[data-n="${v.name}"]`);if(n)n.textContent=v.price}),()=>{});
 }
 const flags=()=>{const B=document.body.classList;B.toggle('vme',!!$('#vgx-me'));B.toggle('vlg',!!$('#vgx-pl'));B.toggle('vsn',!!$('#vgx-soon'));B.toggle('vov',!!($('#vgx-me')||$('#vgx-pl')||$('#vgx-pk')||an.classList.contains('on')||$('#post.on')||$('#vgx-soon')))};
 new MutationObserver(flags).observe(document.body,{childList:true});[an,$('#post')].forEach(n=>n&&new MutationObserver(flags).observe(n,{attributes:true,attributeFilter:['class']}));
@@ -379,10 +379,10 @@ start();
  const check=async()=>{if(busy||document.hidden)return;busy=true;try{if(await has()!==was)return location.reload()}catch(e){}busy=false};
  ['focus','pageshow','storage'].forEach(n=>addEventListener(n,check));document.addEventListener('visibilitychange',check);setInterval(check,3000);/* login or logout in Chrome shows up here too */
  let inst=false;try{inst=localStorage.getItem('vg_inst')=='1'}catch(e){}
- if(was&&back&&inst&&!solo){const n=el('<div id="vgx-done" role="status"><b>Login ho gaya ✓</b><span>App mein lautne ke liye upar ✕ dabayein.</span><input type="password" placeholder="Naya app password (6+)" autocomplete="new-password"><button class="sp">App password set karein</button><em></em><button class="ok">Yahin use karein</button></div>');n.querySelector('.ok').onclick=()=>n.remove();
-  n.querySelector('.sp').onclick=async()=>{const v=n.querySelector('input').value,m=n.querySelector('em');if(v.length<6)return m.textContent='Kam se kam 6 letters.';const r=await db.auth.updateUser({password:v}),u=(await db.auth.getSession()).data.session?.user;m.textContent=r.error?r.error.message:'Ho gaya ✓ Ab app mein '+(u?.email||'apne email')+' aur is password se login karein.'}}
+ if(was&&back&&inst&&!solo){const n=el('<div id="vgx-done" role="status"><b>Login successful</b><span>Tap ✕ above to return to the app.</span><input type="password" placeholder="New app password (6+)" autocomplete="new-password"><button class="sp">Set app password</button><em></em><button class="ok">Use here</button></div>');n.querySelector('.ok').onclick=()=>n.remove();
+  n.querySelector('.sp').onclick=async()=>{const v=n.querySelector('input').value,m=n.querySelector('em');if(v.length<6)return m.textContent='At least 6 characters.';const r=await db.auth.updateUser({password:v}),u=(await db.auth.getSession()).data.session?.user;m.textContent=r.error?r.error.message:'Done. Now log in to the app with '+(u?.email||'your email')+' and this password.'}}
 })().catch(e=>console.log('VGX',e.stack));
 /* snow: separate file, web app only */
-if(app){const n=document.createElement('script');n.src='vg-snow.js?v=56';document.body.append(n);const u=document.createElement('script');u.src='vg-ui.js?v=57';document.body.append(u);const w=document.createElement('script');w.src='vg-profile.js?v=55';document.body.append(w)}
+if(app){const n=document.createElement('script');n.src='vg-snow.js?v=57';document.body.append(n);const u=document.createElement('script');u.src='vg-ui.js?v=58';document.body.append(u);const w=document.createElement('script');w.src='vg-profile.js?v=56';document.body.append(w);const st=document.createElement('script');st.src='vg-store.js?v=1';document.body.append(st)}
 
 })();
