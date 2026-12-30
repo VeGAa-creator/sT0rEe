@@ -110,7 +110,7 @@ vs.onclick=e=>{if(e.target==vs)return vs.className='';const t=e.target,i=vs.quer
 if(t.className=='go'){const n=Math.floor(+i.value);if(!(n>=10&&n<=50000))return i.focus();vs.className='';window.vegaBuy&&window.vegaBuy('Wallet top-up',n)}};
 
 /* ---- v24: denser aligned stack (real cards + plain filler layers), image backgrounds, motion blur from speed, soft shadows ---- */
-const CARD_BG={'BGMI':'bg/card1.jpg','DISCORD':'bg/card2.jpg','GIVEAWAY':'bg/card3.jpg','GFX | VFX':'bg/card4.jpg','OTHER':'bg/card5.jpg'};
+const CARD_BG={'BGMI':'bg/card1.jpg','DISCORD':'bg/card2.jpg','GIVEAWAY':'bg/card3.jpg','GFX | VFX':'bg/card4.jpg','OTHER':'bg/card5.jpg','SUBSCRIPTION':'bg/card6.jpg'};
 const CARD_LIST={
  'BGMI':'Premium UC • Wildcards • Advanced Room Cards • BGMI Accounts • Popularity',
  'DISCORD':'Nitro • Nitro Gifts • Server Boosts • Profile Decors • Server Members • quests',
@@ -123,13 +123,14 @@ const FILL=0;
 /* synthesized sounds: card shuffle, folder card, page peeling off */
 const SFX={card(){},folder(){},peel(){},snap(){}};
 function start(){const src=[...document.querySelectorAll('#track .c')];if(!src.length)return setTimeout(start,100);
+const SUBI=2;{const s=document.createElement('div');s.innerHTML='<h3>SUBSCRIPTION</h3>';src.splice(SUBI,0,s)}
 const layer=document.getElementById('vgx-vl'),NR=src.length,M=NR,R=M,HALF=R/2;
 const C=[],GH=[];
 for(let i=0;i<M;i++){
   const real=true,s=src[i%NR];
   const name=real?(s.querySelector('h3')?.textContent||'').trim():'';
   const img=real?s.querySelector('img'):null,items=real?(CARD_LIST[name]||'').split('•').map(x=>x.trim()).filter(Boolean):[];
-  const e=document.createElement('div');e.className='c'+(real?'':' fill');e.dataset.i=i;
+  const e=document.createElement('div');e.className='c'+(real?'':' fill');e.dataset.i=i;if(i%NR==SUBI)e.dataset.sub=1;
   e.innerHTML='<div class="body"><div class="bg"></div></div>'+(img?img.outerHTML:'')+'<div class="bnr"></div>';
   if(real){const bgEl=e.querySelector('.bg');if(CARD_BG[name])bgEl.style.setProperty('background-image',`url("${CARD_BG[name]}")`,'important');else bgEl.style.setProperty('background-image','linear-gradient(160deg,#ffffff,#e6e8ec 60%,#d4d8de)','important');e.querySelector('.bnr').innerHTML=`<div class="in"><h3>${name}</h3></div><ul class="items">${items.map(x=>`<li>${x}</li>`).join('')}</ul>`}
   e.insertAdjacentHTML('afterbegin','<div class="msh"></div>');e.insertAdjacentHTML('beforeend','<div class="pbr"></div>');
@@ -173,7 +174,7 @@ function draw(dt){
 }
 const run=document.createElement('div');run.id='vgx-run';va.prepend(run);run.append(layer);
 const PER=92,RUN=(NR-1)*PER;run.style.height=`calc(100% + ${RUN}px)`;
-layer.onclick=e=>{const c=e.target.closest('.c');if(!c||!window.VAPP)return;const i=+c.dataset.i%NR;sel('Home');window.VAPP.go(i)};
+layer.onclick=e=>{const c=e.target.closest('.c');if(!c||!window.VAPP)return;const i=+c.dataset.i%NR;sel('Home');if(i==SUBI)return window.vgSubs&&vgSubs.open();window.VAPP.go(i>SUBI?i-1:i)};
 va.addEventListener('scroll',()=>vh.classList.toggle('dk',va.scrollTop>RUN+innerHeight*.55),{passive:true});
 folders();credits();
 const seen=new IntersectionObserver(l=>l.forEach(x=>{x.target.classList.toggle('pop',x.isIntersecting);if(x.isIntersecting&&va.scrollTop>40)SFX.folder(+x.target.dataset.k)}),{threshold:.7});
@@ -389,6 +390,6 @@ start();
   n.querySelector('.sp').onclick=async()=>{const v=n.querySelector('input').value,m=n.querySelector('em');if(v.length<6)return m.textContent='At least 6 characters.';const r=await db.auth.updateUser({password:v}),u=(await db.auth.getSession()).data.session?.user;m.textContent=r.error?r.error.message:'Done. Now log in to the app with '+(u?.email||'your email')+' and this password.'}}
 })().catch(e=>console.log('VGX',e.stack));
 /* snow: separate file, web app only */
-if(app){const n=document.createElement('script');n.src='vg-snow.js?v=57';document.body.append(n);const u=document.createElement('script');u.src='vg-ui.js?v=58';document.body.append(u);const w=document.createElement('script');w.src='vg-profile.js?v=56';document.body.append(w);const st=document.createElement('script');st.src='vg-store.js?v=7';document.body.append(st)}
+if(app){const n=document.createElement('script');n.src='vg-snow.js?v=58';document.body.append(n);const u=document.createElement('script');u.src='vg-ui.js?v=59';document.body.append(u);const w=document.createElement('script');w.src='vg-profile.js?v=56';document.body.append(w);const st=document.createElement('script');st.src='vg-store.js?v=7';document.body.append(st);for(const s of ['vg-menu.js?v=1','vg-sub.js?v=1']){const n=document.createElement('script');n.src=s;document.body.append(n)}}
 
 })();

@@ -34,7 +34,7 @@ const collect=()=>{const out=[];const add=(el,type,max,z)=>{let m=piles.get(el);
  document.querySelectorAll('#vgx-fd .fd').forEach(e=>{const b=e.querySelector('.bk'),s=e.querySelector('.sheet'),f=e.querySelector('.fr');
   if(b)add(b,'back',11,100);if(s&&s.offsetWidth)add(s,'sheet',9,101);if(f)add(f,'pocket',24,102)});
  document.querySelectorAll('#vgx-vn').forEach(e=>add(e,'bar',14,1000));
- document.querySelectorAll('#vgx-vh button,#vgx-vh b img').forEach(e=>add(e,'btn',10,1000));
+ document.querySelectorAll('#vgx-vh>button,#vgx-vh b img').forEach(e=>add(e,'btn',10,1000));
  list=out};
 
 /* measure every surface and work out which columns are really visible */
@@ -89,6 +89,7 @@ addEventListener('touchmove',e=>{const t=e.touches[0];touch(t.clientX,t.clientY)
 let last=0,slow=0;
 const frame=t=>{requestAnimationFrame(frame);
  const real=(t-last)/1000||.016,dt=Math.min(.05,real);last=t;
+ if(document.querySelector('#vin:not(.morph),#vgsub'))return;
  const inner=!!covered(),cap=MAXF*(inner?.4:1);
  slow=real>.024?slow+1:Math.max(0,slow-1);if(slow>40&&MAXF>30){MAXF-=20;slow=0}   /* weak phone: fewer flakes */
  if(t-listAt>600){listAt=t;collect()}

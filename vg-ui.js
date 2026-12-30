@@ -39,8 +39,11 @@ mk(`<svg width="0" height="0" style="position:absolute"><defs>
 
 /* one open animation for every card */
 const grow=card=>{if(calm)return;const r=card.getBoundingClientRect(),im=card.querySelector('img'),g=mk('<div class="vg-grow"></div>');if(im){const c=new Image();c.src=im.src;g.append(c)}
- const from=`inset(${r.top}px ${innerWidth-r.right}px ${innerHeight-r.bottom}px ${r.left}px round 28px)`;
- g.animate([{clipPath:from,opacity:1},{clipPath:'inset(0px 0px 0px 0px round 0px)',opacity:1,offset:.65},{clipPath:'inset(0px 0px 0px 0px round 0px)',opacity:0}],{duration:760,easing:EASE,fill:'forwards'}).onfinish=()=>g.remove()};
+ /* transform + opacity only: stays smooth on phones (clip-path repainted the whole screen each frame) */
+ g.style.transformOrigin='0 0';g.style.willChange='transform,opacity';const pic=g.firstChild;
+ const from=`translate3d(${r.left}px,${r.top}px,0) scale(${r.width/innerWidth},${r.height/innerHeight})`;
+ g.animate([{transform:from,opacity:.4},{transform:'none',opacity:1,offset:.6},{transform:'none',opacity:0}],{duration:620,easing:EASE,fill:'forwards'}).onfinish=()=>g.remove();
+ pic&&pic.animate([{opacity:0},{opacity:0,offset:.3},{opacity:1,offset:.6},{opacity:0}],{duration:620,fill:'forwards'})};
 
 /* arc scrollbar: drag or tap */
 const arc=(to,labels,pick)=>{const a=mk('<div class="arc" role="listbox"></div>',to),B=labels.map((t,i)=>{const b=mk('<b role="option" tabindex="0"></b>',a);b.textContent=t;b.dataset.i=i;return b});

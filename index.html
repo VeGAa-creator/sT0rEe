@@ -1859,7 +1859,7 @@ v.innerHTML=`<h1>My Dashboard</h1><div>
 <div class="q-c q-z"><h3>Recent transactions</h3><div data-vg="tx"></div></div>
 </div><div class="q-c q-rail">
 <h3>My cards</h3><div class="q-stack">${cards.map(c=>`<button style="background:linear-gradient(135deg,${c[1]},#8b7cf6aa)" onclick="${c[2]}">${c[0]}<small>VEGA STOR€</small></button>`).join('')}</div>
-<h3>Subscriptions <sup>${APPS.length}</sup></h3><div class="q-sub"><div class="q-apps">${APPS.slice(0,5).map(chip).join('')}</div><div class="q-glass">${[0,3,4,5,1,2,6,7,8].map(n=>APPS[n]).map(a=>`<a class="q-kv" href="${a[2]}" target="_blank" rel="noopener"><i style="background:${a[1]}">${ic(a)}</i><span>${a[0]}<small>Official plans</small></span><b>↗</b></a>`).join('')}</div></div>
+<h3>Subscriptions <sup>${APPS.length}</sup></h3><div class="q-sub"><div class="q-apps">${APPS.slice(0,5).map(chip).join('')}</div><div class="q-glass">${[0,3,4,5,1,2,6,7,8].map(n=>APPS[n]).map(a=>document.documentElement.classList.contains('vapp')?`<button type="button" class="q-kv" data-sub-app="${a[0]}" style="width:100%;border:0;text-align:left;font:inherit;cursor:pointer"><i style="background:${a[1]}">${ic(a)}</i><span>${a[0]}<small>View plan</small></span><b>›</b></button>`:`<a class="q-kv" href="${a[2]}" target="_blank" rel="noopener"><i style="background:${a[1]}">${ic(a)}</i><span>${a[0]}<small>Official plans</small></span><b>↗</b></a>`).join('')}</div></div>
 </div>`;
 v.querySelector('h1').insertAdjacentHTML('afterend',window.gwCard());d.prepend(v);window.gwPaint();const h=d.querySelector(":scope>:not(.vx) h1");if(h)h.closest(".db_>*").style.display="none";
 place(v.querySelector('.q-stack'));slots(v.querySelector('.q-apps'));
@@ -3023,10 +3023,10 @@ const show=async()=>{if(document.documentElement.classList.contains('vapp')||doc
 setTimeout(show,5000);setInterval(show,60000);
 })();
 </script>
-<script src="app.js?v=63"></script>
+<script src="app.js?v=64"></script>
 <script src="vg-money.js?v=58"></script>
 <script src="vg-bgmi.js?v=2"></script>
-<script src="vg-intro.js?v=3"></script>
+<script src="vg-intro.js?v=4"></script>
 </body></html><style>
 .gt .st{contain:strict}#post .gt figure{backface-visibility:hidden}#post .gt figure img{box-shadow:0 12px 28px #000a}.gfl{opacity:.6;contain:strict}
 .stg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stg button{display:flex;flex-direction:column;align-items:flex-start;padding:14px!important;border-radius:18px!important;background:#ffffff14!important;border:1px solid #ffffff24!important;color:#fff}.stg b{font-size:28px}
