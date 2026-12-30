@@ -66,7 +66,8 @@ addEventListener('click',e=>{const t=e.target.closest('[data-pm],[data-pc],[data
  if(d.pm){stop();return menu(+d.pm)}if(d.pc){stop();return edit(+d.pc,true)}
  const i=d.buy??/^a(\d+)$/.exec(d.a||'')?.[1]??(['buy','cart'].includes(d.a)&&typeof post!=='undefined'&&post>=0?post:undefined);
  if(i!==undefined&&A[i]?.sold){stop();t.textContent='SOLD'}},true);
-new MutationObserver(scan).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+let due=0;const later=()=>{if(!due)due=setTimeout(()=>{due=0;scan()},300)};
+new MutationObserver(later).observe(document.body,{childList:true,subtree:true});addEventListener('click',()=>setTimeout(later,200),true);
 try{apply(JSON.parse(localStorage.getItem('vg_posts')))}catch(e){}
 (async function start(n){if(!db())return n<40&&setTimeout(()=>start(n+1),250);
  try{const v=await fetchData();if(JSON.stringify(v)!==JSON.stringify(data)){apply(v);localStorage.setItem('vg_posts',JSON.stringify(v))}

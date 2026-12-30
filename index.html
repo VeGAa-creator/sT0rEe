@@ -703,7 +703,7 @@ html.vapp #boot b.gold em{background-image:linear-gradient(110deg,#8a6200 30%,#c
 </style>
 <script>
 /* MutationObserver callbacks: ek frame mein ek hi baar (lag fix) */
-(()=>{const N=window.MutationObserver;window.MutationObserver=class extends N{constructor(cb){let q=[],s=0;super((r,o)=>{for(const x of r)q.push(x);if(s)return;s=1;const run=()=>{s=0;const x=q;q=[];cb(x,o)};document.hidden?setTimeout(run,200):requestAnimationFrame(run)})}}})();
+(()=>{const N=window.MutationObserver;window.MutationObserver=class extends N{constructor(cb){let q=[],s=0,at=0;super((r,o)=>{for(const x of r)q.push(x);if(s)return;s=1;const run=()=>{s=0;at=performance.now();const x=q;q=[];cb(x,o)};const w=150-(performance.now()-at);document.hidden?setTimeout(run,300):w>0?setTimeout(()=>requestAnimationFrame(run),w):requestAnimationFrame(run)})}}})();
 </script>
 <script>addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.vgBip=e})</script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="icon-192-v4.png"><link rel="stylesheet" href="app.css?v=56">
 </head><body><div id="boot"><b class="gold">V<em>€</em>GA STOR<em>€</em></b><img src="a/loading.gif" alt="Loading" width="160" height="120" style="object-fit:cover"></div>
@@ -3023,10 +3023,10 @@ const show=async()=>{if(document.documentElement.classList.contains('vapp')||doc
 setTimeout(show,5000);setInterval(show,60000);
 })();
 </script>
-<script src="app.js?v=66"></script>
+<script src="app.js?v=67"></script>
 <script src="vg-money.js?v=58"></script>
 <script src="vg-bgmi.js?v=2"></script>
-<script src="vg-intro.js?v=5"></script>
+<script src="vg-intro.js?v=6"></script>
 </body></html><style>
 .gt .st{contain:strict}#post .gt figure{backface-visibility:hidden}#post .gt figure img{box-shadow:0 12px 28px #000a}.gfl{opacity:.6;contain:strict}
 .stg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stg button{display:flex;flex-direction:column;align-items:flex-start;padding:14px!important;border-radius:18px!important;background:#ffffff14!important;border:1px solid #ffffff24!important;color:#fff}.stg b{font-size:28px}

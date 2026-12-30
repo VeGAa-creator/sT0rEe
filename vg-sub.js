@@ -35,9 +35,10 @@ html body #vgsub{position:fixed;inset:0;z-index:2000;display:flex;flex-direction
 #vgsub form h3{margin:0;color:#1c1d22}#vgsub label{display:grid;gap:4px;font-size:12px;font-weight:800;color:#6a6c74}
 #vgsub input,#vgsub textarea{box-sizing:border-box;width:100%;border:1px solid #0002;border-radius:14px!important;background:#f6f6f8!important;border:1px solid #0002!important;padding:12px 14px;font-size:16px;user-select:text;-webkit-user-select:text;color:#1c1d22!important}
 #vgsub form .row{display:flex;gap:8px}#vgsub form .row button{flex:1;height:48px;border:0;border-radius:99px;background:#f0f0f3;color:#1c1d22!important;font-weight:900}#vgsub form .row .sv{background:#1c1d22;color:#fff!important}#vgsub .msg{margin:0;color:#c81e1e;font-size:13px;min-height:16px}
-#vgsub .dr{position:absolute;right:max(2px,calc((100% - 460px)/2));top:50%;height:280px;width:60px;margin-top:-140px;touch-action:none;z-index:2}
+#vgsub .hasdr-info{box-sizing:border-box;padding-left:58px}
+#vgsub .dr{position:absolute;left:max(4px,calc((100% - 460px)/2));top:50%;height:280px;width:60px;margin-top:-140px;touch-action:none;z-index:2}
 #vgsub .dr::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(#0000,#0000004d,#0000)}
-#vgsub .dr button{position:absolute;left:3px;top:115px;width:54px;height:50px;padding:2px;border:2px solid transparent;border-radius:18px;background:#fff;font-size:11px;font-weight:800;line-height:1.15;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .35s,border-color .25s}
+#vgsub .dr button{position:absolute;left:3px;top:115px;width:54px;height:50px;padding:2px;border:2px solid transparent;border-radius:18px;background:#fff;font-size:11px;font-weight:800;line-height:1.15;transition:transform .2s ease-out,opacity .2s}
 #vgsub .dr button.on{border-color:var(--bgc)}
 
 </style>`);
@@ -58,8 +59,8 @@ async function open(name){
  const plans=()=>{const v=data[APPS[cur][0]]||{};return [v,...(v.plans||[])].filter(x=>+x.amount>0&&x.duration)};
  const price=()=>plans()[di]||null;
  const dr=$('.dr'),lay=()=>[...dr.children].forEach((b,i)=>{const d=i-di,a=Math.abs(d);b.style.transform=`translateY(${d*58}px) scale(${a?.86:1.06})`;b.style.opacity=Math.max(0,1-a*.38);b.style.pointerEvents=a>2?'none':'';b.classList.toggle('on',!d)});
- const rail=()=>{const l=plans();dr.hidden=l.length<2;dr.innerHTML=l.map((x,i)=>`<button type="button" data-d="${i}">${E(x.duration)}</button>`).join('');lay()};
- const pick=i=>{const n=Math.max(0,Math.min(plans().length-1,i));if(n===di)return;di=n;navigator.vibrate&&navigator.vibrate(8);lay();details(true)};
+ const rail=()=>{const l=plans();dr.hidden=l.length<2;info.classList.toggle('hasdr-info',!dr.hidden);dr.innerHTML=l.map((x,i)=>`<button type="button" data-d="${i}">${E(x.duration)}</button>`).join('');lay()};
+ const pick=i=>{const n=Math.max(0,Math.min(plans().length-1,i));if(n===di)return;di=n;navigator.vibrate&&navigator.vibrate(8);lay();details(false)};
  dr.onpointerdown=e=>{e.stopPropagation();hold();sy=e.clientY;swiped=false};
  dr.onpointermove=e=>{e.stopPropagation();if(sy===null)return;const s=Math.trunc((sy-e.clientY)/40);if(s){swiped=true;sy=e.clientY;pick(di+s)}};
  dr.onpointerup=dr.onpointercancel=e=>{e.stopPropagation();sy=null};
