@@ -179,7 +179,7 @@ va.querySelectorAll('#vgx-fd .fd').forEach(n=>seen.observe(n));
 }
 /* folders (mobile / web app only) */
 const PACKS=[
- {t:'Special UC Packs',sub:'3 options',qty:true,o:[['1800 UC',400,'Special UC Pack 1800 UC'],['4500 UC',1300,'Special UC Pack 4500 UC'],['36000 UC',6000,'Special UC Pack 36000 UC']]},
+ {t:'Special UC Packs',sub:'3 options',qty:true,o:[['3600 UC',400,'Special UC Pack 3600 UC'],['9000 UC',1300,'Special UC Pack 9000 UC'],['72000 UC',6000,'Special UC Pack 72000 UC']]},
  {t:'Special Posters Pack',sub:'3 months',o:[['Extreme GFX membership',499,'Extreme GFX Membership 3 Months','/3m']]},
  {t:'Locked',sub:'Coming soon',lock:true}
 ];
