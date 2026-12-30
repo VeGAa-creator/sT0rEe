@@ -695,6 +695,11 @@ html,body{background:linear-gradient(160deg,#4d525c 0%,#7a808b 45%,#b4bac4 100%)
 #boot b{font:800 24px system-ui,sans-serif;color:#fff;letter-spacing:.08em}#boot i{width:34px;height:34px;border-radius:50%;border:3px solid #ffffff2a;border-top-color:#ffd400;animation:boot .8s linear infinite}
 @keyframes boot{to{transform:rotate(360deg)}}
 #boot b.gold em{font-style:normal;background:linear-gradient(110deg,#8a6a12 30%,#ffd54a 45%,#fffbe0 50%,#ffd54a 55%,#8a6a12 70%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px #ffc400aa);animation:shine 1.4s linear infinite}@keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
+/* web app: loading screen main screen jaisi pale yellowish */
+html.vapp #boot{background:#f4efd8}
+html.vapp #boot img{filter:invert(1);mix-blend-mode:multiply}
+html.vapp #boot b{color:#14151c}
+html.vapp #boot b.gold em{background-image:linear-gradient(110deg,#8a6200 30%,#c99400 45%,#f0c233 50%,#c99400 55%,#8a6200 70%);filter:drop-shadow(0 2px 4px #5a4a1a55)}
 </style>
 <script>
 /* MutationObserver callbacks: ek frame mein ek hi baar (lag fix) */
@@ -1120,7 +1125,7 @@ $('#fq').oninput=e=>{q=e.target.value;PG.querySelectorAll('.row_').forEach(r=>r.
 setInterval(()=>{const e=$('#js');if(e){const [n,u]=since();e.textContent=n+' '+u}},30000);
 
 /* shops: UC, popularity, match slots (prices yahin se badlo) */
-const uc_=[800,1200,1600,2000,2400,3000,3800,4200,5400,7200,8400,9600,12000].map(v=>({t:fmt(v)+' UC',p:v,s:'₹1.00 per UC'}));
+const uc_=[[800,1040,2100],[1200,1560,3600],[1600,2080,4800],[2000,2600,7500],[2400,3120,9000],[3000,3900,12000],[3800,4940,22500],[4200,5460,27000],[5400,7020,36000],[7200,9360,48000],[8400,10920,60000],[9600,12480,72000],[12000,15600,90000]].map(([p,u,b])=>({t:u+' UC + '+b+' Bonus UC',p,s:'(₹0.77/UC)'}));
 const pop_=[['10K',30],['50K',70],['100K',100],['200K',150],['500K',250],['1M',400],['5M',1500],['10M',2800],['25M',6500],['50M',12000],['100M',22000]].map(([v,p])=>({t:v+' Popularity',p}));
 const MATCH=[{name:'Rising Showdown S1',img:P1,info:'Prize pool 30,000 · Orbit Esports',slots:[['Grand Finals (GF)',200],['Semi Finals (SF)',150],['Round 3 (R3)',100],['Round 2 (R2)',70]]},
 {name:'Orbit Championship Series',img:P2,info:'Registration: 30 Nov 2026 – 9 Jan 2027 · 200 slots',closes:'2027-01-09T23:59:59+05:30',slots:[['Grand Final (GF)',150],['Semi Final (SF)',100],['Quarter Final (QF)',50]]}];
@@ -1131,7 +1136,7 @@ const m=MATCH[+k.slice(1)];return{title:m.name,idl:'BGMI Character ID',list:m.sl
 const icon=k=>k=='uc'?`<img class="uim" src="${UCI}" alt="">`:k=='pop'?`<img class="uim" src="${IM.pop}" alt="">`:'<span class="uim tx"></span>';
 function shop(k){if(k!=shopKey){pk=0;shopKey=k}const d=shopData(k),x=d.list[pk],off=closed(d.m);
 page(k=='uc'?'uc':'',d.title,`${d.head}<div class="ucg"><div style="display:grid;gap:12px"><div class="dk_"><h3>1. Enter your ${d.idl}</h3><div class="rw"><input id="uid" inputmode="numeric" maxlength="12" placeholder="Numeric ID" value="${uid}"></div><p>Never share your password or OTP.</p></div>
-<div class="dk_"><h3>2. ${d.m?'Select a slot':'Select an amount'}</h3><div style="display:grid;gap:10px">${d.list.map((o,i)=>`<button class="pk${i==pk?' on':''}" data-a="k${i}">${icon(k)}<span><b>${o.t}</b><small>${rs(o.p)}${o.s?' · '+o.s:''}</small></span></button>`).join('')}</div></div></div>
+<div class="dk_"><h3>2. ${d.m?'Select a slot':'Select an amount'}</h3><div style="display:grid;gap:10px">${d.list.map((o,i)=>`<button class="pk${i==pk?' on':''}" data-a="k${i}">${icon(k)}<span><b>${o.t}</b><small>${rs(o.p)}${o.s?(o.s[0]=='('?' ':' · ')+o.s:''}</small></span></button>`).join('')}</div></div></div>
 <div class="silver stick"><h3>Order summary</h3><div class="kv"><span>Item</span><b id="s1">${x.t}</b></div><div class="kv"><span>Amount</span><b id="s4">${rs(x.p)}</b></div><div style="display:grid;gap:8px;margin-top:12px">${off?'<button class="btn o" disabled>Registration closed</button>':'<button class="btn o" data-a="ubuy">Buy now</button><button class="btn g" data-a="ucart">Add to cart</button>'}</div></div></div>`);
 $('#uid').oninput=e=>uid=e.target.value=e.target.value.replace(/\D/g,'')}
 function wild(){page('','Wildcards',`<div class="bnr wb"><img src="${IM.lite}" alt="Wildcards"></div><div class="dk_"><button class="dd" data-a="sel" aria-expanded="false"><span>Select match</span><b>▾</b></button>
@@ -1961,7 +1966,7 @@ const el=document.createElement('div');el.className='pg-g';el.innerHTML='<small>
 box.insertBefore(el,box.querySelector('.acts')||box.children[1]||null);
 VG(el.querySelector('canvas'),()=>{const acc=box.querySelector('#prc');
 if(acc){const on=[...box.closest('.fx').querySelectorAll('.idc')].findIndex(e=>e.classList.contains('on'));const l=ACC.map((x,i)=>({v:num(x.inr.replace('₹','')),t:x.tag,l:x.inr,i})).sort((x,y)=>x.v-y.v);return{items:l,sel:l.findIndex(x=>x.i==on)}}
-const l=[...P.querySelectorAll('.pk')].map(e=>{const t=e.querySelector('small').textContent.split('·')[0].trim();return{v:num(t.replace('₹','')),l:t,t:e.querySelector('b').textContent,on:e.classList.contains('on')}}).sort((x,y)=>x.v-y.v);return{items:l,sel:l.findIndex(x=>x.on)}},
+const l=[...P.querySelectorAll('.pk')].map(e=>{const t=e.querySelector('small').textContent.split(/[·(]/)[0].trim();return{v:num(t.replace('₹','')),l:t,t:e.querySelector('b').textContent,on:e.classList.contains('on')}}).sort((x,y)=>x.v-y.v);return{items:l,sel:l.findIndex(x=>x.on)}},
 it=>{el.querySelector('b').setAttribute('data-v',it.l);el.querySelector('small').textContent=it.t});
 }
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('q-in');io.unobserve(e.target)}}),{threshold:.3});
@@ -3020,8 +3025,8 @@ setTimeout(show,5000);setInterval(show,60000);
 </script>
 <script src="app.js?v=62"></script>
 <script src="vg-money.js?v=58"></script>
-<script src="vg-bgmi.js?v=1"></script>
-<script src="vg-intro.js?v=1"></script>
+<script src="vg-bgmi.js?v=2"></script>
+<script src="vg-intro.js?v=3"></script>
 </body></html><style>
 .gt .st{contain:strict}#post .gt figure{backface-visibility:hidden}#post .gt figure img{box-shadow:0 12px 28px #000a}.gfl{opacity:.6;contain:strict}
 .stg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stg button{display:flex;flex-direction:column;align-items:flex-start;padding:14px!important;border-radius:18px!important;background:#ffffff14!important;border:1px solid #ffffff24!important;color:#fff}.stg b{font-size:28px}

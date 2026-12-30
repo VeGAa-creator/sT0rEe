@@ -16,12 +16,23 @@ html.vapp #stage.open #vbg{display:flex;flex-direction:column;gap:22px;position:
 #vbg b{position:absolute;left:26px;bottom:62px;font-size:28px;font-weight:900;font-style:italic}
 #vbg span{position:absolute;left:26px;bottom:22px;background:#fff;color:#14151c;font-size:16px;font-weight:800;padding:7px 22px;border-radius:20px}
 `;
+css.textContent+=`
+#vbg button{transition:scale .18s ease}#vbg button:active{scale:.96}
+html.vapp #stage.open #vbg button{animation:vbgIn .6s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(var(--i)*90ms)}
+@keyframes vbgIn{from{opacity:0;transform:translateY(40px) scale(.94)}}
+html.vapp #post .pk{background:#fff!important;border:1.5px solid #e1e3e9!important;box-shadow:0 8px 18px #5a4a1a1f;transition:scale .18s ease,border-color .2s}
+html.vapp #post .pk:active{scale:.97}
+html.vapp #post .pk.on{border-color:#d99a00!important;background:#fff8e1!important}
+html.vapp #post .pk b{color:#0b0d17!important;font-size:16px}
+html.vapp #post .pk small{color:#5d627a!important;font-size:13px}
+@media(prefers-reduced-motion:reduce){#vbg button{animation:none!important}}
+`;
 document.head.append(css);
 /* SUB ka order: Accounts, UC, Popularity, Room Cards, Wildcards */
 const go=[()=>openPost(0),()=>openPage('uc'),()=>openPage('pop'),()=>openPage('rooms'),()=>openPage('wild')];
 const L=document.createElement('div');L.id='vbg';
 L.innerHTML='<h2>BGMI</h2>'+SUB.map((c,i)=>{const src=(c.art.match(/src="([^"]+)"/)||[])[1];
-return `<button data-i="${i}" style="background-image:url(${c.bg})">${src?`<img alt="" src="${src}">`:''}<b>${c.name}</b><span>Open</span></button>`}).join('');
+return `<button data-i="${i}" style="--i:${i};background-image:url(${c.bg})">${src?`<img alt="" src="${src}">`:''}<b>${c.name}</b><span>Open</span></button>`}).join('');
 L.onclick=e=>{const b=e.target.closest('button');if(b)go[+b.dataset.i]()};
 document.getElementById('stage').append(L);
 })();
