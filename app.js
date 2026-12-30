@@ -390,6 +390,6 @@ start();
   n.querySelector('.sp').onclick=async()=>{const v=n.querySelector('input').value,m=n.querySelector('em');if(v.length<6)return m.textContent='At least 6 characters.';const r=await db.auth.updateUser({password:v}),u=(await db.auth.getSession()).data.session?.user;m.textContent=r.error?r.error.message:'Done. Now log in to the app with '+(u?.email||'your email')+' and this password.'}}
 })().catch(e=>console.log('VGX',e.stack));
 /* snow: separate file, web app only */
-if(app){const n=document.createElement('script');n.src='vg-snow.js?v=58';document.body.append(n);const u=document.createElement('script');u.src='vg-ui.js?v=59';document.body.append(u);const w=document.createElement('script');w.src='vg-profile.js?v=56';document.body.append(w);const st=document.createElement('script');st.src='vg-store.js?v=7';document.body.append(st);for(const s of ['vg-menu.js?v=1','vg-sub.js?v=1']){const n=document.createElement('script');n.src=s;document.body.append(n)}}
+if(app){const n=document.createElement('script');n.src='vg-snow.js?v=59';document.body.append(n);const u=document.createElement('script');u.src='vg-ui.js?v=59';document.body.append(u);const w=document.createElement('script');w.src='vg-profile.js?v=56';document.body.append(w);const st=document.createElement('script');st.src='vg-store.js?v=7';document.body.append(st);for(const s of ['vg-menu.js?v=1','vg-sub.js?v=2','vg-post.js?v=1','vg-push.js?v=1']){const n=document.createElement('script');n.src=s;document.body.append(n)}}
 
 })();

@@ -98,17 +98,30 @@ const leave=()=>{V.classList.add('bye');setTimeout(()=>V.remove(),480)};
 function launch(){
  if(calm)return leave();
  hold=-1;rush=performance.now();V.classList.add('rush');navigator.vibrate&&navigator.vibrate(20);
- setTimeout(()=>{
-  const T=[...document.querySelectorAll('#vgx-va .c')].map(e=>({e,r:e.getBoundingClientRect(),n:(e.querySelector('h3')?.textContent||'').trim()}))
-   .filter(o=>o.r.width&&o.r.top<innerHeight&&o.r.bottom>0&&getComputedStyle(o.e).opacity>.05).sort((a,b)=>a.r.top-b.r.top);
-  if(!T.length)return leave();
+ const t0=performance.now();
+ const find=()=>[...document.querySelectorAll('#vgx-va .c')].map(e=>({e,r:e.getBoundingClientRect(),n:(e.querySelector('h3')?.textContent||'').trim()}))
+  .filter(o=>o.r.width&&o.r.top<innerHeight&&o.r.bottom>0).sort((a,b)=>a.r.top-b.r.top);
+ /* wait until the main screen cards really exist, then move */
+ setTimeout(function go(){
+  const T=find();if(!T.length)return performance.now()-t0<5000?setTimeout(go,120):leave();
   morphing=true;V.classList.add('morph');
-  T.forEach(({e,r,n},i)=>{const c=C[HOME[n]??i],s=c.getBoundingClientRect();
-   c.animate([{opacity:1},{opacity:0}],{duration:260,delay:i*70,fill:'forwards'});
-   const from={translate:`${s.left+s.width/2-r.left-r.width/2}px ${s.top-r.top}px`,scale:`${s.width/r.width} ${s.height/r.height}`,rotate:`${14-i*5}deg`};
-   e.animate([{...from,opacity:0},{opacity:1,offset:.25},{translate:'0px 0px',scale:'1 1',rotate:'0deg'}],{duration:950,delay:i*70,easing:'cubic-bezier(.25,.9,.25,1)',fill:'backwards'})});
-  C.forEach((c,i)=>{if(!T.some((o,j)=>(HOME[o.n]??j)===i))c.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'})});
-  setTimeout(()=>V.remove(),1000+T.length*70)},850);
+  const used=new Set(),ease='cubic-bezier(.65,0,.2,1)';let end=0;
+  T.forEach(({e,r,n},i)=>{let k=HOME[n];if(k===undefined||used.has(k))k=C.findIndex((_,j)=>!used.has(j)&&!Object.values(HOME).includes(j));if(k<0)return;used.add(k);
+   const c=C[k],w=c.offsetWidth,delay=i*110,dur=1100;end=Math.max(end,delay+dur);
+   const frames=[{transform:c.style.transform,width:w+'px',height:w+'px'},
+    {transform:`translate3d(${r.left+r.width/2-w*.6}px,${r.top+r.height/2-w*.6-24}px,60px)`,width:w*1.2+'px',height:w*1.2+'px',offset:.55},
+    {transform:`translate3d(${r.left}px,${r.top}px,0px)`,width:r.width+'px',height:r.height+'px'}];
+   /* trail: faded copies follow the same path */
+   [.3,.18,.09].forEach((o,g)=>{const q=c.cloneNode(true);q.style.opacity=0;q.style.zIndex=1;c.parentNode.append(q);
+    q.animate(frames.map(f=>({...f,opacity:o})),{duration:dur,delay:delay+(g+1)*65,easing:ease}).onfinish=()=>q.remove()});
+   c.style.zIndex=200+i;c.style.visibility='';
+   c.animate(frames,{duration:dur,delay,easing:ease,fill:'both'});
+   c.animate([{opacity:1},{opacity:0}],{duration:320,delay:delay+dur,fill:'forwards'});
+   e.animate([{opacity:0},{opacity:1}],{duration:300,delay:delay+dur-60,fill:'backwards'})});
+  C.forEach((c,j)=>{if(!used.has(j))c.animate([{opacity:c.style.opacity,transform:c.style.transform},{opacity:0,transform:c.style.transform+' scale(1.5)'}],{duration:600,delay:j*30,fill:'both',easing:ease})});
+  /* page starts zoomed in and settles */
+  const va=document.getElementById('vgx-va');va.animate([{scale:'1.14',transformOrigin:`50% ${innerHeight/2}px`},{scale:'1',transformOrigin:`50% ${innerHeight/2}px`}],{duration:end,easing:ease});
+  setTimeout(()=>V.remove(),end+420)},700);
 }
 
 async function session(){try{const db=window.vsb;if(db){const r=await db.auth.getSession();return !!r.data.session}}catch(e){}return stored()}

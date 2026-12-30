@@ -3023,10 +3023,10 @@ const show=async()=>{if(document.documentElement.classList.contains('vapp')||doc
 setTimeout(show,5000);setInterval(show,60000);
 })();
 </script>
-<script src="app.js?v=64"></script>
+<script src="app.js?v=66"></script>
 <script src="vg-money.js?v=58"></script>
 <script src="vg-bgmi.js?v=2"></script>
-<script src="vg-intro.js?v=4"></script>
+<script src="vg-intro.js?v=5"></script>
 </body></html><style>
 .gt .st{contain:strict}#post .gt figure{backface-visibility:hidden}#post .gt figure img{box-shadow:0 12px 28px #000a}.gfl{opacity:.6;contain:strict}
 .stg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stg button{display:flex;flex-direction:column;align-items:flex-start;padding:14px!important;border-radius:18px!important;background:#ffffff14!important;border:1px solid #ffffff24!important;color:#fff}.stg b{font-size:28px}
@@ -3155,7 +3155,7 @@ let saved='',ready=false;
 if(sb)sb.auth.getSession().then(async({data})=>{user=data.session?.user||null;if(!user)return;
 const {data:p}=await sb.from('profiles').select('*').eq('id',user.id).single();if(!p)return;prof=p;ls('vfund',p.wallet);
 document.querySelector('#tb #auth').innerHTML='<button data-me>Profile</button>';$('[data-me]').onclick=profile;
-if(p.data&&!sessionStorage.getItem('vs')){KEYS.forEach(k=>ls(k,p.data[k]??null));sessionStorage.setItem('vs',1);return location.reload()}
+if(p.data&&!sessionStorage.getItem('vs')&&KEYS.some(k=>JSON.stringify(p.data[k]??null)!==JSON.stringify(ls(k)??null))){KEYS.forEach(k=>ls(k,p.data[k]??null));sessionStorage.setItem('vs',1);sessionStorage.setItem('vg_quick',1);return location.reload()}
 ready=true;setInterval(async()=>{const s=snap();if(ready&&s!=saved){const {error}=await sb.from('profiles').update({data:JSON.parse(s)}).eq('id',user.id);if(!error)saved=s}},4000)});
 /* dashboard: stock tiles, gap under giveaway */
 window.stockHtml=()=>'<div class="stg">'+[['Accounts',ACC.length,'list'],['Nitro plans',5,'px_nitro'],['Nitro IDs',5,'px_nid'],['Boost packs',5,'px_boost'],['Decorations',7,'px_deco'],['Quest packs',1,'px_quest']].map(([t,n,a])=>`<button data-a="${a}"><b>${n}</b>${t}</button>`).join('')+'</div>';
@@ -4321,7 +4321,7 @@ try{apply(JSON.parse(localStorage.getItem('vg_cat')))}catch(e){}
 cl()?.from('site_settings').select('value').eq('key','catalog').maybeSingle().then(r=>{if(!r.data?.value||Array.isArray(r.data))return;apply(r.data.value);try{localStorage.setItem('vg_cat',JSON.stringify(r.data.value))}catch(e){}});
 
 /* loading screen tabhi hatao jab naya UI taiyar ho */
-const boot=$('#boot'),ready=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!boot)return;setTimeout(()=>{boot.style.opacity=0;setTimeout(()=>boot.remove(),320)},Math.max(0,3200-performance.now()))}));
+const boot=$('#boot'),ready=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!boot)return;setTimeout(()=>{boot.style.opacity=0;setTimeout(()=>boot.remove(),320)},sessionStorage.getItem('vg_quick')?(sessionStorage.removeItem('vg_quick'),0):Math.max(0,1600-performance.now()))}));
 document.readyState=='complete'?ready():addEventListener('DOMContentLoaded',ready);
 })();
 </script>
