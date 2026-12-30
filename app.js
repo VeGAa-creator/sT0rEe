@@ -79,10 +79,11 @@ const dot=v=>vn.querySelector('[data-t=Updates]').classList.toggle('new',v);
 const checkNew=async()=>{const c=getSb();if(!c)return setTimeout(checkNew,500);const {data}=await c.from('announcements').select('created_at').order('created_at',{ascending:false}).limit(1);let s='';try{s=localStorage.getItem('vg_seen')||''}catch(e){}dot(!!data?.[0]&&data[0].created_at!==s&&!an.classList.contains('on'))};
 setTimeout(checkNew,0);setInterval(()=>{if(!document.hidden)checkNew()},30000);
 document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="vg-admin.css?v=54">');
-{const n=document.createElement('script');n.src='vg-admin.js?v=54';document.body.append(n)}
+{const n=document.createElement('script');n.src='vg-admin.js?v=55';document.body.append(n)}
 /* system bars take the screen colour */
 document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content='#fffdf3');
 vn.onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;
+if((t=='Store'||t=='Admin')&&user?.role!=='admin')return lockMsg(b);
 if(t=='Admin'){closeAn();close();sel('Admin');window.vgCards?vgCards.open():window.vgGoAdmin&&vgGoAdmin();return}
 closeFold();const so=$('#vgx-soon');so&&fadeOut(so);$('#vgx-me')&&fadeOut($('#vgx-me'));if(t=='Updates'){sel(t);return openAn()}
 closeAn();close();$('#va')&&$('#va').classList.remove('on');window.closePost&&closePost();window.setOpen&&setOpen(false);sel(t);
@@ -90,10 +91,15 @@ if(t=='Home')va.scrollTo({top:0,behavior:'smooth'});
 if(t=='Dashboard'&&window.VAPP)window.openPage('dash');
 if(t=='Store')window.vgStore&&vgStore.open();
 if(t=='Profile')user?openMe():openLogin()};
+/* lock: sirf admin */
+vn.querySelector('[data-t=Store]')?.classList.add('locked');
+function lockMsg(b){let m=$('#vgx-lock');if(!m){m=document.createElement('div');m.id='vgx-lock';m.setAttribute('role','status');document.body.append(m)}
+ m.textContent='🔒 Store sirf admin ke liye hai';m.classList.add('on');clearTimeout(m._t);m._t=setTimeout(()=>m.classList.remove('on'),2200);
+ b.animate([{translate:'-6px'},{translate:'6px'},{translate:'-4px'},{translate:'0'}],{duration:360});navigator.vibrate&&navigator.vibrate(40)}
 /* login + vault */
 let user=null,sb=null;
 const getSb=()=>sb||window.vsb||(window.supabase&&typeof CFG!='undefined'&&(sb=window.supabase.createClient(CFG.url,CFG.key)));
-function paint(p){const m=$('#vgx-vme'),b=$('#vgx-vbal');user=p;ab.hidden=!(p&&(p.role==='admin'||p.role==='management'));m.classList.toggle('av',!!p);b.hidden=!p;m.textContent=p&&!p.avatar?(p.username||p.name||'U')[0].toUpperCase():p?'':'Login';m.style.backgroundImage=p&&p.avatar?`url("${p.avatar}")`:'';if(p)b.firstChild.textContent='₹'+Number(p.wallet||0).toLocaleString('en-IN')}
+function paint(p){const m=$('#vgx-vme'),b=$('#vgx-vbal');user=p;ab.hidden=!(p&&p.role==='admin');vn.querySelector('[data-t=Store]')?.classList.toggle('locked',!(p&&p.role==='admin'));m.classList.toggle('av',!!p);b.hidden=!p;m.textContent=p&&!p.avatar?(p.username||p.name||'U')[0].toUpperCase():p?'':'Login';m.style.backgroundImage=p&&p.avatar?`url("${p.avatar}")`:'';if(p)b.firstChild.textContent='₹'+Number(p.wallet||0).toLocaleString('en-IN')}
 async function load(){if(demo)return paint(demo=='in'?{username:'Axter',wallet:1250}:null);
 try{const c=getSb();if(!c){setTimeout(load,300);return}
 const u=(await c.auth.getSession()).data.session?.user;if(!u)return paint(null);

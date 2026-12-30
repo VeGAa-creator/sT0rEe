@@ -705,7 +705,7 @@ html.vapp #boot b.gold em{background-image:linear-gradient(110deg,#8a6200 30%,#c
 /* MutationObserver callbacks: ek frame mein ek hi baar (lag fix) */
 (()=>{const N=window.MutationObserver;window.MutationObserver=class extends N{constructor(cb){let q=[],s=0;super((r,o)=>{for(const x of r)q.push(x);if(s)return;s=1;const run=()=>{s=0;const x=q;q=[];cb(x,o)};document.hidden?setTimeout(run,200):requestAnimationFrame(run)})}}})();
 </script>
-<script>addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.vgBip=e})</script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="icon-192-v4.png"><link rel="stylesheet" href="app.css?v=55">
+<script>addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.vgBip=e})</script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="icon-192-v4.png"><link rel="stylesheet" href="app.css?v=56">
 </head><body><div id="boot"><b class="gold">V<em>€</em>GA STOR<em>€</em></b><img src="a/loading.gif" alt="Loading" width="160" height="120" style="object-fit:cover"></div>
 <main id="stage"><div id="wash"></div>
 <div class="a dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
@@ -1125,7 +1125,7 @@ $('#fq').oninput=e=>{q=e.target.value;PG.querySelectorAll('.row_').forEach(r=>r.
 setInterval(()=>{const e=$('#js');if(e){const [n,u]=since();e.textContent=n+' '+u}},30000);
 
 /* shops: UC, popularity, match slots (prices yahin se badlo) */
-const uc_=[[800,1040,2100],[1200,1560,3600],[1600,2080,4800],[2000,2600,7500],[2400,3120,9000],[3000,3900,12000],[3800,4940,22500],[4200,5460,27000],[5400,7020,36000],[7200,9360,48000],[8400,10920,60000],[9600,12480,72000],[12000,15600,90000]].map(([p,u,b])=>({t:u+' UC + '+b+' Bonus UC',p,s:'(₹0.77/UC)'}));
+const uc_=[[800,1400],[1200,2400],[1600,3200],[2000,5000],[2400,6000],[3000,8000],[3800,15000],[4200,18000],[5400,24000],[7200,32000],[8400,40000],[9600,48000],[12000,60000]].map(([p,b])=>({t:p+' UC + '+b*1.5+' Bonus UC',p,s:'(₹1.00/UC)'}));
 const pop_=[['10K',30],['50K',70],['100K',100],['200K',150],['500K',250],['1M',400],['5M',1500],['10M',2800],['25M',6500],['50M',12000],['100M',22000]].map(([v,p])=>({t:v+' Popularity',p}));
 const MATCH=[{name:'Rising Showdown S1',img:P1,info:'Prize pool 30,000 · Orbit Esports',slots:[['Grand Finals (GF)',200],['Semi Finals (SF)',150],['Round 3 (R3)',100],['Round 2 (R2)',70]]},
 {name:'Orbit Championship Series',img:P2,info:'Registration: 30 Nov 2026 – 9 Jan 2027 · 200 slots',closes:'2027-01-09T23:59:59+05:30',slots:[['Grand Final (GF)',150],['Semi Final (SF)',100],['Quarter Final (QF)',50]]}];
@@ -3023,7 +3023,7 @@ const show=async()=>{if(document.documentElement.classList.contains('vapp')||doc
 setTimeout(show,5000);setInterval(show,60000);
 })();
 </script>
-<script src="app.js?v=62"></script>
+<script src="app.js?v=63"></script>
 <script src="vg-money.js?v=58"></script>
 <script src="vg-bgmi.js?v=2"></script>
 <script src="vg-intro.js?v=3"></script>

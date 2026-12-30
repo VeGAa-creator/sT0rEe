@@ -161,7 +161,7 @@ const open=()=>{if($('#ad45'))return;const mine=CARDS.filter(c=>role=='admin'||!
 };
 const start=async()=>{if($('#ad45'))return;const u=(await db().auth.getSession()).data.session?.user;me=u?.id||'';
  role=u?(await db().from('profiles').select('role').eq('id',u.id).single()).data?.role||'':'';
- if(role=='admin'||role=='management')open()};
+ if(role=='admin')open()};
 $('#vgx-vn').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.t!='Admin')close()});
 window.vgCards={open:start};
 })();
