@@ -110,7 +110,7 @@ vs.onclick=e=>{if(e.target==vs)return vs.className='';const t=e.target,i=vs.quer
 if(t.className=='go'){const n=Math.floor(+i.value);if(!(n>=10&&n<=50000))return i.focus();vs.className='';window.vegaBuy&&window.vegaBuy('Wallet top-up',n)}};
 
 /* ---- v24: denser aligned stack (real cards + plain filler layers), image backgrounds, motion blur from speed, soft shadows ---- */
-const CARD_BG={'BGMI':'bg/card1.jpg','DISCORD':'bg/card2.jpg','GIVEAWAY':'bg/card3.jpg','GFX | VFX':'bg/card4.jpg','OTHER':'bg/card5.jpg','SUBSCRIPTION':'bg/card6.jpg'};
+const CARD_BG={'BGMI':'https://xpclrmrqiuiadpcxmugq.supabase.co/storage/v1/object/public/assets/bg/card1.jpg','DISCORD':'https://xpclrmrqiuiadpcxmugq.supabase.co/storage/v1/object/public/assets/bg/card2.jpg','GIVEAWAY':'https://xpclrmrqiuiadpcxmugq.supabase.co/storage/v1/object/public/assets/bg/card3.jpg','GFX | VFX':'https://xpclrmrqiuiadpcxmugq.supabase.co/storage/v1/object/public/assets/bg/card4.jpg','OTHER':'https://xpclrmrqiuiadpcxmugq.supabase.co/storage/v1/object/public/assets/bg/card5.jpg','SUBSCRIPTION':'https://xpclrmrqiuiadpcxmugq.supabase.co/storage/v1/object/public/assets/bg/card6.jpg'};
 const CARD_LIST={
  'BGMI':'Premium UC • Wildcards • Advanced Room Cards • BGMI Accounts • Popularity',
  'DISCORD':'Nitro • Nitro Gifts • Server Boosts • Profile Decors • Server Members • quests',
@@ -200,13 +200,13 @@ function folders(){
  va.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute"><defs>
 <clipPath id="fdF" clipPathUnits="objectBoundingBox"><path d="M0 .1C0 .04 .03 0 .08 0H.36C.43 0 .44 .17 .52 .17H.93C.98 .17 1 .22 .995 .28L.95 .91C.945 .97 .92 1 .87 1H.13C.08 1 .055 .97 .05 .91L.005 .2Z"/></clipPath>
 <clipPath id="fdB" clipPathUnits="objectBoundingBox"><path d="M0 .2C0 .16 .03 .13 .07 .13H.52C.59 .13 .6 0 .67 0H.93C.97 0 1 .03 1 .08V.93C1 .97 .97 1 .93 1H.07C.03 1 0 .97 0 .93Z"/></clipPath></defs></svg>
-<section id="vgx-fd">${PACKS.map((p,k)=>`<button class="fd f${k}" data-k="${k}" aria-label="${p.t}"><span class="bk" style="background-image:url(bg/pack${k+1}.jpg)"></span><span class="sheet"></span><span class="fr"><b>${p.t}</b><small>${p.sub}</small><i>${['+','▫▫▫',''][k]}</i></span><span class="lk"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0110 0v3M5 11h14v10H5z"/></svg></span></button>`).join('')}</section>`);
+<section id="vgx-fd">${PACKS.map((p,k)=>`<button class="fd f${k}" data-k="${k}" aria-label="${p.t}"><span class="bk" style="background-image:url(https://xpclrmrqiuiadpcxmugq.supabase.co/storage/v1/object/public/assets/bg/pack${k+1}.jpg)"></span><span class="sheet"></span><span class="fr"><b>${p.t}</b><small>${p.sub}</small><i>${['+','▫▫▫',''][k]}</i></span><span class="lk"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0110 0v3M5 11h14v10H5z"/></svg></span></button>`).join('')}</section>`);
  $('#vgx-fd').onclick=e=>{const f=e.target.closest('.fd');if(!f||ov)return;const k=+f.dataset.k,p=PACKS[k];
   if(p.lock){f.classList.remove('shake');f.offsetWidth;f.classList.add('shake');navigator.vibrate&&navigator.vibrate([40,40,40]);playUwu();return}
   openPack(f,k,p)};
 }
 async function openPack(f,k,p){
- const box=el(`<div id="vgx-pk"><button class="vx" aria-label="Close">✕</button><div class="vpc"><div class="v3d"><img src="bg/pack${k+1}.jpg" alt="${p.t}"><u></u></div><p class="hint">Swipe up for options</p><div class="vgl"><h2>${p.t}</h2>
+ const box=el(`<div id="vgx-pk"><button class="vx" aria-label="Close">✕</button><div class="vpc"><div class="v3d"><img src="https://xpclrmrqiuiadpcxmugq.supabase.co/storage/v1/object/public/assets/bg/pack${k+1}.jpg" alt="${p.t}"><u></u></div><p class="hint">Swipe up for options</p><div class="vgl"><h2>${p.t}</h2>
 <div class="vop">${p.o.map((o,i)=>`<label><input type="radio" name="vp" value="${i}" ${i?'':'checked'}><i></i><span>${o[0]}</span><b data-n="${o[2]}">₹${o[1]}${o[3]||''}</b></label>`).join('')}</div>
 ${p.qty?'<div class="vqt"><span>Select quantity</span><button data-q="-1" aria-label="Less">−</button><output>1</output><button data-q="1" aria-label="More">+</button></div>':''}
 <p class="vtot"></p><button class="vbn"><span class="vth"><svg class="ar" viewBox="0 0 24 24">${[[8,4],[12,4],[12,8],[16,8],[16,12],[20,12],[12,16],[16,16],[8,20],[12,20]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="1.6"/>`).join('')}</svg><svg class="ph" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2zM15 7a3 3 0 012 2M15 3a7 7 0 016 6"/></svg></span><em>Book now</em></button></div></div></div>`);
@@ -239,7 +239,7 @@ const sync=()=>{const on=!!(PGEL&&PGEL.classList.contains('on'))||STG.classList.
 [PGEL,STG].forEach(n=>n&&new MutationObserver(sync).observe(n,{attributes:true,attributeFilter:['class']}));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* preload + decode so cards never pop in late */
-[...Object.values(CARD_BG),'bg/pack1.jpg','bg/pack2.jpg','bg/pack3.jpg'].forEach(u=>{const i=new Image();i.src=u;i.decode&&i.decode().catch(()=>{})});
+[...Object.values(CARD_BG),'https://xpclrmrqiuiadpcxmugq.supabase.co/storage/v1/object/public/assets/bg/pack1.jpg','https://xpclrmrqiuiadpcxmugq.supabase.co/storage/v1/object/public/assets/bg/pack2.jpg','https://xpclrmrqiuiadpcxmugq.supabase.co/storage/v1/object/public/assets/bg/pack3.jpg'].forEach(u=>{const i=new Image();i.src=u;i.decode&&i.decode().catch(()=>{})});
 /* spring release on every button */
 document.addEventListener('pointerup',e=>{const b=e.target.closest('button');if(b&&!calm&&b.animate)b.animate([{scale:.9},{scale:1.07},{scale:.98},{scale:1}],{duration:480,easing:'ease-out'})},true);
 /* login splash: original VEGA characters, falling coins, synthesized sound */

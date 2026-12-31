@@ -781,3 +781,13 @@ html.vapp body #vgx-me h2,html.vapp body #vgx-me>.mtop small,html.vapp body #vgx
 html.vapp body #vgx-me .mtop{background-color:var(--pale)}
 html.vapp body #axm #axform{background:#fff!important;border-color:#0000001a!important}
 html.vapp body #axm #axe,html.vapp body #axm #axp,html.vapp body #axm #axu{background:#f6f4ea!important;color:#111!important;border:1px solid #0000001f!important}
+
+/* v68: login hamesha intro ke upar */
+#vgx-pl{z-index:2147483300!important}
+body:has(#vgx-pl) #vin :is(.top,.foot){visibility:hidden}
+/* v68: main screen flat grey */
+#vgx-va{background:#3a3d42!important;animation:none!important}
+/* v68: rough PBR jaisa surface + halka reflection (static, isliye smooth) */
+#vgx-va .c{box-shadow:inset 0 1px 0 #fff9,inset 0 -2px 3px #0006,0 12px 22px #0007}
+#vgx-va .c.c::before{content:'';position:absolute;inset:0;border-radius:inherit;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27180%27%20height%3D%27180%27%3E%3Cfilter%20id%3D%27n%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.75%27%20numOctaves%3D%274%27%20stitchTiles%3D%27stitch%27/%3E%3CfeDiffuseLighting%20surfaceScale%3D%272.2%27%20lighting-color%3D%27%23fff%27%3E%3CfeDistantLight%20azimuth%3D%27225%27%20elevation%3D%2745%27/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27/%3E%3C/svg%3E") 0 0/180px;opacity:.4;pointer-events:none;z-index:4}
+#vgx-va .c.c::after{content:'';display:block!important;position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,#fff0 34%,#ffffff55 45%,#ffffff14 52%,#fff0 62%),linear-gradient(180deg,#ffffff40,#fff0 30%,#0000 70%,#0003);pointer-events:none;z-index:5}
