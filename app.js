@@ -14,7 +14,7 @@ vi.onclick=async()=>{ev=ev||window.vgBip;if(ev){ev.prompt();await ev.userChoice;
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),h=el(`<div id="vgx-how"><div><b>Install VEGA app</b><p>${ios?'Open this site in Safari, tap Share, then “Add to Home Screen”.':'Open this site in Chrome, tap the ⋮ menu, then “Install app” ya “Add to Home screen”.'}</p><button>OK</button></div></div>`);h.onclick=e=>{if(e.target==h||e.target.tagName=='BUTTON')h.remove()}};
 if('serviceWorker' in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(!app)return;R.classList.add('vapp');try{localStorage.removeItem('vx_auth_pending')}catch(e){}
-const va=el('<div id="vgx-va"><div id="vgx-vl"></div></div>'),vh=el('<header id="vgx-vh"><b><img src="icon-192-v4.png" alt="">V<i class="eu">€</i>GA</b><button id="vgx-vme">Login</button><button id="vgx-vbal" hidden><span>₹0</span><i>+</i></button></header>');
+const va=el('<div id="vgx-va"><div id="vgx-vl"></div></div>'),vh=el('<header id="vgx-vh"><b><img src="icon-192-v5.png" alt="">V<i class="eu">€</i>GA</b><button id="vgx-vme">Login</button><button id="vgx-vbal" hidden><span>₹0</span><i>+</i></button></header>');
 const I={Home:'M4 10l8-6 8 6v9a1 1 0 01-1 1H5a1 1 0 01-1-1z',Category:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',Save:'M7 7h9v14l-4.5-3L7 21zM10 7V4h9v13l-3-2',Profile:'M12 4a4 4 0 110 8 4 4 0 010-8zM5 20c0-7 14-7 14 0z'};
 const NAV=[['Home',I.Home],['Dashboard',I.Category],['Updates',0],['Store',1],['Profile',I.Profile]];
 const vn=el('<div id="vgx-vn">'+NAV.map(([k,d])=>`<button data-t="${k}" aria-label="${k}">${d===1?'<img class="bag" src="bag-nav.png" alt="">':d?`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`:'<img class="bell" src="bell.png" alt="">'}<span>${k}</span></button>`).join('')+'</div>');
@@ -148,7 +148,7 @@ let t=still?T0+5:0,last=0,pDrag=0,pPrev=0,vel=0,sv=0,pStep=null,drawn=null;
 const slotOf=(i,p)=>((((i+p)%R)+R)%R)-HALF;
 function draw(dt){
  const w=innerWidth,h=innerHeight;
- const FW=Math.min(w*.86,360),FH=FW*.66,FL=(w-FW)/2,MID=h*.5-FH/2;STEPY=Math.max(38,(h*.92-FH)/(R-1));
+ const FW=Math.min(w*.86,360),FH=FW*.63,FL=(w-FW)/2,MID=h*.5-FH/2;STEPY=Math.max(38,(h*.92-FH)/(R-1));
  const p=Math.min(2,Math.max(0,t-T0))/STEP+pDrag;
  /* speed of the user's own scrolling drives blur and sound */
  const dv=dt?(pDrag-pPrev)/dt:0;pPrev=pDrag;sv=still?0:sv+(dv-sv)*(1-Math.exp(-14*(dt||.016)));if(Math.abs(sv)<.06)sv=0;vel=Math.abs(sv);
@@ -167,7 +167,7 @@ function draw(dt){
   if(str>.01){GH[i].forEach((g,n)=>{g.style.visibility='visible';g.style.opacity=(str/(n+1)).toFixed(3);g.style.transform=`translate3d(0,${(off*(n+1)).toFixed(1)}px,0)`});e._f=1}
   else if(e._f){GH[i].forEach(g=>{g.style.opacity=0;g.style.visibility='hidden'});e._f=0}
   if(e._w!=FW){e._w=FW;e.style.left=FL+'px';e.style.width=FW+'px';e.style.height=FH+'px'}
-  e.style.transform=`translate3d(0,${Y.toFixed(1)}px,0) scale(${SC.toFixed(4)},${(SC*(1+Math.min(.06,vel*.012))).toFixed(4)})`;
+  e.style.transform=`translate3d(0,${Y.toFixed(1)}px,0) perspective(900px) rotateX(7deg) scale(${SC.toFixed(4)},${(SC*(1+Math.min(.06,vel*.012))).toFixed(4)})`;
   const o=clamp(O).toFixed(3),n=(Math.round(INFO*5)/5)+'';
   if(e._o!==o)e.style.opacity=e._o=o;if(e._z!==Z)e.style.zIndex=e._z=Z;if(e._n!==n)(e._bn||(e._bn=e.querySelector('.bnr'))).style.setProperty('--info',e._n=n);
  });
@@ -179,7 +179,7 @@ va.addEventListener('scroll',()=>vh.classList.toggle('dk',va.scrollTop>RUN+inner
 folders();credits();
 const seen=new IntersectionObserver(l=>l.forEach(x=>{x.target.classList.toggle('pop',x.isIntersecting);if(x.isIntersecting&&va.scrollTop>40)SFX.folder(+x.target.dataset.k)}),{threshold:.7});
 va.querySelectorAll('#vgx-fd .fd').forEach(n=>seen.observe(n));
-(function f(now){const dt=Math.min((now-(last||now))/1000,.05);last=now;if(!still)t+=dt;
+(function f(now){const dt=Math.min((now-(last||now))/1000,.05);last=now;if(!still)t+=dt;if(document.getElementById('vin'))t=Math.max(t,T0+5);
  const tg=-Math.min(va.scrollTop,RUN)/PER;pDrag+=(tg-pDrag)*(1-Math.exp(-28*dt));if(Math.abs(tg-pDrag)<.0008)pDrag=tg;
  const key=t<T0+2?t:pDrag+'|'+vel+'|'+innerWidth+'|'+innerHeight;if(key===drawn)return requestAnimationFrame(f);
  if(!va.classList.contains('off')&&va.scrollTop<RUN+va.clientHeight&&!ov&&!$('#vgx-pl')&&!$('#vgx-me')&&!an.classList.contains('on')){draw(dt);drawn=key}requestAnimationFrame(f)})(performance.now());
@@ -393,3 +393,4 @@ start();
 if(app){if(localStorage.getItem('vg_snow')==='1'){const n=document.createElement('script');n.src='vg-snow.js?v=59';document.body.append(n)}const u=document.createElement('script');u.src='vg-ui.js?v=59';document.body.append(u);const w=document.createElement('script');w.src='vg-profile.js?v=56';document.body.append(w);const st=document.createElement('script');st.src='vg-store.js?v=7';document.body.append(st);for(const s of ['vg-menu.js?v=1','vg-sub.js?v=3','vg-post.js?v=2','vg-push.js?v=2']){const n=document.createElement('script');n.src=s;document.body.append(n)}}
 
 })();
+
