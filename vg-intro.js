@@ -41,7 +41,7 @@ css.textContent=`
 #vlogin{position:fixed;z-index:2147483300;left:50%;top:50%;width:min(390px,92vw);height:min(720px,92dvh);margin:calc(min(720px,92dvh) / -2) 0 0 calc(min(390px,92vw) / -2);border-radius:38px;overflow:hidden;background:#0a0a0a;color:#fff;font-family:Inter,Arial,sans-serif;text-align:center}
 #vlogin .bgimg{position:absolute;inset:0;background:url(${BG}) center top/cover no-repeat;opacity:1}
 #vlogin .in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px 26px;box-sizing:border-box}
-#vlogin .store{width:28px;height:auto;margin:0 auto 10px;display:block}
+#vlogin .store{width:34px;height:auto;margin:0 auto 10px;display:block}
 #vlogin .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0000 0%,#0000 34%,#000d 50%,#000 60%,#000 100%)}
 #vlogin h2{margin:0;font:800 30px Inter,Arial,sans-serif;letter-spacing:-.02em;color:#fff;text-shadow:0 2px 10px #000}
 #vlogin .sub{margin:8px 0 0;color:#fff;opacity:.9;font-size:14px;text-shadow:0 1px 6px #000}
