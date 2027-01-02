@@ -16,4 +16,4 @@ e.respondWith(caches.open(C).then(async c=>{const hit=await c.match(r),net=fetch
 
 /* push: app band ho tab bhi phone ki notification tray mein */
 self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch(x){}
-e.waitUntil(self.registration.showNotification(d.title||'VEGA Store',{body:d.body||'Tap to open.',icon:'icon-192-v5.png',tag:d.tag,vibrate:[80,40,80]}))});
+e.waitUntil(self.registration.showNotification(d.title||'VEGA Store',{body:d.body||'Tap to open.',icon:'icon-192-v6.png',tag:d.tag,vibrate:[80,40,80]}))});

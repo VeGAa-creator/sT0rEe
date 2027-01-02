@@ -20,7 +20,7 @@ async function subscribe(){const reg=await navigator.serviceWorker.ready;
  const s=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes(KEY)});
  const j=s.toJSON(),r=await db().rpc('save_push',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth});if(r.error)throw r.error}
 function ask(){const w=sheet(`<div class="vgn-i">🔔</div><h3>Allow notifications</h3><p>Order updates, messages aur naye offers turant paayein.</p>
-<div class="vgn-c"><img src="icon-192-v5.png" alt=""><div><b>Your order has shipped</b><small>Tap to see order details.</small></div></div>
+<div class="vgn-c"><img src="icon-192-v6.png" alt=""><div><b>Your order has shipped</b><small>Tap to see order details.</small></div></div>
 <button class="vgn-m">Allow Notifications</button><button class="vgn-l">Maybe later</button>`);
  w.querySelector('.vgn-l').onclick=()=>{try{localStorage.setItem('vg_push_later',Date.now())}catch(e){}w.remove()};
  w.querySelector('.vgn-m').onclick=async()=>{const ok=await Notification.requestPermission();w.remove();if(ok==='granted')subscribe().catch(console.error)}}
