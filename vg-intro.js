@@ -4,7 +4,7 @@
    Back = ulta. Login ho chuka ho to confirm (blue loader gif) -> LOGIN SUCCESSFUL -> main page zoom se. */
 (()=>{
 if(!document.documentElement.classList.contains('vapp'))return;
-const VIDEO='vid/intro.mp4',APPLOGO='intro-assets/app-logo.png',STORE='intro-assets/store-logo.png',BG='intro-assets/login-bg.jpg',GIF='intro-assets/confirm.gif',POSTER='bg/card1.jpg',ACC='#d84311';
+const VIDEO='intro-v7.mp4',APPLOGO='app-logo-v7.png',STORE='store-logo-v7.png',BG='login-bg-v7.jpg',GIF='confirm-v7.gif',POSTER='bg/card1.jpg',ACC='#d84311';
 const EASE='cubic-bezier(.16,1,.3,1)';
 let busy=false,auto=false;
 const stored=()=>{try{return !!localStorage.getItem('vega-store-auth')}catch(e){return false}};
